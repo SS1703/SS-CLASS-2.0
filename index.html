@@ -1682,7 +1682,9 @@ async function openInViewer(title,link,fileHint,offId,preRec){
  if(yt){stg.innerHTML='<div class="vframe-wrap"><iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';return}
  if(gd){stg.innerHTML='<div class="vframe-wrap doc"><div class="pop-shield"></div><iframe src="https://drive.google.com/file/d/'+gd+'/preview" allow="autoplay"></iframe></div>';return}
  if(/^video\//.test(mime)||/\.(mp4|webm|mov|m4v|mkv)(\?|$)/i.test(fn)){
-  stg.innerHTML='<video controls autoplay playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" src="'+qa(u)+'"></video>';return;
+  stg.innerHTML='<video id="v_el" controls autoplay playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" src="'+qa(u)+'"></video>';
+  var ve=$('v_el');if(ve)ve.addEventListener('loadedmetadata',function(){if(ve.duration===Infinity){ve.currentTime=1e9;ve.ontimeupdate=function(){ve.ontimeupdate=null;ve.currentTime=0}}});
+  return;
  }
  if(/^image\//.test(mime)||/\.(png|jpe?g|webp|gif)(\?|$)/i.test(fn)){
   var img=new Image();if(!rec)img.crossOrigin='anonymous';
@@ -2464,7 +2466,7 @@ async function toggleLiveAudio(){
  try{
   _lbStream=await getMicStream();
   _lbAudOn=true;
-  if(_lbRec&&_lbRec.state==='recording'){await stopAutoRec();startAutoRec()}
+  if(_lbAc&&_lbDest){try{_lbAc.createMediaStreamSource(_lbStream).connect(_lbDest)}catch(e){}}
   lbRenderTools();lbSyncNow();
   if(!_lbRecOnly)startTeacherRtc();
  }catch(e){
@@ -2586,8 +2588,8 @@ function startAutoRec(){
   catch(e2){_lbRec=new MediaRecorder(ms);_lbRecMime=_lbRec.mimeType||'video/webm'}
   _lbRec.ondataavailable=function(e){if(e.data&&e.data.size>0){_lbRecChunks.push(e.data);_lbRecBytes+=e.data.size;var el=$('lb_rec_st');if(el)el.textContent='⏺ '+fmtBytes(_lbRecBytes)}};
   _lbRec.start(1000);
-  clearInterval(_lbKeepT);
-  _lbKeepT=setInterval(function(){if(_lbOpen&&_lbRecCv){try{rCtx.drawImage(srcCv,0,0,900,600)}catch(e){}}},100);
+  clearInterval(_lbKeepT);var _fk=0;
+  _lbKeepT=setInterval(function(){if(_lbOpen&&_lbRecCv){try{rCtx.drawImage(srcCv,0,0,900,600);_fk^=1;rCtx.fillStyle=_fk?'rgba(255,255,255,0.04)':'rgba(0,0,0,0.04)';rCtx.fillRect(0,0,2,2)}catch(e){}}},100);
  }catch(e){alert('Could not start recording: '+(e.message||e))}
 }
 function stopAutoRec(){
