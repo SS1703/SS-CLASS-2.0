@@ -3045,7 +3045,7 @@ async function sendAi(){
    return {role:m.r==='u'?'user':'model',parts:[{text:m.t}]};
   });
   if(imgB64&&hist.length){hist[hist.length-1].parts.push({inlineData:{mimeType:imgMime,data:imgB64}})}
-  var url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(ak);
+  var url='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key='+encodeURIComponent(ak);
   if(navigator.onLine===false){_aiHist[_aiHist.length-1]={r:'b',t:'📶 Internet nei — offline-e Krish AI kaj korbe na. Tobe tumi tomar **📥 Offline Saved** files, formulas ar cached notes porte paro!'};renderAiMsgs();return}
   var _ac=window.AbortController?new AbortController():null,_atm=_ac?setTimeout(function(){_ac.abort()},25000):null;
   var res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},signal:_ac?_ac.signal:undefined,body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist,tools:[{googleSearch:{}}]})});
