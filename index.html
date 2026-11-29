@@ -86,7 +86,9 @@ a{color:var(--ac);text-decoration:none}
 [data-t=typed]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E")}
 .tile[data-t=hand]{--pb:var(--p6);--pi:var(--p6i)}.tile[data-t=typed]{--pb:var(--p5);--pi:var(--p5i)}
 /* ----- cards ----- */
-.c{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:10px;box-shadow:var(--sh)}
+html,body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+.c{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:10px;box-shadow:var(--sh);content-visibility:auto;contain-intrinsic-size:84px}
+.tile:active,.srow:active{transform:scale(.982);transition:transform .1s var(--ease)}
 #view>.c:first-child,.g>.c,.hm-two>.c,.hm-stats>.c,.stats>.c,.t-three>.c{margin-top:0}
 details.c>summary,.c summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
 summary::-webkit-details-marker{display:none}
@@ -344,7 +346,16 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 #viewer.on{display:flex}
 #liveboard{position:fixed;inset:0;z-index:115;display:none;flex-direction:column;background:#0f131c;color:#f3f4f6}
 #liveboard.on{display:flex}
-.ai-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:95;width:54px;height:54px;min-height:54px;padding:0;border-radius:99px;font-size:1.35rem;box-shadow:0 10px 26px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none}
+@media (max-width:760px){
+ #tabs{position:fixed;left:0;right:0;bottom:0;z-index:80;margin:0;border-radius:0;border:0;border-top:1px solid var(--line);background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(31,42,68,.28)}
+ #tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.66rem;padding:5px 2px;min-height:46px;line-height:1.1;border-radius:14px}
+ #tabs button .tni{font-size:1.05rem;line-height:1}
+ #app{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media (min-width:761px){#tabs button .tni{margin-right:4px}}
+@keyframes ssIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#view.anim{animation:ssIn .14s var(--ease)}
+.ai-fab{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:95;width:54px;height:54px;min-height:54px;padding:0;border-radius:99px;font-size:1.35rem;box-shadow:0 10px 26px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none}
 #aibox{position:fixed;inset:0;z-index:118;display:none;flex-direction:column;background:var(--bg);color:var(--tx)}
 #aibox.on{display:flex}
 .ai-msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
@@ -662,8 +673,8 @@ function loadStudentAccount(u,id){
   bootFail('Could not load your account. Check your internet and try again.')})}
 function start(){resetLoginBtns();fade($('app'));var hl=document.querySelector('.hero .logo');if(hl)$('barlogo').src=hl.src;$('home').classList.add('hide');$('app').classList.remove('hide');
  $('who').textContent=isT?'Teacher Panel':'Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';
- var t=isT?[['home','Home'],['live','Live'],['rec','Recorded'],['mat','Material'],['tests','Tests'],['fee','Fees'],['stu','Students'],['status','Status']]:[['home','Home'],['live','Live'],['rec','Recorded'],['mat','Material'],['tests','Tests'],['fee','Fees']];
- $('tabs').innerHTML=t.map(function(x){return '<button data-t="'+x[0]+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');
+ var t=isT?[['home','Home','🏠'],['live','Live','🔴'],['rec','Recorded','🎬'],['mat','Notes','📚'],['tests','Tests','📝'],['fee','Fees','💰'],['stu','Students','👥'],['status','Report','📊']]:[['home','Home','🏠'],['live','Live','🔴'],['rec','Recorded','🎬'],['mat','Material','📚'],['tests','Tests','📝'],['fee','Fees','💰']];
+ $('tabs').innerHTML=t.map(function(x){return '<button data-t="'+x[0]+'" onclick="go(\''+x[0]+'\')"><span class="tni">'+x[2]+'</span><span>'+x[1]+'</span></button>'}).join('');
  $('tabs').classList.toggle('many',t.length>6);
  if($('notifbtn'))$('notifbtn').classList.toggle('hide',!isT);if($('ai_fab'))$('ai_fab').classList.toggle('hide',!isAiOn());go('home');applyLang();updateNet();updateNotifBadge();if(!isT)trackStart()}
 function logout(){auth.signOut()}
@@ -855,8 +866,8 @@ async function saveEliteFee(){
 function eliteSwitchCard(){if(!isT)return '';var on=isEliteOn();return '<div class="c row" style="margin-bottom:10px"><div><b>🎖️ Elite Membership</b><br><span class="mu">'+(on?'ON · Elite tier &amp; Special Section visible to students':'OFF · Hidden from students (saved items are kept)')+'</span></div><button class="'+(on?'':'s')+'" onclick="toggleEliteOn()">'+(on?'Turn OFF':'Turn ON')+'</button></div>'}
 function premSwitchCard(){
  if(!isT)return '';
- var on=isPremLockOn();
- return '<div class="c row" style="margin-top:8px;margin-bottom:8px"><div><b>🔒 Premium Fee Lock</b><br><span class="mu">'+(on?'ON · Only fee-cleared students can open Premium':'OFF · All students can open Premium')+'</span></div><button class="'+(on?'':'s')+'" onclick="togglePremLock()">'+(on?'Turn OFF':'Turn ON')+'</button></div>';
+ var on=isPremLockOn(),el=isEliteOn();
+ return '<details class="c" style="margin:8px 0"><summary><b>🎛️ Access Controls</b><span class="mu">'+(on?'Lock ON':'Lock OFF')+' · '+(el?'Elite ON':'Elite OFF')+'</span></summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:10px"><div class="row" style="padding-top:6px;border-top:1px solid var(--line)"><div><b>🔒 Premium Fee Lock</b><br><span class="mu">'+(on?'ON · Fee-cleared only':'OFF · Open to all coaching')+'</span></div><button class="'+(on?'':'s')+'" onclick="togglePremLock()">'+(on?'Turn OFF':'Turn ON')+'</button></div><div class="row" style="padding-top:8px;border-top:1px solid var(--line)"><div><b>🎖️ Elite Membership</b><br><span class="mu">'+(el?'ON · Elite &amp; Special Section visible':'OFF · Hidden (saved safe)')+'</span></div><button class="'+(el?'':'s')+'" onclick="toggleEliteOn()">'+(el?'Turn OFF':'Turn ON')+'</button></div></div></details>';
 }
 function appAmt(a){return isAppDiscOn()?Math.max(0,Math.round(a*0.98)):a}
 async function toggleAppDisc(){
@@ -1066,7 +1077,13 @@ function stuRows(){
  var a=S.students.filter(function(s){return (!stuC||s.cls===stuC)&&(!q||String(s.name||'').toLowerCase().indexOf(q)>-1||s._id.toLowerCase().indexOf(q)>-1)}).sort(function(x,y){return String(x.name).localeCompare(String(y.name))});
  var ch='<div class="t-chips">'+[''].concat(CLASSES).map(function(c){return '<button type="button" class="'+(stuC===c?'on':'')+'" onclick="setC(\''+c+'\')">'+(c||'All')+'</button>'}).join('')+'</div>';
  if(!a.length)return ch+'<p class="mu" style="text-align:center;margin:24px 0">'+(S.students.length?'No student matches your search.':'No students yet. Add your first student above.')+'</p>';
- return ch+a.map(function(s){var stT=tierOfStu(s);return '<div class="c srow" onclick="openStu(\''+s._id+'\')"><div class="av">'+initial(s.name)+'</div><div class="si"><b>'+esc(s.name)+' '+tierBadge(stT)+'</b><span class="mu">Class '+esc(s.cls)+' · '+esc(s._id)+' · '+tierName(stT)+'</span></div>'+(s.blocked?'<span class="t-chip due">🚫 Blocked</span>':(s.tier==='free'?'<span class="t-chip free">Free</span>':chipDue(dueOf(s))))+'<span class="mu">›</span></div>'}).join('')}
+ var mkRow=function(s){var stT=tierOfStu(s);return '<div class="c srow" onclick="openStu(\''+s._id+'\')"><div class="av">'+initial(s.name)+'</div><div class="si"><b>'+esc(s.name)+' '+tierBadge(stT)+'</b><span class="mu">Class '+esc(s.cls)+' · '+esc(s._id)+' · '+tierName(stT)+'</span></div>'+(s.blocked?'<span class="t-chip due">🚫 Blocked</span>':(s.tier==='free'?'<span class="t-chip free">Free</span>':chipDue(dueOf(s))))+'<span class="mu">›</span></div>'};
+ if(q)return ch+a.map(mkRow).join('');
+ var co=a.filter(function(s){return s.tier!=='free'}),fr=a.filter(function(s){return s.tier==='free'});
+ var out=ch;
+ out+='<details class="c" style="margin-top:10px"><summary><b>🎓 Coaching Students ('+co.length+')</b><span class="mu">Tap to view</span></summary><div style="margin-top:6px">'+(co.length?co.map(mkRow).join(''):'<p class="mu">No coaching students yet.</p>')+'</div></details>';
+ if(fr.length)out+='<details class="c" style="margin-top:10px"><summary><b>🥉 Free Sign-ups ('+fr.length+')</b><span class="mu">Tap to view</span></summary><div style="margin-top:6px">'+fr.map(mkRow).join('')+'</div></details>';
+ return out}
 function renderStuList(){var e=$('stulist');if(e)e.innerHTML=stuRows()}
 function setC(c){stuC=c;renderStuList()}
 function openStu(id,t){if(!selStu)pushNav();selStu=id;selTab=t||'profile';if(tab!=='stu')go('stu');else{render();window.scrollTo(0,0)}}
@@ -1179,8 +1196,7 @@ function statusView(){
  var h='<select id="rptm" onchange="rptM=this.value;render()">'+monthOpts()+'</select>';
  h+='<div class="t-three"><div class="c stat"><div class="mu">Installed</div><b class="sv">'+inst+'/'+rows.length+'</b></div><div class="c stat"><div class="mu">Active</div><b class="sv">'+act+'</b></div><div class="c stat"><div class="mu">Total time</div><b class="sv" style="font-size:1.15rem">'+esc(fmtMin(tot))+'</b></div></div>';
  h+='<div class="t-two" style="margin-top:12px"><button onclick="reportPdf()">Download PDF</button><button class="s" onclick="exportStatusCsv()">Export CSV (Excel)</button></div>';
- h+='<div class="t-sech"><span>Students</span><span class="mu">Most active first</span></div>';
- h+=rows.length?rows.map(function(r){return '<div class="c srow" onclick="openStu(\''+r.s._id+'\')"><div class="av">'+initial(r.s.name)+'</div><div class="si"><b>'+esc(r.s.name)+'</b><span class="mu">'+(r.inst?'App installed':'Not installed')+' · Last seen '+esc(ago(r.last))+'</span><span class="mu">'+esc(fmtMin(r.min))+' this month · opened '+r.opens+' times</span></div><span class="t-chip '+(r.min>0?'ok':'due')+'">'+(r.min>0?'Active':'Idle')+'</span></div>'}).join(''):'<p class="mu">No students yet.</p>';
+ h+='<details class="c" style="margin-top:10px"><summary><b>📊 Student Activity ('+rows.length+')</b><span class="mu">Most active first</span></summary><div style="margin-top:8px">'+(rows.length?rows.map(function(r){return '<div class="c srow" onclick="openStu(\''+r.s._id+'\')"><div class="av">'+initial(r.s.name)+'</div><div class="si"><b>'+esc(r.s.name)+'</b><span class="mu">'+(r.inst?'App installed':'Not installed')+' · Last seen '+esc(ago(r.last))+'</span><span class="mu">'+esc(fmtMin(r.min))+' this month · opened '+r.opens+' times</span></div><span class="t-chip '+(r.min>0?'ok':'due')+'">'+(r.min>0?'Active':'Idle')+'</span></div>'}).join(''):'<p class="mu">No students yet.</p>')+'</div></details>';
  return h}
 function loadScript(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=function(){rej(new Error('load'))};document.head.appendChild(s)})}
 function lat(s){return String(s==null?'':s).replace(/[^\x20-\x7E]/g,'?')}
@@ -1314,14 +1330,20 @@ function testsStudent(){
  if(qz)return quizView();if(rv)return reviewView();
  var a=allTests().filter(function(t){return t.cls===me.cls&&(t.open!==false||attOf(t._id)||S.results.some(function(r){return r.tid===t._id}))}).sort(function(x,y){return (y.ts||0)-(x.ts||0)});
  if(!a.length)return '<div class="c" style="text-align:center;padding:26px"><b>No tests yet</b><p class="mu">Your teacher will add mock tests and quizzes here.</p></div>';
- return perfCard()+a.map(function(t){var r=S.results.find(function(x){return x._id===t._id+'_'+me._id}),at=attOf(t._id),btn,lb=S.leaderboards.find(function(l){return l._id===t._id});
+ var mkT=function(t){var r=S.results.find(function(x){return x._id===t._id+'_'+me._id}),at=attOf(t._id),btn,lb=S.leaderboards.find(function(l){return l._id===t._id});
   if(r)btn='<div class="row" style="margin-top:10px"><span><b style="font-size:1.2rem;color:var(--ac)">'+r.score+'/'+r.total+'</b> <span class="mu">('+Math.round(r.score/(r.total||1)*100)+'%)</span></span><button class="s" onclick="reviewTest(\''+t._id+'\')">Review answers</button></div>';
   else if(at&&at.submitted)btn='<p class="mu" style="margin:10px 0 0">Submitted. Checking your score...</p>';
   else if(at)btn='<button style="width:100%;margin-top:10px" onclick="startTest(\''+t._id+'\')">Resume test</button>';
   else if(t.open===false)btn='<p class="mu" style="margin:10px 0 0">This test is closed.</p>';
   else btn='<button style="width:100%;margin-top:10px" onclick="startTest(\''+t._id+'\')">Start test</button>';
   var lbHtml=(lb&&lb.top&&lb.top.length)?'<details style="margin-top:8px"><summary class="mu">🏆 Class Top 3</summary>'+lb.top.map(function(w,idx){return '<div class="row" style="margin-top:4px"><span>#'+(idx+1)+' '+esc(w.name)+'</span><b>'+w.score+'/'+w.total+'</b></div>'}).join('')+'</details>':'';
-  return '<div class="c" style="margin-top:8px"><div class="row"><div><b>'+esc(t.title)+'</b><br><span class="mu">'+t.dur+' min · '+t.qs.length+' questions</span></div>'+(r?'<span class="t-chip ok">Done</span>':'')+'</div>'+btn+lbHtml+'</div>'}).join('')}
+  return '<div class="c" style="margin-top:8px"><div class="row"><div><b>'+esc(t.title)+'</b><br><span class="mu">'+t.dur+' min · '+t.qs.length+' questions</span></div>'+(r?'<span class="t-chip ok">Done</span>':'')+'</div>'+btn+lbHtml+'</div>'};
+ var pend=a.filter(function(t){return !S.results.some(function(x){return x._id===t._id+'_'+me._id})});
+ var done=a.filter(function(t){return S.results.some(function(x){return x._id===t._id+'_'+me._id})});
+ var h=perfCard()+pend.map(mkT).join('');
+ if(done.length)h+='<details class="c" style="margin-top:10px"><summary><b>✅ Completed Tests ('+done.length+')</b><span class="mu">Tap to view scores</span></summary><div>'+done.map(mkT).join('')+'</div></details>';
+ return h;
+}
 function shuffled(n){var p=[];for(var i=0;i<n;i++){var o=[0,1,2,3];for(var k=3;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=o[k];o[k]=o[r];o[r]=t}p.push.apply(p,o)}return p}
 function ident(n){var p=[];for(var i=0;i<n;i++)p.push(0,1,2,3);return p}
 function attT(tid,sid){return S.attempts.find(function(x){return x._id===tid+'_'+sid})}
@@ -1397,7 +1419,7 @@ function homeView(){
  h+=holidayCard()+bdayCard()+pinnedNotices();
  h+='<div class="hm-two"><div class="c due-card" onclick="openPay()"><div class="mu">Total due</div><h2>₹'+inr(tot)+'</h2><div class="mu">'+(tot>0?'Tap to pay':'All clear')+'</div></div>'+
   '<div class="c hm-next" onclick="go(\'live\')"><div class="mu">Next class</div>'+(nx?'<b>'+esc(nx.title)+'</b><span class="mu">'+esc((nx.when||'').replace('T',' '))+'</span>':'<b>Nothing scheduled</b><span class="mu">Check back soon</span>')+'</div></div>';
- h+=badgesCard()+myProfileCard()+pwCard()+'<div class="t-sech"><span>Explore</span></div><div class="grid">'+
+ h+=badgesCard()+myAccountCard()+'<div class="t-sech"><span>Explore</span></div><div class="grid">'+
   tile('live','Live classes',nUp(mine(S.live))+' upcoming')+
   tile('rec','Recordings',mine(S.rec).length+' videos')+
   tile('mat','Material',mine(S.mat).length+' files')+
@@ -1418,15 +1440,16 @@ var HOLIDAYS={
 function holidayCard(){var d=new Date(),k=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),h=HOLIDAYS[k];if(!h)return '';var fn=me&&me.name?String(me.name).split(/\s+/)[0]:'';return '<div class="c" style="margin-bottom:10px;border-left:4px solid var(--ok);background:linear-gradient(135deg,rgba(47,107,79,.12),rgba(176,141,76,.10));text-align:center;padding:16px"><div style="font-size:1.8rem;margin-bottom:4px">'+h[0]+'</div><h3 style="margin:0 0 4px">'+h[1]+'</h3><p class="mu" style="margin:0">'+(fn&&!isT?'Dear '+esc(fn)+', ':'')+h[2]+'</p></div>'}
 function isBday(s){if(!s||!s.dob||s.dob.length<10)return false;var d=new Date(),mm=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return s.dob.slice(5,10)===mm+'-'+dd}
 function bdayCard(){if(isT){var b=S.students.filter(isBday);if(!b.length)return '';return '<div class="c" style="margin-bottom:10px;border-left:4px solid var(--g2);background:linear-gradient(135deg,rgba(176,141,76,.14),transparent)"><b>🎂 Today\'s Birthdays ('+b.length+')</b><div class="mu" style="margin-top:4px">'+b.map(function(s){return esc(s.name)+' (Class '+esc(s.cls)+')'}).join(' · ')+'</div></div>'}if(!me||!isBday(me))return '';var fn=String(me.name||'Student').split(/\s+/)[0];return '<div class="c" style="margin-bottom:10px;border-left:4px solid var(--g2);background:linear-gradient(135deg,rgba(176,141,76,.18),rgba(47,107,79,.08));text-align:center;padding:18px"><div style="font-size:2rem;margin-bottom:4px">🎂🎉</div><h2 style="margin:0 0 6px">Happy Birthday, '+esc(fn)+'!</h2><p class="mu" style="margin:0">Wishing you a wonderful year ahead filled with learning, success, and happiness — from SS Class 2.0!</p></div>'}
-function myProfileCard(){if(isT||!me)return '';var clsOpts=CLASSES.map(function(c){return '<option value="'+c+'"'+(me.cls===c?' selected':'')+'>Class '+c+'</option>'}).join('');
- return '<div class="c" style="margin-top:10px"><details><summary><b>✏️ Edit My Profile &amp; Birthday</b>'+(me.dob?'':' <span class="t-chip due">Add Birthday 🎂</span>')+'</summary>'+
+function myAccountCard(){if(isT||!me)return '';var clsOpts=CLASSES.map(function(c){return '<option value="'+c+'"'+(me.cls===c?' selected':'')+'>Class '+c+'</option>'}).join('');
+ return '<div class="c" style="margin-top:10px"><details><summary><b>⚙️ Account &amp; Profile</b>'+(me.dob?'':' <span class="t-chip due">Add Birthday 🎂</span>')+'</summary>'+
  '<label class="t-lb">Full Name</label><input id="mp_name" value="'+qa(me.name||'')+'" placeholder="Your full name">'+
  '<label class="t-lb">Class</label><select id="mp_cls">'+clsOpts+'</select>'+
  '<label class="t-lb">Birthday (for automatic birthday wishes 🎂)</label><input id="mp_dob" type="date" value="'+qa(me.dob||'')+'">'+
  '<label class="t-lb">Phone Number (10 digits)</label><input id="mp_ph" type="tel" value="'+qa(me.ph||'')+'" placeholder="10 digit phone">'+
  '<label class="t-lb">School Name (optional)</label><input id="mp_school" value="'+qa(me.school||'')+'" placeholder="Your school name">'+
  '<label class="t-lb">Address (optional)</label><input id="mp_addr" value="'+qa(me.addr||'')+'" placeholder="Village / City">'+
- '<button style="width:100%;margin-top:10px" onclick="saveMyProfile()">Save Profile</button></details></div>'}
+ '<button style="width:100%;margin-top:10px" onclick="saveMyProfile()">Save Profile</button>'+
+ '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><b>Change password</b><input id="np1" type="password" placeholder="New password (at least 6 characters)"><input id="np2" type="password" placeholder="Type it again"><button class="s" style="width:100%;margin-top:8px" onclick="changeMyPw()">Save new password</button></div></details></div>'}
 async function saveMyProfile(){
  var n=$('mp_name').value.trim(),cls=$('mp_cls').value||me.cls,dob=$('mp_dob').value.trim(),ph=$('mp_ph').value.replace(/\D/g,''),sch=$('mp_school').value.trim(),addr=$('mp_addr').value.trim();
  if(!n){alert('Name cannot be empty');return}
@@ -1462,7 +1485,7 @@ function setSub(v){matSub=v;render()}
 function matForm(){var d=matKind==='hand'?0:matKind==='other'?2:1,o=['Handwritten notes','Typed notes','Question Paper','Test'];
  return form('Add Material',[['subject','Subject'],['title','Title'],['link','PDF / Drive link, or upload below']],'mat','<label class="t-lb">Type</label><select id="f_type">'+o.map(function(x,i){return '<option'+(i===d?' selected':'')+'>'+x+'</option>'}).join('')+'</select><label class="t-lb">Access type</label><select id="f_tier"><option value="free">🥉 Free (All students)</option><option value="plus">🥈 Plus (Coaching students)</option><option value="premium">🏅 Premium (Fee-cleared students)</option>'+(isEliteOn()?'<option value="elite">🎖️ Elite (Elite members only)</option>':'')+'</select><div class="mu" style="margin-top:8px">Or upload a file from this device (PDF or photo)</div><input id="f_file" type="file" accept=".pdf,image/*,video/*"><div id="f_prog" class="mu"></div>')}
 function matView(){
- var all=mine(S.mat).filter(function(x){return isT||(!x.hidden&&(recTierOf(x)!=='elite'||isEliteOn()))}),h=isT?(matForm()+premSwitchCard()+eliteSwitchCard()):'';
+ var all=mine(S.mat).filter(function(x){return isT||(!x.hidden&&(recTierOf(x)!=='elite'||isEliteOn()))}),h=isT?(matForm()+premSwitchCard()):'';
  if(!matKind){
   var n={hand:0,typed:0,other:0};all.forEach(function(x){n[matKindOf(x)]++});
   h+='<div class="t-sech"><span>Study material</span></div><div class="grid">'+tile('hand','Handwritten notes',n.hand+(n.hand===1?' file':' files'),false,"setMat('hand')")+tile('typed','Typed notes',n.typed+(n.typed===1?' file':' files'),false,"setMat('typed')")+'</div>';
@@ -1530,7 +1553,7 @@ function recView(){
  if(isT)h+=form('Add Recording',[['title','Title'],['link','Video link (YouTube/Drive), or upload below']],'rec',
   '<label class="t-lb">Access type</label><select id="f_tier"><option value="free">🥉 Free (All students)</option><option value="plus">🥈 Plus (Coaching students)</option><option value="premium">🏅 Premium (Fee-cleared students)</option>'+(isEliteOn()?'<option value="elite">🎖️ Elite (Elite members only)</option>':'')+'</select>'+
   '<div class="mu" style="margin-top:8px">Or upload a file from this device</div><input id="f_file" type="file" accept="video/*"><div id="f_prog" class="mu"></div>');
- h+=premSwitchCard()+eliteSwitchCard();
+ h+=premSwitchCard();
  var all=sorted(mine(S.rec).filter(function(x){return isT||(!x.hidden&&(recTierOf(x)!=='elite'||isEliteOn()))}),'ts',-1);
  var tChips=[['','All'],['free','🥉 Free'],['plus','🥈 Plus'],['premium','🏅 Premium']];if(isT||isEliteOn())tChips.push(['elite','🎖️ Elite']);tChips.push(['bm','★ Saved']);
  h+='<div class="t-chips">'+tChips.map(function(c){
@@ -1859,7 +1882,7 @@ function hwView(){
  var list=sorted(mine(S.hw),'ts',-1);
  h+='<div class="t-sech"><span>Homework ('+list.length+')</span></div>';
  if(!list.length)return h+emptyBox('📝','No homework yet',isT?'Tap Assign Homework above to create an assignment.':'You are all caught up!');
- return h+list.map(function(w){
+ var mkHw=function(w){
   var attBtn=w.link?'<a href="'+qa(safe(w.link))+'" target="_blank" rel="noopener"><button class="s" style="min-height:36px;padding:6px 12px">View sheet</button></a> ':'';
   if(isT){
    var subs=S.submissions.filter(function(s){return s.hwid===w._id});
@@ -1874,7 +1897,13 @@ function hwView(){
   return '<div class="c" style="margin-top:8px"><div class="row"><div><b>'+esc(w.title)+'</b>'+(mySub?' <span class="t-chip ok">Submitted</span>':'')+'<br><span class="mu">'+esc(w.subject)+(w.due?' · Due '+esc(w.due):'')+'</span></div>'+attBtn+'</div>'+
    (mySub?(mySub.marks||mySub.remark?'<div class="t-qv" style="margin-top:8px"><b>Teacher feedback:</b> '+esc(mySub.marks||'')+(mySub.remark?' · '+esc(mySub.remark):'')+'</div>':'<p class="mu" style="margin:8px 0 0">Submitted · waiting for teacher review.</p>'):
    '<div style="margin-top:8px"><input id="sub_f_'+w._id+'" type="file" accept=".pdf,image/*"><input id="sub_l_'+w._id+'" placeholder="Or paste Drive/photo link"><button style="width:100%" onclick="submitHw(\''+w._id+'\',\''+w.cls+'\')">Submit homework</button></div>')+'</div>';
- }).join('');
+ };
+ if(isT)return h+list.map(mkHw).join('');
+ var pendH=list.filter(function(w){return !S.submissions.some(function(s){return s.hwid===w._id})});
+ var subH=list.filter(function(w){return S.submissions.some(function(s){return s.hwid===w._id})});
+ var out=h+(pendH.length?pendH.map(mkHw).join(''):'<p class="mu" style="margin:8px 0">✅ No pending homework!</p>');
+ if(subH.length)out+='<details class="c" style="margin-top:10px"><summary><b>✅ Submitted Homework ('+subH.length+')</b><span class="mu">Tap to view</span></summary><div>'+subH.map(mkHw).join('')+'</div></details>';
+ return out;
 }
 
 /* ---- doubt corner (Q&A) ---- */
@@ -1903,15 +1932,19 @@ var dbtQ='';
 function renderDbtList(){var e=$('dbtlist');if(e)e.innerHTML=dbtRows()}
 function dbtRows(){
  var q=dbtQ.trim().toLowerCase();
- var list=sorted(mine(S.doubts),'ts',-1).filter(function(d){return !q||String(d.topic||'').toLowerCase().indexOf(q)>-1||String(d.q||'').toLowerCase().indexOf(q)>-1});
- return list.length?list.map(function(d){
-  var rep=d.reply?'<div class="t-qv" style="margin-top:8px"><b>Teacher:</b> '+esc(d.reply)+'</div>':'<div class="mu" style="margin-top:6px">Waiting for teacher reply...</div>';
+ var list=sorted(mine(S.doubts),'ts',-1).filter(function(d){return !d.liveChat&&(!q||String(d.topic||'').toLowerCase().indexOf(q)>-1||String(d.q||'').toLowerCase().indexOf(q)>-1)});
+ if(!list.length)return emptyBox('💬','No doubts found',q?'Try another search word.':'Students can post topic-wise questions anytime.');
+ var mkD=function(d){
+  var repH=d.reply?'<div class="t-qv" style="margin-top:8px"><b>Teacher:</b> '+esc(d.reply)+'</div>':'<div class="mu" style="margin-top:6px">Waiting for teacher reply...</div>';
   var tAct=isT?'<div style="margin-top:8px"><input id="dbr_'+d._id+'" placeholder="Write reply..." value="'+qa(d.reply||'')+'"><div class="t-two"><button onclick="replyDoubt(\''+d._id+'\')">Save reply</button><button class="s t-danger" onclick="del(\'doubts\',\''+d._id+'\')">Delete</button></div></div>':'';
-  return '<div class="c" style="margin-top:8px"><div class="row"><b>'+esc(d.topic||'General')+'</b><span class="mu">Class '+esc(d.cls)+' · '+esc(d.name)+'</span></div><p style="margin:6px 0 0">'+esc(d.q)+'</p>'+rep+tAct+'</div>';
- }).join(''):emptyBox('💬','No doubts found',q?'Try another search word.':'Students can post topic-wise questions anytime.');
+  return '<div class="c" style="margin-top:8px"><div class="row"><b>'+esc(d.topic||'General')+'</b><span class="mu">Class '+esc(d.cls)+' · '+esc(d.name)+'</span></div><p style="margin:6px 0 0">'+esc(d.q)+'</p>'+repH+tAct+'</div>';
+ };
+ if(q)return list.map(mkD).join('');
+ var openD=list.filter(function(d){return !d.reply}),ansD=list.filter(function(d){return !!d.reply});
+ var out=openD.map(mkD).join('');
+ if(ansD.length)out+='<details class="c" style="margin-top:10px"><summary><b>✅ Answered Doubts ('+ansD.length+')</b><span class="mu">Tap to view</span></summary><div>'+ansD.map(mkD).join('')+'</div></details>';
+ return out;
 }
-
-
 /* ---- study streak & achievement badges ---- */
 function badgesCard(){
  if(isT||!me)return '';
