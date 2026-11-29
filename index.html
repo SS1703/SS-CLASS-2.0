@@ -1584,7 +1584,7 @@ function recRows(){
    var nxt=(isEliteOn()?{free:'plus',plus:'premium',premium:'elite',elite:'free'}:{free:'plus',plus:'premium',premium:'free',elite:'free'})[tr];
    if(isT)actHtml+=' <button class="s" onclick="shareRecYt(\''+qa(safe(x.link))+'\',\''+qa(x.title)+'\')">📺 YT</button><button class="s" onclick="toggleTier(\'rec\',\''+x.cls+'\',\''+x._id+'\',\''+tr+'\')">→ '+tierBadge(nxt)+' '+tierName(nxt)+'</button><button class="s" onclick="toggleHide(\'rec\',\''+x.cls+'\',\''+x._id+'\','+(!x.hidden)+')">'+(x.hidden?'Show':'Hide')+'</button> '+delBtn('rec',x);
   }
-  return '<div class="c" style="margin-top:8px"><div><b>'+esc(x.title)+'</b>'+badgeHtml+'<br><span class="mu">Class '+esc(x.cls)+(locked?' · '+lockMsg:'')+'</span></div><div class="card-acts">'+actHtml+'</div></div>';
+  return '<div class="c" style="margin-top:8px"><div><b>'+esc(x.title)+'</b>'+badgeHtml+'<br><span class="mu">Class '+esc(x.cls)+(x.dur?' · ⏱ '+fmtDur(x.dur):'')+(locked?' · '+lockMsg:'')+'</span></div><div class="card-acts">'+actHtml+'</div></div>';
  }).join('');
 }
 
@@ -1683,7 +1683,7 @@ async function openInViewer(title,link,fileHint,offId,preRec){
  if(gd){stg.innerHTML='<div class="vframe-wrap doc"><div class="pop-shield"></div><iframe src="https://drive.google.com/file/d/'+gd+'/preview" allow="autoplay"></iframe></div>';return}
  if(/^video\//.test(mime)||/\.(mp4|webm|mov|m4v|mkv)(\?|$)/i.test(fn)){
   stg.innerHTML='<video id="v_el" controls autoplay playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" src="'+qa(u)+'"></video>';
-  var ve=$('v_el');if(ve)ve.addEventListener('loadedmetadata',function(){if(ve.duration===Infinity){ve.currentTime=1e9;ve.ontimeupdate=function(){ve.ontimeupdate=null;ve.currentTime=0}}});
+  var ve=$('v_el');if(ve)ve.addEventListener('loadedmetadata',function(){if(ve.duration===Infinity||isNaN(ve.duration)){ve.pause();ve.currentTime=1e7;ve.onseeked=function(){ve.onseeked=null;ve.currentTime=0;ve.play().catch(function(){})}}});
   return;
  }
  if(/^image\//.test(mime)||/\.(png|jpe?g|webp|gif)(\?|$)/i.test(fn)){
@@ -2568,7 +2568,7 @@ function closeLiveBoard(){
  Object.keys(_lbPeers).forEach(function(k){try{_lbPeers[k].close()}catch(e){}});_lbPeers={};
  var a=$('lb_audio');if(a)a.srcObject=null;
 }
-var _lbRecMime='video/webm',_lbKeepT=0,_lbRecBytes=0,_lbRecCv=null;
+var _lbRecMime='video/webm',_lbKeepT=0,_lbRecBytes=0,_lbRecCv=null,_lbRecStart=0;
 function startAutoRec(){
  try{
   if(_lbRec&&_lbRec.state==='recording')return;
@@ -2583,7 +2583,7 @@ function startAutoRec(){
   var ms=new MediaStream(tracks);
   var cands=_lbStream?['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm','video/mp4']:['video/webm;codecs=vp8','video/webm','video/mp4'];
   var picked='';for(var i=0;i<cands.length;i++){try{if(MediaRecorder.isTypeSupported(cands[i])){picked=cands[i];break}}catch(e){}}
-  _lbRecMime=picked||'video/webm';_lbRecChunks=[];_lbRecBytes=0;
+  _lbRecMime=picked||'video/webm';_lbRecChunks=[];_lbRecBytes=0;_lbRecStart=Date.now();
   try{_lbRec=picked?new MediaRecorder(ms,{mimeType:picked,videoBitsPerSecond:650000}):new MediaRecorder(ms)}
   catch(e2){_lbRec=new MediaRecorder(ms);_lbRecMime=_lbRec.mimeType||'video/webm'}
   _lbRec.ondataavailable=function(e){if(e.data&&e.data.size>0){_lbRecChunks.push(e.data);_lbRecBytes+=e.data.size;var el=$('lb_rec_st');if(el)el.textContent='⏺ '+fmtBytes(_lbRecBytes)}};
@@ -2628,9 +2628,10 @@ async function endLiveClass(){
   upBanner.innerHTML='<b>Uploading recorded class ('+fmtBytes(blob.size)+')...</b><div id="f_prog" class="mu" style="margin-top:4px">Starting upload...</div>';
   document.body.appendChild(upBanner);
   try{
+   var durSec=_lbRecStart?Math.max(1,Math.round((Date.now()-_lbRecStart)/1000)):0;
    var url=await uploadFile(blob,'live-'+cls+'-'+Date.now()+'.'+ext);
    var dt=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
-   await fs.collection('classes').doc(cls).collection('rec').add({cls:cls,title:'Class '+cls+(wasRecOnly?' Lecture':' Live')+' · '+dt,link:url,file:'live.'+ext,bytes:blob.size||0,tier:'plus',ts:Date.now()});
+   await fs.collection('classes').doc(cls).collection('rec').add({cls:cls,title:'Class '+cls+(wasRecOnly?' Lecture':' Live')+' · '+dt,link:url,file:'live.'+ext,bytes:blob.size||0,dur:durSec,tier:'plus',ts:Date.now()});
    upBanner.remove();toast('Recorded class saved to Recorded tab! 🎬');
   }catch(e){
    upBanner.remove();
