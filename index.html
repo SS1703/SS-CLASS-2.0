@@ -344,7 +344,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 #viewer.on{display:flex}
 #liveboard{position:fixed;inset:0;z-index:115;display:none;flex-direction:column;background:#0f131c;color:#f3f4f6}
 #liveboard.on{display:flex}
-.ai-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:95;width:54px;height:54px;min-height:54px;padding:0;border-radius:99px;font-size:1.35rem;box-shadow:0 10px 26px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}
+.ai-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:95;width:54px;height:54px;min-height:54px;padding:0;border-radius:99px;font-size:1.35rem;box-shadow:0 10px 26px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none}
 #aibox{position:fixed;inset:0;z-index:118;display:none;flex-direction:column;background:var(--bg);color:var(--tx)}
 #aibox.on{display:flex}
 .ai-msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
@@ -506,8 +506,8 @@ html{scroll-behavior:auto!important}
 :root,:root[data-theme=light]{--tx:#141821;--mu:#4a505c;--ac:#6e4e14;--line:rgba(20,24,33,.18);--line2:rgba(20,24,33,.30);--bd:var(--line);--bd2:var(--line2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1118;--bg2:#151924;--surface:#181d2b;--surface2:#141824;--tx:#f7f2e4;--mu:#c2c6d1;--ac:#e6c67c;--gold:#e6c67c;--gold1:#e6c67c;--gold2:#e6c67c;--line:rgba(247,242,228,.15);--line2:rgba(247,242,228,.26)}}
 :root[data-theme=dark]{--bg:#0e1118;--bg2:#151924;--surface:#181d2b;--surface2:#141824;--tx:#f7f2e4;--mu:#c2c6d1;--ac:#e6c67c;--gold:#e6c67c;--gold1:#e6c67c;--gold2:#e6c67c;--line:rgba(247,242,228,.15);--line2:rgba(247,242,228,.26)}
-</style></head><body class="booting"><div id="boot"><div class="skel-wrap" id="bootspin"><div class="skel" style="height:46px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="skel" style="height:96px"></div><div class="skel" style="height:96px"></div></div><div class="skel" style="height:72px"></div><div class="skel" style="height:72px"></div></div><div class="mu" id="bootmsg">Loading...</div><div id="bootact" class="hide" style="display:flex;gap:8px"><button id="bootretry">Try again</button><button class="s" id="bootout">Log out</button></div></div><div id="splash"><img alt=""><div class="sn">SS Class 2.0</div></div><button id="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Top">↑</button><div id="toast" role="status"></div><div id="dlg" style="position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;background:rgba(20,23,31,.55);backdrop-filter:blur(5px)"><div class="sheet" style="width:min(100%,520px);background:var(--surface);border-radius:30px 30px 0 0;padding:14px 22px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line2)"><div class="grab" style="width:42px;height:4px;border-radius:4px;background:var(--line2);margin:0 auto 14px"></div><p id="dlg-msg" style="margin:0 0 12px;font-weight:600"></p><input id="dlg-inp" class="hide" style="margin-bottom:12px"><div class="t-two"><button class="s" id="dlg-no">Cancel</button><button id="dlg-yes">Confirm</button></div></div></div><div id="modal"><div class="sheet"><div class="grab"></div><pre id="mtxt"></pre><button id="mok" style="width:100%">OK</button></div></div><button id="ai_fab" class="ai-fab hide" title="Ask Krish AI" onclick="openAi()">👀</button>
-<div id="aibox"><div class="vbar"><div class="row" style="gap:8px"><b>👀 Krish · 24/7 Helper</b><span class="t-chip ok">Online</span></div><div class="row" style="gap:6px"><button class="s" style="min-height:34px;padding:4px 10px" onclick="clearAi()">Clear</button><button class="s" style="min-height:34px;padding:4px 12px" onclick="closeAi()">Close</button></div></div><div class="t-chips" style="padding:8px 12px 0;margin:0"><button type="button" onclick="aiAsk('My fee & membership status')">💰 Fee &amp; Tier</button><button type="button" onclick="aiAsk('Next class, attendance & homework')">📅 My Study</button><button type="button" onclick="aiAsk('App help offline & device lock')">📥 App Help</button><button type="button" onclick="aiAsk('Key formulas')">📐 Formulas</button></div><div class="ai-msgs" id="ai_msgs"></div><div class="ai-in"><input id="ai_inp" placeholder="Ask Krish about fees, class, math, formulas..." onkeydown="if(event.key==='Enter')sendAi()"><button onclick="sendAi()">Send</button></div></div>
+</style></head><body class="booting"><div id="boot"><div class="skel-wrap" id="bootspin"><div class="skel" style="height:46px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="skel" style="height:96px"></div><div class="skel" style="height:96px"></div></div><div class="skel" style="height:72px"></div><div class="skel" style="height:72px"></div></div><div class="mu" id="bootmsg">Loading...</div><div id="bootact" class="hide" style="display:flex;gap:8px"><button id="bootretry">Try again</button><button class="s" id="bootout">Log out</button></div></div><div id="splash"><img alt=""><div class="sn">SS Class 2.0</div></div><button id="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Top">↑</button><div id="toast" role="status"></div><div id="dlg" style="position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;background:rgba(20,23,31,.55);backdrop-filter:blur(5px)"><div class="sheet" style="width:min(100%,520px);background:var(--surface);border-radius:30px 30px 0 0;padding:14px 22px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line2)"><div class="grab" style="width:42px;height:4px;border-radius:4px;background:var(--line2);margin:0 auto 14px"></div><p id="dlg-msg" style="margin:0 0 12px;font-weight:600"></p><input id="dlg-inp" class="hide" style="margin-bottom:12px"><div class="t-two"><button class="s" id="dlg-no">Cancel</button><button id="dlg-yes">Confirm</button></div></div></div><div id="modal"><div class="sheet"><div class="grab"></div><pre id="mtxt"></pre><button id="mok" style="width:100%">OK</button></div></div><button id="ai_fab" class="ai-fab hide" title="Ask Krish AI">👽</button>
+<div id="aibox"><div class="vbar"><div class="row" style="gap:8px"><b>👽 Krish · 24/7 Helper</b><span class="t-chip ok">Online</span></div><div class="row" style="gap:6px"><button class="s" style="min-height:34px;padding:4px 10px" onclick="clearAi()">Clear</button><button class="s" style="min-height:34px;padding:4px 12px" onclick="closeAi()">Close</button></div></div><div class="t-chips" style="padding:8px 12px 0;margin:0"><button type="button" onclick="aiAsk('My fee & membership status')">💰 Fee &amp; Tier</button><button type="button" onclick="aiAsk('Next class, attendance & homework')">📅 My Study</button><button type="button" onclick="aiAsk('App help offline & device lock')">📥 App Help</button><button type="button" onclick="aiAsk('Key formulas')">📐 Formulas</button></div><div class="ai-msgs" id="ai_msgs"></div><div class="ai-in"><input id="ai_inp" placeholder="Ask Krish about fees, class, math, formulas..." onkeydown="if(event.key==='Enter')sendAi()"><button onclick="sendAi()">Send</button></div></div>
 <div id="liveboard"><div class="lb-bar"><div class="row" style="gap:8px"><span class="lb-live-pill"><i class="lb-dot"></i>LIVE <span id="lb_timer">00:00</span></span><b id="lb_title" style="font-size:.95rem">Class Live</b><span id="lb_aud_st" style="font-size:.78rem;color:#9ca3af"></span></div><div class="row" style="gap:6px" id="lb_top_acts"></div></div><div class="lb-main"><div class="lb-stage"><div id="lb_poll_box"></div><canvas id="lb_cv" width="1200" height="800"></canvas><div class="lb-dock" id="lb_tools"></div><audio id="lb_audio" autoplay playsinline></audio></div><div class="lb-chat" id="lb_chat"><div class="row" style="padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)"><b>💬 Live Chat &amp; Doubts</b><button class="s" style="min-height:30px;padding:4px 10px" onclick="toggleLbChat()">✕</button></div><div class="lb-chat-msgs" id="lb_chat_msgs"></div><div class="lb-chat-in"><input id="lb_cin" placeholder="Ask a doubt or message..." onkeydown="if(event.key==='Enter')sendLbChat()"><button style="min-height:38px;padding:6px 12px" onclick="sendLbChat()">Send</button></div></div></div></div>
 <div id="viewer" oncontextmenu="return false" ondragstart="return false"><div class="vbar"><b id="vtitle">Viewer</b><button class="s" style="min-height:36px;padding:6px 14px" onclick="closeViewer()">Close</button></div><div class="vbody" id="vbody"><div class="vstage" id="vstage"></div></div><div id="vshield"><b style="font-size:1.15rem">Protected Content</b><p style="max-width:320px;opacity:.85;margin:8px 0 16px">Screen capture and downloads are disabled for lectures and study material.</p><button onclick="unshieldViewer()">Resume viewing</button></div></div><div class="w">
 
@@ -664,7 +664,7 @@ function start(){resetLoginBtns();fade($('app'));var hl=document.querySelector('
  var t=isT?[['home','Home'],['live','Live'],['rec','Recorded'],['mat','Material'],['tests','Tests'],['fee','Fees'],['stu','Students'],['status','Status']]:[['home','Home'],['live','Live'],['rec','Recorded'],['mat','Material'],['tests','Tests'],['fee','Fees']];
  $('tabs').innerHTML=t.map(function(x){return '<button data-t="'+x[0]+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');
  $('tabs').classList.toggle('many',t.length>6);
- if($('notifbtn'))$('notifbtn').classList.toggle('hide',!isT);if($('ai_fab'))$('ai_fab').classList.toggle('hide',!isT&&!isAiOn());go('home');applyLang();updateNet();updateNotifBadge();if(!isT)trackStart()}
+ if($('notifbtn'))$('notifbtn').classList.toggle('hide',!isT);if($('ai_fab'))$('ai_fab').classList.toggle('hide',!isAiOn());go('home');applyLang();updateNet();updateNotifBadge();if(!isT)trackStart()}
 function logout(){auth.signOut()}
 var _inPop=false;
 function pushNav(){if(!_inPop)try{history.pushState({ss:1},'')}catch(e){}}
@@ -1150,7 +1150,7 @@ function feeTeacher(){
  h+='<div class="c" style="margin-top:10px"><div class="row"><div><b>🎖️ Elite Membership</b><br><span class="mu">'+(isEliteOn()?'ON · Students can unlock Elite &amp; Special Section':'OFF · Hidden from students (materials kept safe)')+'</span></div><button class="'+(isEliteOn()?'':'s')+'" onclick="toggleEliteOn()">'+(isEliteOn()?'Turn OFF':'Turn ON')+'</button></div><div class="row" style="gap:8px;margin-top:10px"><input id="el_fee" type="number" placeholder="Elite monthly fee (Rs)" value="'+eliteFeeAmt()+'" style="margin:0;flex:1"><button onclick="saveEliteFee()">Save Elite Fee</button></div></div>';
  var cldTrash=S.reminders.filter(function(r){return r.type==='cld_del'}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
  var usedB=0;S.mat.concat(S.rec,S.special,cldTrash).forEach(function(x){if(x.bytes&&/res\.cloudinary\.com/.test(x.link||x.url||''))usedB+=(+x.bytes||0)});
- h+='<div class="c row" style="margin-top:10px"><div><b>👀 Krish AI Bot</b><br><span class="mu">'+(isAiOn()?'ON · Students can chat with Krish 👀':'OFF · Hidden from students')+'</span></div><button class="'+(isAiOn()?'':'s')+'" onclick="toggleAiOn()">'+(isAiOn()?'Turn OFF':'Turn ON')+'</button></div>';
+ h+='<div class="c row" style="margin-top:10px"><div><b>👽 Krish AI Bot</b><br><span class="mu">'+(isAiOn()?'ON · Visible to students &amp; teacher':'OFF · Removed from student &amp; teacher screen')+'</span></div><button class="'+(isAiOn()?'':'s')+'" onclick="toggleAiOn()">'+(isAiOn()?'Turn OFF':'Turn ON')+'</button></div>';
  h+='<div class="c" style="margin-top:10px"><div class="row"><div><b>☁️ Cloudinary Storage</b><br><span class="mu">Used: '+fmtBytes(usedB)+' / 25 GB'+(cldTrash.length?' · '+cldTrash.length+' deleted in app':'')+'</span></div><button class="s" onclick="window.open(\'https://console.cloudinary.com/console/media_library\',\'_blank\')">Open</button></div>'+(cldTrash.length?cldTrash.map(function(r){return '<div class="row" style="padding:6px 0;margin-top:6px;border-top:1px solid var(--line);gap:8px"><div style="flex:1;min-width:0"><b>'+esc(r.title)+'</b><br><span class="mu" style="font-size:.75rem;word-break:break-all">'+esc(r.file)+'</span></div><button class="s" onclick="copyCldName(\''+qa(r.file)+'\')">Copy</button><button class="s" onclick="clearCldLog(\''+r._id+'\')">Done ✓</button></div>'}).join(''):'')+'</div>';
  h+=remCard();
  h+='<div class="t-sech"><span>Who owes</span><span class="mu">Tap a student</span></div>';
@@ -2562,7 +2562,33 @@ async function endLiveClass(){
 
 
 /* ---- 24/7 Zero-Setup Smart Help & Study Bot ---- */
-var _aiOpen=false,_aiHist=[{r:'b',t:'Namaste! Ami **Krish** 👀, tomar SS Class 2.0-er 24/7 Study & App Helper.\nAmi tomar Fee, Membership, Next Class, Homework, Math calculation, Formula, ar App-er sob problem-er uttor dite pari!'}];
+var _aiOpen=false,_aiHist=[{r:'b',t:'Namaste! Ami **Krish** 👽, tomar SS Class 2.0-er 24/7 Study & App Helper.\nAmi tomar Fee, Membership, Next Class, Homework, Math calculation, Formula, ar App-er sob problem-er uttor dite pari!'}];
+
+(function(){
+ var fab=$('ai_fab');if(!fab)return;
+ try{var sp=JSON.parse(localStorage.getItem('ss_ai_pos')||'null');if(sp&&sp.x>=0&&sp.y>=0){fab.style.left=Math.min(window.innerWidth-62,Math.max(8,sp.x))+'px';fab.style.top=Math.min(window.innerHeight-62,Math.max(8,sp.y))+'px';fab.style.right='auto';fab.style.bottom='auto'}}catch(e){}
+ var dr=false,mv=false,sx=0,sy=0,ox=0,oy=0;
+ fab.addEventListener('pointerdown',function(e){
+  dr=true;mv=false;fab.setPointerCapture(e.pointerId);
+  var r=fab.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
+ });
+ fab.addEventListener('pointermove',function(e){
+  if(!dr)return;
+  var dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!mv&&Math.abs(dx)+Math.abs(dy)<6)return;
+  mv=true;
+  var nx=Math.min(window.innerWidth-62,Math.max(8,ox+dx));
+  var ny=Math.min(window.innerHeight-62,Math.max(8,oy+dy));
+  fab.style.left=nx+'px';fab.style.top=ny+'px';fab.style.right='auto';fab.style.bottom='auto';
+ });
+ function endF(e){
+  if(!dr)return;dr=false;
+  if(mv){try{var r=fab.getBoundingClientRect();localStorage.setItem('ss_ai_pos',JSON.stringify({x:Math.round(r.left),y:Math.round(r.top)}))}catch(ex){}}
+  else{openAi()}
+ }
+ fab.addEventListener('pointerup',endF);fab.addEventListener('pointercancel',endF);
+})();
+
 function openAi(){pushNav();_aiOpen=true;$('aibox').classList.add('on');renderAiMsgs();setTimeout(function(){if($('ai_inp'))$('ai_inp').focus()},80)}
 function closeAi(){_aiOpen=false;$('aibox').classList.remove('on')}
 function clearAi(){_aiHist=[_aiHist[0]];renderAiMsgs()}
@@ -2651,8 +2677,8 @@ window.addEventListener('popstate',function(){window.ssBack()});
 function render(){
  if(!isT&&me&&me.blocked){if($('tabs'))$('tabs').classList.add('hide');$('view').innerHTML='<div class="c" style="margin-top:16px;text-align:center;border-left:4px solid var(--bad);padding:24px"><div style="font-size:2rem;margin-bottom:8px">🚫</div><h2 style="margin:0 0 8px">Account Blocked</h2><p class="mu">Your Student ID (<b>'+esc(me._id)+'</b>) has been blocked by your teacher. You cannot access classes, videos, or study materials (including Free content). Please contact your teacher.</p></div>';applyLang();return}
  if($('tabs'))$('tabs').classList.remove('hide');
- if($('ai_fab'))$('ai_fab').classList.toggle('hide',!isT&&!isAiOn());
- if(!isT&&!isAiOn()&&_aiOpen)closeAi();
+ if($('ai_fab'))$('ai_fab').classList.toggle('hide',!isAiOn());
+ if(!isAiOn()&&_aiOpen)closeAi();
  var h=pushCard(tab==='home');
  if(tab==='live'){
   if(isT){
