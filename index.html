@@ -3046,6 +3046,31 @@ async function sendAi(){
   });
   if(imgB64&&hist.length){hist[hist.length-1].parts.push({inlineData:{mimeType:imgMime,data:imgB64}})}
   if(navigator.onLine===false){_aiHist[_aiHist.length-1]={r:'b',t:'📶 Internet nei — offline-e Krish AI kaj korbe na. Tobe tumi tomar **📥 Offline Saved** files, formulas ar cached notes porte paro!'};renderAiMsgs();return}
+  if(/^gsk_/i.test(ak)){
+   if(imgB64){_aiHist[_aiHist.length-1]={r:'b',t:'📷 Photo solve-er jonno Gemini API key lagbe — Groq key-te text proshno khub fast solve hoy!'};renderAiMsgs();return}
+   var gm=['openai/gpt-oss-120b','openai/gpt-oss-20b'],gans='';
+   var gmsgs=[{role:'system',content:sys}].concat(_aiHist.slice(-11,-1).filter(function(m){return m.t&&m.t!=='Thinking...'}).map(function(m){return {role:m.r==='u'?'user':'assistant',content:m.t}}));
+   for(var gi=0;gi<gm.length;gi++){
+    var gr=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ak},body:JSON.stringify({model:gm[gi],messages:gmsgs})});
+    var gd=await gr.json();
+    gans=gd&&gd.choices&&gd.choices[0]&&gd.choices[0].message&&gd.choices[0].message.content;
+    if(gans)break;
+   }
+   if(!gans){
+    try{
+     var ml=await fetch('https://api.groq.com/openai/v1/models',{headers:{'Authorization':'Bearer '+ak}});
+     var md=await ml.json();
+     var gcand=(md&&md.data||[]).map(function(x){return x.id}).filter(function(id){return !/whisper|guard|tts/i.test(id)});
+     if(gcand[0]){
+      var gr2=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ak},body:JSON.stringify({model:gcand[0],messages:gmsgs})});
+      var gd2=await gr2.json();
+      gans=gd2&&gd2.choices&&gd2.choices[0]&&gd2.choices[0].message&&gd2.choices[0].message.content;
+     }
+    }catch(ge){}
+   }
+   _aiHist[_aiHist.length-1]={r:'b',t:gans||'Groq AI busy ache, ektu por abar try koro.'};
+   renderAiMsgs();return;
+  }
   var _models=['gemini-3.8-flash','gemini-3.5-flash','gemini-3.8-flash'],data=null;
   for(var mi=0;mi<_models.length;mi++){
    var url='https://generativelanguage.googleapis.com/v1beta/models/'+_models[mi]+':generateContent?key='+encodeURIComponent(ak);
