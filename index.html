@@ -3046,7 +3046,7 @@ async function sendAi(){
   });
   if(imgB64&&hist.length){hist[hist.length-1].parts.push({inlineData:{mimeType:imgMime,data:imgB64}})}
   if(navigator.onLine===false){_aiHist[_aiHist.length-1]={r:'b',t:'📶 Internet nei — offline-e Krish AI kaj korbe na. Tobe tumi tomar **📥 Offline Saved** files, formulas ar cached notes porte paro!'};renderAiMsgs();return}
-  var _models=['gemini-3.8-flash','gemini-3.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'],data=null;
+  var _models=['gemini-3.8-flash','gemini-3.5-flash','gemini-3.8-flash'],data=null;
   for(var mi=0;mi<_models.length;mi++){
    var url='https://generativelanguage.googleapis.com/v1beta/models/'+_models[mi]+':generateContent?key='+encodeURIComponent(ak);
    var _ac=window.AbortController?new AbortController():null,_atm=_ac?setTimeout(function(){_ac.abort()},20000):null;
@@ -3060,6 +3060,20 @@ async function sendAi(){
    if(data&&data.candidates&&data.candidates[0])break;
    var em=(data&&data.error&&data.error.message)||'';
    if(!/high demand|overloaded|unavailable|not found|quota|rate|429|503/i.test(em)&&!(data&&data.error&&(data.error.code===429||data.error.code===503||data.error.code===404)))break;
+   if(mi<_models.length-1)await new Promise(function(r){setTimeout(r,1200)});
+  }
+  if((!data||!data.candidates||!data.candidates[0])&&data&&data.error&&/not found|no longer available|high demand|overloaded/i.test(data.error.message||'')){
+   try{
+    var mr=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(ak));
+    var mj=await mr.json();
+    var alt=(mj&&mj.models||[]).filter(function(m){return m.supportedGenerationMethods&&m.supportedGenerationMethods.indexOf('generateContent')>-1&&/flash/i.test(m.name)&&!/2\.5|2\.0|1\.5/i.test(m.name)}).map(function(m){return m.name.replace(/^models\//,'')});
+    for(var ai=0;ai<Math.min(alt.length,2);ai++){
+     var aurl='https://generativelanguage.googleapis.com/v1beta/models/'+alt[ai]+':generateContent?key='+encodeURIComponent(ak);
+     var ares=await fetch(aurl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});
+     var ad=await ares.json();
+     if(ad&&ad.candidates&&ad.candidates[0]){data=ad;break}
+    }
+   }catch(le){}
   }
   var ans=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
   _aiHist[_aiHist.length-1]={r:'b',t:ans||(data&&data.error&&data.error.message?'AI Error: '+data.error.message:'Sorry, could not solve that. Try again.')};

@@ -1,6 +1,6 @@
 /* SS Class 2.0 Service Worker — Offline Shell & Fast Mobile Network Cache */
-var SHELL_CACHE = 'ss-class-shell-v2';
-var CDN_CACHE = 'ss-class-cdn-v2';
+var SHELL_CACHE = 'ss-class-shell-v3';
+var CDN_CACHE = 'ss-class-cdn-v3';
 var SHELL_URLS = [
   './',
   './index.html'
