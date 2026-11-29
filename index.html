@@ -701,7 +701,7 @@ async function delC(col,id,c){
 function delBtn(col,x){return isT?'<button class="s" onclick="delC(\''+col+'\',\''+x._id+'\',\''+x.cls+'\')">✕</button>':''}
 function clsSel(all){return '<select id="f_cls">'+(all?'<option value="ALL">All Classes</option>':'')+CLASSES.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>'}
 function form(title,fields,col,extra){
- return '<details class="c"><summary><b>'+title+'</b></summary>'+fields.map(function(f){return '<input id="f_'+f[0]+'" type="'+(f[2]||'text')+'" placeholder="'+f[1]+'">'}).join('')+clsSel()+(extra||'')+
+ return '<details class="c"><summary><b>'+title+'</b></summary>'+fields.map(function(f){return '<input id="f_'+f[0]+'" type="'+(f[2]||'text')+'" placeholder="'+f[1]+'" value="'+qa(f[3]||'')+'">'}).join('')+clsSel()+(extra||'')+
  '<button onclick="add(\''+col+'\',\''+fields.map(function(f){return f[0]}).join(',')+'\')">Add</button></details>'}
 function newPw(){var used=S.students.map(function(x){return String(x.pw||x.ph||'')}),p;
  do{p=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)}while(used.indexOf(p)>-1);return p}
@@ -1495,17 +1495,27 @@ function matKindOf(x){var t=String(x.type||'');return t==='Handwritten notes'?'h
 function setMat(k){if(k&&!matKind)pushNav();matKind=k;matSub='';render();window.scrollTo(0,0)}
 function setSub(v){matSub=v;render()}
 function matForm(){var d=matKind==='hand'?0:matKind==='other'?2:1,o=['Handwritten notes','Typed notes','Question Paper','Test'];
- return form('Add Material',[['subject','Subject'],['title','Title'],['link','PDF / Drive link, or upload below']],'mat','<label class="t-lb">Type</label><select id="f_type">'+o.map(function(x,i){return '<option'+(i===d?' selected':'')+'>'+x+'</option>'}).join('')+'</select><label class="t-lb">Access type</label><select id="f_tier"><option value="free">🥉 Free (All students)</option><option value="plus">🥈 Plus (Coaching students)</option><option value="premium">🏅 Premium (Fee-cleared students)</option>'+(isEliteOn()?'<option value="elite">🎖️ Elite (Elite members only)</option>':'')+'</select><div class="mu" style="margin-top:8px">Or upload a file from this device (PDF or photo)</div><input id="f_file" type="file" accept=".pdf,image/*,video/*"><div id="f_prog" class="mu"></div>')}
+ return form('Add Material',[['subject','Subject','text','Physics'],['title','Title'],['link','PDF / Drive link, or upload below']],'mat','<label class="t-lb">Type</label><select id="f_type">'+o.map(function(x,i){return '<option'+(i===d?' selected':'')+'>'+x+'</option>'}).join('')+'</select><label class="t-lb">Access type</label><select id="f_tier"><option value="free">🥉 Free (All students)</option><option value="plus">🥈 Plus (Coaching students)</option><option value="premium">🏅 Premium (Fee-cleared students)</option>'+(isEliteOn()?'<option value="elite">🎖️ Elite (Elite members only)</option>':'')+'</select><div class="mu" style="margin-top:8px">Or upload a file from this device (PDF or photo)</div><input id="f_file" type="file" accept=".pdf,image/*,video/*"><div id="f_prog" class="mu"></div>')}
+var matCls='';function setMatCls(c){if(c&&!matCls)pushNav();matCls=c;matKind=null;matSub='';render();window.scrollTo(0,0)}
 function matView(){
- var all=mine(S.mat).filter(function(x){return isT||(!x.hidden&&(recTierOf(x)!=='elite'||isEliteOn()))}),h=isT?(matForm()+premSwitchCard()):'';
+ var h=isT?(matForm()+premSwitchCard()):'';
+ if(isT&&!matCls){
+  h+='<div class="t-sech"><span>Select Class</span></div><div class="grid">'+CLASSES.map(function(c){
+   var cnt=S.mat.filter(function(x){return x.cls===c}).length;
+   return tile('mat','Class '+c,cnt+(cnt===1?' file':' files'),false,"setMatCls('"+c+"')")
+  }).join('')+'</div>';
+  return h;
+ }
+ var all=mine(S.mat).filter(function(x){return (isT||(!x.hidden&&(recTierOf(x)!=='elite'||isEliteOn())))&&(!isT||x.cls===matCls)});
  if(!matKind){
+  if(isT)h+='<button class="t-back" onclick="setMatCls(\'\')">‹ All Classes</button>';
   var n={hand:0,typed:0,other:0};all.forEach(function(x){n[matKindOf(x)]++});
-  h+='<div class="t-sech"><span>Study material</span></div><div class="grid">'+tile('hand','Handwritten notes',n.hand+(n.hand===1?' file':' files'),false,"setMat('hand')")+tile('typed','Typed notes',n.typed+(n.typed===1?' file':' files'),false,"setMat('typed')")+'</div>';
-  if(n.other)h+='<div class="c srow" style="margin-top:12px" onclick="setMat(\'other\')"><div class="si"><b>Question papers &amp; tests</b><span class="mu">'+n.other+(n.other===1?' file':' files')+'</span></div><span class="mu">›</span></div>';
+  h+='<div class="t-sech"><span>'+(isT?'Class '+esc(matCls)+' · Material':'Study material')+'</span></div><div class="grid">'+tile('hand','Handwritten notes',n.hand+(n.hand===1?' file':' files'),false,"setMat('hand')")+tile('typed','Typed notes',n.typed+(n.typed===1?' file':' files'),false,"setMat('typed')")+'</div>';
+  if(n.other||isT)h+='<div class="c srow" style="margin-top:12px" onclick="setMat(\'other\')"><div class="si"><b>Question papers &amp; tests</b><span class="mu">'+n.other+(n.other===1?' file':' files')+'</span></div><span class="mu">›</span></div>';
   return h}
  var list=all.filter(function(x){return matKindOf(x)===matKind}),subs=[];
  list.forEach(function(x){var s=x.subject||'Other';if(subs.indexOf(s)<0)subs.push(s)});subs.sort();
- h+='<button class="t-back" onclick="setMat(null)">‹ Study material</button><div style="margin:4px 2px 6px"><h2 style="margin:0">'+MATK[matKind]+'</h2><span class="mu">'+list.length+(list.length===1?' file':' files')+'</span></div>';
+ h+='<button class="t-back" onclick="setMat(null)">‹ '+(isT?'Class '+esc(matCls):'Study material')+'</button><div style="margin:4px 2px 6px"><h2 style="margin:0">'+MATK[matKind]+'</h2><span class="mu">'+(isT?'Class '+esc(matCls)+' · ':'')+list.length+(list.length===1?' file':' files')+'</span></div>';
  var hasBm=!isT&&list.some(function(x){return isBm(x._id)});
  if(subs.length>1||hasBm)h+='<div class="t-chips">'+[''].concat(subs).concat(hasBm?['__BM__']:[]).map(function(s){return '<button type="button" class="'+(matSub===s?'on':'')+'" data-sub="'+qa(s)+'" onclick="setSub(this.dataset.sub)">'+(s==='__BM__'?'★ Saved':(s?esc(s):'All'))+'</button>'}).join('')+'</div>';
  h+=progressBar(list,'mat');
@@ -1533,7 +1543,7 @@ function specialView(){
  h+='<div class="t-sech"><span>🎖️ Special Section</span><span class="t-chip elite">Elite</span></div>';
  if(isT){
   h+=eliteSwitchCard();
-  h+=form('Add Special Material',[['subject','Subject'],['title','Title'],['link','PDF / Drive link, or upload below']],'special',
+  h+=form('Add Special Material',[['subject','Subject','text','Physics'],['title','Title'],['link','PDF / Drive link, or upload below']],'special',
    '<label class="t-lb">Subsection</label><select id="f_sub">'+subs.map(function(s){return '<option value="'+s[0]+'"'+(spSub===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select>'+
    '<div class="mu" style="margin-top:8px">Or upload a file from this device (PDF or photo)</div><input id="f_file" type="file" accept=".pdf,image/*"><div id="f_prog" class="mu"></div>');
  }else if(!isEliteOn()){
