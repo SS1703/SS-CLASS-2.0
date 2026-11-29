@@ -2202,9 +2202,13 @@ async function dlCsv(name,rows){
   var f=new File([blob],name,{type:'text/csv'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}
  }catch(e){}
- var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
- if(navigator.clipboard)try{await navigator.clipboard.writeText(csv);toast('CSV downloaded / copied to clipboard ✓')}catch(e){}
+ try{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}catch(e){}
+ window._lastCsv=csv;
+ openViewerShell(name);
+ var stg=$('vstage');
+ stg.innerHTML='<div style="width:100%;max-width:640px;background:var(--surface);padding:14px;border-radius:14px;border:1px solid var(--line)"><div class="row" style="margin-bottom:10px"><b>📊 '+esc(name)+'</b><button onclick="copyLastCsv()">📋 Copy All</button></div><div style="overflow:auto;max-height:60vh;font-size:.82rem"><table style="width:100%;border-collapse:collapse">'+rows.map(function(r,ri){return '<tr style="border-bottom:1px solid var(--line);'+(ri===0?'font-weight:700;background:var(--bg2)':'')+'">'+r.map(function(c){return '<td style="padding:6px 8px;white-space:nowrap">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div><p class="mu" style="margin:10px 0 0;font-size:.8rem">Tip: Tap Copy All and paste into Excel/Google Sheets, or open app in Chrome to download .csv directly.</p></div>';
 }
+function copyLastCsv(){if(window._lastCsv&&navigator.clipboard)navigator.clipboard.writeText(window._lastCsv).then(function(){toast('Copied! Paste in Excel / Sheets ✓')}).catch(function(){})}
 function exportStatusCsv(){
  var rows=statusRows(rptM);if(!rows.length){alert('No students yet');return}
  var data=[['#','Student','ID','Class','App Installed','Last Seen','Time Used (min)','Opens','Fee Due (Rs)']];
