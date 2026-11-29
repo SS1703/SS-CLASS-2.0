@@ -2399,19 +2399,29 @@ function startLbChatListen(){
  },function(){});
 }
 
+async function getMicStream(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Mic API unavailable in this APK/browser');
+ return await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+}
 async function toggleLiveAudio(){
  if(!isT)return;
- if(_lbStream&&_lbStream.getAudioTracks().length){
+ var tr=_lbStream&&_lbStream.getAudioTracks().filter(function(t){return t.readyState==='live'});
+ if(tr&&tr.length){
   _lbAudOn=!_lbAudOn;
-  _lbStream.getAudioTracks().forEach(function(t){t.enabled=_lbAudOn});
+  tr.forEach(function(t){t.enabled=_lbAudOn});
   lbRenderTools();lbSyncNow();
   return;
  }
+ _lbStream=null;
  try{
-  _lbStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
-  _lbAudOn=true;lbRenderTools();lbSyncNow();
+  _lbStream=await getMicStream();
+  _lbAudOn=true;
+  if(_lbRec&&_lbRec.state==='recording'){await stopAutoRec();startAutoRec()}
+  lbRenderTools();lbSyncNow();
   if(!_lbRecOnly)startTeacherRtc();
- }catch(e){alert('Microphone permission is needed for voice: '+(e.message||''))}
+ }catch(e){
+  alert('Microphone could not start: '+(e.message||e.name||'Permission denied')+'.\n\nIf you are inside the Android APK, update AndroidManifest.xml & MainActivity.java and rebuild the APK — OR open the app link in Chrome browser.');
+ }
 }
 function startTeacherRtc(){
  if(_lbRtcUnsub)_lbRtcUnsub();
@@ -2480,7 +2490,7 @@ async function openLiveBoard(cls,recOnly){
   if(existing&&existing.pages){try{_lbPages=JSON.parse(existing.pages);_lbPg=existing.pg||0}catch(e){_lbPages=[{bg:'blank',st:[]}];_lbPg=0}}
   else{_lbPages=[{bg:'blank',st:[]}];_lbPg=0}
   lbTick();lbPaint();
-  if(!_lbStream){try{_lbStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});_lbAudOn=true;if(!_lbRecOnly)startTeacherRtc()}catch(e){_lbAudOn=false;toast('Mic not granted — recording board only')}}
+  if(!_lbStream){try{_lbStream=await getMicStream();_lbAudOn=true;if(!_lbRecOnly)startTeacherRtc()}catch(e){_lbAudOn=false;toast('Mic off — tap 🎙️ Mic or open in Chrome')}}
   startAutoRec();lbRenderTools();lbSyncNow();
  }else{
   if(me){fs.collection('attendance').doc('liveboard_'+_lbCls+'_'+me._id).set({lid:'liveboard_'+_lbCls,sid:me._id,name:me.name,cls:me.cls,month:curM(),ts:Date.now()},{merge:true}).catch(function(){})}
