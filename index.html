@@ -359,10 +359,10 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 .lb-dot{width:8px;height:8px;border-radius:99px;background:#ef4444;animation:lbp 1.2s infinite}
 @keyframes lbp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 .lb-main{flex:1;position:relative;display:flex;overflow:hidden}
-.lb-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at center,#1b2232 0%,#0d111a 100%);padding:10px 10px 76px}
-#lb_cv{max-width:100%;max-height:100%;aspect-ratio:3/2;background:#ffffff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);touch-action:none;cursor:crosshair}
-.lb-dock{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:18px;background:rgba(24,30,43,.94);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 32px rgba(0,0,0,.45);backdrop-filter:blur(14px);max-width:96vw;overflow-x:auto;z-index:5}
-.lb-dock button{min-height:34px;padding:6px 10px;font-size:.78rem;border-radius:10px;white-space:nowrap;background:rgba(255,255,255,.08);color:#f3f4f6;border:1px solid rgba(255,255,255,.12)}
+.lb-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at center,#1b2232 0%,#0d111a 100%);padding:8px}
+#lb_cv{max-width:100%;max-height:100%;aspect-ratio:3/2;background:#ffffff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5);touch-action:none;cursor:crosshair}
+.lb-dock{flex:none;display:flex;align-items:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#151a26;border-top:1px solid rgba(255,255,255,.12);overflow-x:auto;z-index:5}
+.lb-dock button{min-height:38px;padding:6px 11px;font-size:.82rem;border-radius:10px;white-space:nowrap;background:rgba(255,255,255,.09);color:#f3f4f6;border:1px solid rgba(255,255,255,.14)}
 .lb-dock button.on{background:#d8b872;color:#14171f;border-color:#d8b872;font-weight:700}
 .lb-cbtn{width:24px;height:24px;min-width:24px;min-height:24px;padding:0!important;border-radius:99px!important;border:2px solid rgba(255,255,255,.3)!important}
 .lb-cbtn.on{outline:2px solid #d8b872;outline-offset:2px}
@@ -508,7 +508,7 @@ html{scroll-behavior:auto!important}
 :root[data-theme=dark]{--bg:#0e1118;--bg2:#151924;--surface:#181d2b;--surface2:#141824;--tx:#f7f2e4;--mu:#c2c6d1;--ac:#e6c67c;--gold:#e6c67c;--gold1:#e6c67c;--gold2:#e6c67c;--line:rgba(247,242,228,.15);--line2:rgba(247,242,228,.26)}
 </style></head><body class="booting"><div id="boot"><div class="skel-wrap" id="bootspin"><div class="skel" style="height:46px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="skel" style="height:96px"></div><div class="skel" style="height:96px"></div></div><div class="skel" style="height:72px"></div><div class="skel" style="height:72px"></div></div><div class="mu" id="bootmsg">Loading...</div><div id="bootact" class="hide" style="display:flex;gap:8px"><button id="bootretry">Try again</button><button class="s" id="bootout">Log out</button></div></div><div id="splash"><img alt=""><div class="sn">SS Class 2.0</div></div><button id="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Top">↑</button><div id="toast" role="status"></div><div id="dlg" style="position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;background:rgba(20,23,31,.55);backdrop-filter:blur(5px)"><div class="sheet" style="width:min(100%,520px);background:var(--surface);border-radius:30px 30px 0 0;padding:14px 22px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line2)"><div class="grab" style="width:42px;height:4px;border-radius:4px;background:var(--line2);margin:0 auto 14px"></div><p id="dlg-msg" style="margin:0 0 12px;font-weight:600"></p><input id="dlg-inp" class="hide" style="margin-bottom:12px"><div class="t-two"><button class="s" id="dlg-no">Cancel</button><button id="dlg-yes">Confirm</button></div></div></div><div id="modal"><div class="sheet"><div class="grab"></div><pre id="mtxt"></pre><button id="mok" style="width:100%">OK</button></div></div><button id="ai_fab" class="ai-fab hide" title="Ask Krish AI">👽</button>
 <div id="aibox"><div class="vbar"><div class="row" style="gap:8px"><b>👽 Krish · 24/7 Helper</b><span class="t-chip ok">Online</span></div><div class="row" style="gap:6px"><button class="s" style="min-height:34px;padding:4px 10px" onclick="clearAi()">Clear</button><button class="s" style="min-height:34px;padding:4px 12px" onclick="closeAi()">Close</button></div></div><div class="t-chips" style="padding:8px 12px 0;margin:0"><button type="button" onclick="aiAsk('My fee & membership status')">💰 Fee &amp; Tier</button><button type="button" onclick="aiAsk('Next class, attendance & homework')">📅 My Study</button><button type="button" onclick="aiAsk('App help offline & device lock')">📥 App Help</button><button type="button" onclick="aiAsk('Key formulas')">📐 Formulas</button></div><div class="ai-msgs" id="ai_msgs"></div><div class="ai-in"><input id="ai_inp" placeholder="Ask Krish about fees, class, math, formulas..." onkeydown="if(event.key==='Enter')sendAi()"><button onclick="sendAi()">Send</button></div></div>
-<div id="liveboard"><div class="lb-bar"><div class="row" style="gap:8px"><span class="lb-live-pill"><i class="lb-dot"></i>LIVE <span id="lb_timer">00:00</span></span><b id="lb_title" style="font-size:.95rem">Class Live</b><span id="lb_aud_st" style="font-size:.78rem;color:#9ca3af"></span></div><div class="row" style="gap:6px" id="lb_top_acts"></div></div><div class="lb-main"><div class="lb-stage"><div id="lb_poll_box"></div><canvas id="lb_cv" width="1200" height="800"></canvas><div class="lb-dock" id="lb_tools"></div><audio id="lb_audio" autoplay playsinline></audio></div><div class="lb-chat" id="lb_chat"><div class="row" style="padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)"><b>💬 Live Chat &amp; Doubts</b><button class="s" style="min-height:30px;padding:4px 10px" onclick="toggleLbChat()">✕</button></div><div class="lb-chat-msgs" id="lb_chat_msgs"></div><div class="lb-chat-in"><input id="lb_cin" placeholder="Ask a doubt or message..." onkeydown="if(event.key==='Enter')sendLbChat()"><button style="min-height:38px;padding:6px 12px" onclick="sendLbChat()">Send</button></div></div></div></div>
+<div id="liveboard"><div class="lb-bar"><div class="row" style="gap:8px"><span class="lb-live-pill"><i class="lb-dot"></i>LIVE <span id="lb_timer">00:00</span></span><b id="lb_title" style="font-size:.95rem">Class Live</b><span id="lb_aud_st" style="font-size:.78rem;color:#9ca3af"></span></div><div class="row" style="gap:6px" id="lb_top_acts"></div></div><div class="lb-main"><div class="lb-stage"><div id="lb_poll_box"></div><canvas id="lb_cv" width="1200" height="800"></canvas><audio id="lb_audio" autoplay playsinline></audio></div><div class="lb-chat" id="lb_chat"><div class="row" style="padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)"><b>💬 Live Chat &amp; Doubts</b><button class="s" style="min-height:30px;padding:4px 10px" onclick="toggleLbChat()">✕</button></div><div class="lb-chat-msgs" id="lb_chat_msgs"></div><div class="lb-chat-in"><input id="lb_cin" placeholder="Ask a doubt or message..." onkeydown="if(event.key==='Enter')sendLbChat()"><button style="min-height:38px;padding:6px 12px" onclick="sendLbChat()">Send</button></div></div></div><div class="lb-dock" id="lb_tools"></div></div>
 <div id="viewer" oncontextmenu="return false" ondragstart="return false"><div class="vbar"><b id="vtitle">Viewer</b><button class="s" style="min-height:36px;padding:6px 14px" onclick="closeViewer()">Close</button></div><div class="vbody" id="vbody"><div class="vstage" id="vstage"></div></div><div id="vshield"><b style="font-size:1.15rem">Protected Content</b><p style="max-width:320px;opacity:.85;margin:8px 0 16px">Screen capture and downloads are disabled for lectures and study material.</p><button onclick="unshieldViewer()">Resume viewing</button></div></div><div class="w">
 
 <div id="home">
@@ -2257,10 +2257,10 @@ function lbRenderTools(){
    '<button class="s t-danger" onclick="endLiveClass()">'+(_lbRecOnly?'Save Video':'End &amp; Save')+'</button>'+
    '<button class="s" onclick="closeLiveBoard()">Close</button>';
   var cols=['#1f2430','#2563eb','#dc2626','#16a34a','#d97706','#ffffff'];
-  var tools=[['pen','✏️ Pen'],['hi','🖍️ Mark'],['laser','🔴 Laser'],['rect','⬜ Box'],['line','📏 Line'],['text','T Text'],['er','🧹 Erase']];
+  var tools=[['pen','✏️'],['hi','🖍️'],['er','🧹'],['laser','🔴'],['line','📏'],['rect','⬜'],['text','T']];
   tl.innerHTML=tools.map(function(t){return '<button class="'+(_lbTool===t[0]?'on':'')+'" onclick="lbSetTool(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+
    cols.map(function(c){return '<button class="lb-cbtn'+(_lbCol===c&&_lbTool!=='er'?' on':'')+'" style="background:'+c+'" onclick="lbSetCol(\''+c+'\')"></button>'}).join('')+
-   [3,6,11].map(function(s){return '<button class="'+(_lbSz===s?'on':'')+'" onclick="lbSetSz('+s+')">'+s+'px</button>'}).join('')+
+   [[3,'S'],[6,'M'],[11,'L']].map(function(s){return '<button class="'+(_lbSz===s[0]?'on':'')+'" onclick="lbSetSz('+s[0]+')">'+s[1]+'</button>'}).join('')+
    '<button onclick="lbUndo()">↩</button><button onclick="lbRedoFn()">↪</button><button onclick="lbClearPg()">🗑</button>'+
    '<button onclick="lbCycleBg()">BG:'+( (_lbPages[_lbPg]&&_lbPages[_lbPg].bg)||'blank')+'</button>'+
    '<button onclick="lbPrevPg()">‹</button><span style="font-size:.78rem;color:#d1d5db;padding:0 4px">P'+(_lbPg+1)+'/'+_lbPages.length+'</span><button onclick="lbNextPg()">›</button>'+
@@ -2280,7 +2280,7 @@ function lbSetSz(s){_lbSz=s;lbRenderTools()}
 function lbUndo(){if(!isT)return;var pg=_lbPages[_lbPg];if(pg&&pg.st.length){_lbRedo.push(pg.st.pop());lbPaint();lbSyncNow()}}
 function lbRedoFn(){if(!isT||!_lbRedo.length)return;var pg=_lbPages[_lbPg];if(pg){pg.st.push(_lbRedo.pop());lbPaint();lbSyncNow()}}
 function lbClearPg(){if(!isT)return;var pg=_lbPages[_lbPg];if(pg){_lbRedo=[];pg.st=[];lbPaint();lbSyncNow()}}
-function lbCycleBg(){if(!isT)return;var bgs=['blank','ruled','grid','dark'],pg=_lbPages[_lbPg];if(!pg)return;pg.bg=bgs[(bgs.indexOf(pg.bg||'blank')+1)%bgs.length];lbPaint();lbRenderTools();lbSyncNow()}
+function lbCycleBg(){if(!isT)return;var bgs=['blank','ruled','grid','dark'],pg=_lbPages[_lbPg];if(!pg)return;var nbg=bgs[(bgs.indexOf(pg.bg||'blank')+1)%bgs.length];pg.bg=nbg;if(nbg==='dark'&&_lbCol==='#1f2430')_lbCol='#ffffff';else if(nbg!=='dark'&&_lbCol==='#ffffff')_lbCol='#1f2430';lbPaint();lbRenderTools();lbSyncNow()}
 function lbPrevPg(){if(_lbPg>0){_lbPg--;lbPaint();lbRenderTools();if(isT)lbSyncNow()}}
 function lbNextPg(){if(_lbPg<_lbPages.length-1){_lbPg++;lbPaint();lbRenderTools();if(isT)lbSyncNow()}}
 function lbAddPg(){if(!isT)return;_lbPages.push({bg:(_lbPages[_lbPg]&&_lbPages[_lbPg].bg)||'blank',st:[]});_lbPg=_lbPages.length-1;_lbRedo=[];lbPaint();lbRenderTools();lbSyncNow()}
@@ -2499,7 +2499,7 @@ function openLiveBoard(cls,recOnly){
  }
 }
 function closeLiveBoard(){
- _lbOpen=false;clearInterval(_lbTimerId);$('liveboard').classList.remove('on');
+ _lbOpen=false;clearInterval(_lbTimerId);clearInterval(_lbKeepT);if(_lbRec&&_lbRec.state==='recording'){try{_lbRec.stop()}catch(e){}}_lbRec=null;$('liveboard').classList.remove('on');
  if(_lbUnsub){_lbUnsub();_lbUnsub=null}
  if(_lbRtcUnsub){_lbRtcUnsub();_lbRtcUnsub=null}
  if(_lbChatUnsub){_lbChatUnsub();_lbChatUnsub=null}
@@ -2508,22 +2508,30 @@ function closeLiveBoard(){
  Object.keys(_lbPeers).forEach(function(k){try{_lbPeers[k].close()}catch(e){}});_lbPeers={};
  var a=$('lb_audio');if(a)a.srcObject=null;
 }
+var _lbRecMime='video/webm',_lbKeepT=0;
 function startAutoRec(){
  try{
   if(_lbRec&&_lbRec.state==='recording')return;
-  var cv=$('lb_cv');if(!cv||!cv.captureStream||!window.MediaRecorder)return;
+  var cv=$('lb_cv');if(!cv||!cv.captureStream||!window.MediaRecorder){toast('Recording not supported on this browser');return}
   var vs=cv.captureStream(15),tracks=vs.getVideoTracks().slice();
-  try{_lbAc=new (window.AudioContext||window.webkitAudioContext)();_lbDest=_lbAc.createMediaStreamDestination();if(_lbStream)_lbAc.createMediaStreamSource(_lbStream).connect(_lbDest);tracks=tracks.concat(_lbDest.stream.getAudioTracks())}catch(e){}
-  var ms=new MediaStream(tracks),mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')?'video/webm;codecs=vp8,opus':'video/webm';
-  _lbRecChunks=[];_lbRec=new MediaRecorder(ms,{mimeType:mime,videoBitsPerSecond:600000});
+  try{_lbAc=new (window.AudioContext||window.webkitAudioContext)();if(_lbAc.state==='suspended')_lbAc.resume().catch(function(){});_lbDest=_lbAc.createMediaStreamDestination();if(_lbStream)_lbAc.createMediaStreamSource(_lbStream).connect(_lbDest);tracks=tracks.concat(_lbDest.stream.getAudioTracks())}catch(e){}
+  var ms=new MediaStream(tracks);
+  var cands=['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm','video/mp4'];
+  var picked='';for(var i=0;i<cands.length;i++){try{if(MediaRecorder.isTypeSupported(cands[i])){picked=cands[i];break}}catch(e){}}
+  _lbRecMime=picked||'video/webm';
+  _lbRecChunks=[];
+  _lbRec=picked?new MediaRecorder(ms,{mimeType:picked,videoBitsPerSecond:600000}):new MediaRecorder(ms,{videoBitsPerSecond:600000});
   _lbRec.ondataavailable=function(e){if(e.data&&e.data.size>0)_lbRecChunks.push(e.data)};
-  _lbRec.start(2000);
- }catch(e){}
+  _lbRec.start(1000);
+  clearInterval(_lbKeepT);_lbKeepT=setInterval(function(){if(_lbOpen&&!_lbDraw)lbPaint()},1000);
+ }catch(e){alert('Could not start recording: '+(e.message||e))}
 }
 function stopAutoRec(){
+ clearInterval(_lbKeepT);
  return new Promise(function(res){
   if(!_lbRec||_lbRec.state==='inactive'){res(null);return}
-  _lbRec.onstop=function(){var b=new Blob(_lbRecChunks,{type:'video/webm'});_lbLastBlob=b;_lbRec=null;_lbRecChunks=[];if(_lbAc){try{_lbAc.close()}catch(e){}_lbAc=null;_lbDest=null}res(b)};
+  _lbRec.onstop=function(){var b=new Blob(_lbRecChunks,{type:_lbRecMime||'video/webm'});_lbLastBlob=b;_lbRec=null;_lbRecChunks=[];if(_lbAc){try{_lbAc.close()}catch(e){}_lbAc=null;_lbDest=null}res(b)};
+  try{if(_lbRec.requestData)_lbRec.requestData()}catch(e){}
   try{_lbRec.stop()}catch(e){res(null)}
  });
 }
@@ -2547,17 +2555,21 @@ async function endLiveClass(){
  if(!wasRecOnly)try{await fs.collection('classes').doc(cls).collection('board').doc('live').set({cls:cls,active:false,audio:false,laser:null,poll:null,ts:Date.now()},{merge:true})}catch(e){}
  var blob=await stopAutoRec();
  closeLiveBoard();
- if(blob&&blob.size>1024){
-  toast('Saving recorded class to Recorded tab...');
+ if(blob&&blob.size>100){
+  var ext=/mp4/i.test(blob.type||'')?'mp4':'webm';
+  var upBanner=document.createElement('div');upBanner.className='c';upBanner.style.cssText='position:fixed;left:16px;right:16px;bottom:80px;z-index:120;text-align:center;border-left:4px solid var(--ok)';
+  upBanner.innerHTML='<b>Uploading recorded class ('+fmtBytes(blob.size)+')...</b><div id="f_prog" class="mu" style="margin-top:4px">Starting upload...</div>';
+  document.body.appendChild(upBanner);
   try{
-   var url=await uploadFile(new File([blob],'live-'+cls+'-'+Date.now()+'.webm',{type:'video/webm'}));
+   var url=await uploadFile(new File([blob],'live-'+cls+'-'+Date.now()+'.'+ext,{type:blob.type||'video/webm'}));
    var dt=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
-   await fs.collection('classes').doc(cls).collection('rec').add({cls:cls,title:'Class '+cls+' Live · '+dt,link:url,file:'live.webm',bytes:blob.size||0,tier:'plus',ts:Date.now()});
-   toast('Recorded class saved automatically! 🎬');
+   await fs.collection('classes').doc(cls).collection('rec').add({cls:cls,title:'Class '+cls+(wasRecOnly?' Lecture':' Live')+' · '+dt,link:url,file:'live.'+ext,bytes:blob.size||0,tier:'plus',ts:Date.now()});
+   upBanner.remove();toast('Recorded class saved to Recorded tab! 🎬');
   }catch(e){
-   alert('Auto-upload failed ('+(e.message||'file too big')+'). You can share or save it from YouTube button.');
+   upBanner.remove();
+   alert('Auto-upload failed: '+(e.message||'Check internet or file size (<100MB)')+'.');
   }
- }else{toast('Live class ended')}
+ }else{alert('Recording was empty. Draw on the board or turn on Mic before saving.')}
 }
 
 
