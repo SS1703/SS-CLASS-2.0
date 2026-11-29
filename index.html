@@ -1214,7 +1214,14 @@ async function reportPdf(){
   d.setFontSize(9);var c=[String(i+1),lat(r.s.name).slice(0,28),lat(r.s.cls),r.inst?'Yes':'No',r.last?fdate(r.last):'Never',fmtMin(r.min),String(r.opens),r.due>0?'Rs '+r.due:'Clear'];
   c.forEach(function(t,k){d.text(t,X[k],y)});y+=17});
  var n=d.getNumberOfPages();for(var p=1;p<=n;p++){d.setPage(p);d.setFontSize(8);d.setTextColor(120);d.text('Page '+p+' of '+n,40,820)}
- d.save('SS-Class-activity-'+m+'.pdf')}
+ var fn='SS-Class-activity-'+m+'.pdf',blob=d.output('blob');
+ try{
+  var f=new File([blob],fn,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:fn});return}
+ }catch(e){}
+ try{d.save(fn)}catch(e){}
+ openInViewer(fn,'','report.pdf',null,{blob:blob,mime:'application/pdf'});
+}
 function reportPrint(m,rows){var w=window.open('','_blank');if(!w){alert('Popup was blocked. Please allow popups in your browser.');return}
  w.document.write('<!doctype html><title>Activity report '+m+'</title><style>body{font:13px sans-serif;margin:24px;color:#1d2330}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left}th{background:#1d2330;color:#fff}</style><h2>SS Class 2.0: student activity report</h2><p>Month: '+esc(mName(m))+'</p><table><tr><th>#</th><th>Student</th><th>Class</th><th>App</th><th>Last seen</th><th>Time used</th><th>Opened</th><th>Fee</th></tr>'+
  rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.s.name)+'</td><td>'+esc(r.s.cls)+'</td><td>'+(r.inst?'Yes':'No')+'</td><td>'+esc(fdate(r.last))+'</td><td>'+esc(fmtMin(r.min))+'</td><td>'+r.opens+'</td><td>'+(r.due>0?'Rs '+r.due:'Clear')+'</td></tr>'}).join('')+'</table><scr'+'ipt>setTimeout(function(){print()},300)<\/scr'+'ipt>');w.document.close()}
@@ -2188,9 +2195,15 @@ async function commitDeletes(refs){
 }
 
 /* ---- CSV / Excel export ---- */
-function dlCsv(name,rows){
+async function dlCsv(name,rows){
  var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();
+ var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+ try{
+  var f=new File([blob],name,{type:'text/csv'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}
+ }catch(e){}
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ if(navigator.clipboard)try{await navigator.clipboard.writeText(csv);toast('CSV downloaded / copied to clipboard ✓')}catch(e){}
 }
 function exportStatusCsv(){
  var rows=statusRows(rptM);if(!rows.length){alert('No students yet');return}
