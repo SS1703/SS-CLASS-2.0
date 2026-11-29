@@ -688,6 +688,7 @@ var CLOUD="msi0libt",PRESET="ssclass",DEL_WORKER="";
 var DOM="@ssclass.app";
 firebase.initializeApp(CFG);
 var auth=firebase.auth(),fs=firebase.firestore();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
 fs.enablePersistence({synchronizeTabs:true}).catch(function(){});
 var CLASSES=['IX','X','XI','XII']; // add or rename classes here
 var S={attempts:[],secrets:[],students:[],live:[],board:[],rec:[],mat:[],special:[],pay:[],ok:[],dues:[],settings:[],usage:[],activity:[],results:[],tests:[],reminders:[],notices:[],hw:[],formulas:[],leaderboards:[],attendance:[],submissions:[],progress:[],doubts:[],_c:{}},me=null,isT=false,tab='live',unsubs=[],_signingUp=false;
@@ -756,16 +757,33 @@ function bootDone(){document.body.classList.remove('booting')}
 function bootFail(m){$('bootspin').style.display='none';$('bootmsg').textContent=m;$('bootact').classList.remove('hide');
  $('bootretry').onclick=function(){location.reload()};
  $('bootout').onclick=function(){auth.signOut().then(bootDone,bootDone)}}
-setTimeout(function(){if(document.body.classList.contains('booting'))bootFail('This is taking longer than usual. Check your internet connection.')},8000);
+setTimeout(function(){if(document.body.classList.contains('booting')){if(!tryOfflineRestore())bootFail('This is taking longer than usual. Check your internet connection.')}},8000);
 function fade(el){el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');setTimeout(function(){el.classList.remove('fadein')},600)}
 function setBusy(b,on){if(!b)return;if(!b.dataset.l)b.dataset.l=b.textContent;b.disabled=on;b.textContent=on?'Signing in...':b.dataset.l}
 function loginBtns(){return [$('fS').querySelector('button'),$('fT').querySelector('button')]}
 function resetLoginBtns(){loginBtns().forEach(function(b){setBusy(b,false)})}
+function clearLastUid(){try{localStorage.removeItem('ss_last_uid')}catch(e){}}
+function setLastUid(o){try{localStorage.setItem('ss_last_uid',JSON.stringify(o))}catch(e){}}
+function tryOfflineRestore(){
+ try{
+  var raw=localStorage.getItem('ss_last_uid');if(!raw)return false;
+  var lu=JSON.parse(raw);if(!lu)return false;
+  if(lu.r==='t'){stopAll();isT=true;me={name:'Teacher'};start();bootDone();toast('📶 Offline Mode — Teacher session');return true}
+  if(lu.r==='s'&&lu.id){
+   var cached=loadStateCache(lu.id);if(!cached||!cached.me)return false;
+   if(cached.me.deviceId&&cached.me.deviceId!==getDeviceId())return false;
+   stopAll();isT=false;me=cached.me;me._id=lu.id;
+   if(cached.S){_CACHE_KEYS.forEach(function(k){if(cached.S[k])S[k]=cached.S[k]})}
+   start();bootDone();toast('📶 Offline Mode — Saved study data');return true;
+  }
+ }catch(e){}
+ return false;
+}
 auth.onAuthStateChanged(function(u){
- if(!u){stopAll();me=null;isT=false;['sid','spw','temail','tpw'].forEach(function(i){$(i).value=''});resetLoginBtns();
+ if(!u){if(navigator.onLine===false&&tryOfflineRestore())return;stopAll();me=null;isT=false;['sid','spw','temail','tpw'].forEach(function(i){$(i).value=''});resetLoginBtns();
   if($('ai_fab'))$('ai_fab').classList.add('hide');$('app').classList.add('hide');$('home').classList.remove('hide');fade($('home'));applyLang();bootDone();return}
  var em=(u.email||'').toLowerCase();
- if(em===TEACHER.toLowerCase()){stopAll();isT=true;me={name:'Teacher'};['students','secrets','attempts','pay','ok','dues','settings','usage','activity','results','reminders','attendance','submissions','progress','doubts'].forEach(function(k){listen(k)});['live','board','rec','mat','special','tests','notices','hw','formulas','leaderboards'].forEach(function(k){CLASSES.forEach(function(c){listenC(k,c)})});watchGrading();verifyBanner(u);start();bootDone();return}
+ if(em===TEACHER.toLowerCase()){stopAll();isT=true;me={name:'Teacher'};setLastUid({r:'t'});['students','secrets','attempts','pay','ok','dues','settings','usage','activity','results','reminders','attendance','submissions','progress','doubts'].forEach(function(k){listen(k)});['live','board','rec','mat','special','tests','notices','hw','formulas','leaderboards'].forEach(function(k){CLASSES.forEach(function(c){listenC(k,c)})});watchGrading();verifyBanner(u);start();bootDone();return}
  if(_signingUp)return;
  if(!em.endsWith(DOM)){auth.signOut();msg('Account not found.');return}
  var id=em.split('@')[0].toUpperCase();
@@ -816,7 +834,7 @@ function loadStudentAccount(u,id){
   listen('settings');['live','board','rec','mat','special','tests','notices','hw','formulas','leaderboards'].forEach(function(k){listenC(k,me.cls)});
   ['pay','ok','dues','results','attempts','attendance','submissions','progress','usage'].forEach(function(k){listen(k,fs.collection(k).where('sid','==',id))});
   listen('doubts',fs.collection('doubts').where('cls','==',me.cls));
-  start();unsubs.push(fs.collection('students').doc(id).onSnapshot(function(sd){if(!sd.exists)return;var nd=sd.data();if(nd.deviceId&&nd.deviceId!==getDeviceId()){auth.signOut();msg('🔒 Logged out: This ID was unlocked and opened on another device.');return}me=nd;me._id=id;$('who').textContent='Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';softRender()},function(){}));syncPush();bootDone()}).catch(function(e){
+  setLastUid({r:'s',id:id});saveStateCache();start();unsubs.push(fs.collection('students').doc(id).onSnapshot(function(sd){if(!sd.exists)return;var nd=sd.data();if(nd.deviceId&&nd.deviceId!==getDeviceId()){auth.signOut();msg('🔒 Logged out: This ID was unlocked and opened on another device.');return}me=nd;me._id=id;$('who').textContent='Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';softRender()},function(){}));syncPush();bootDone()}).catch(function(e){
   if(!auth.currentUser||auth.currentUser.uid!==u.uid)return;
   if(e&&e.code==='permission-denied'){auth.signOut();msg('This account has no access.');return}
   var cached=loadStateCache(id);
@@ -830,7 +848,7 @@ function loadStudentAccount(u,id){
    me=cached.me;me._id=id;
    if(cached.S){_CACHE_KEYS.forEach(function(k){if(cached.S[k])S[k]=cached.S[k]})}
    attachStuListeners(id);
-   start();
+   setLastUid({r:'s',id:id});start();
    unsubs.push(fs.collection('students').doc(id).onSnapshot(function(sd){if(!sd.exists)return;var nd=sd.data();if(nd.deviceId&&nd.deviceId!==getDeviceId()){auth.signOut();msg('🔒 Logged out: This ID was unlocked and opened on another device.');return}me=nd;me._id=id;$('who').textContent='Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';saveStateCache();softRender()},function(){}));
    bootDone();
    toast(navigator.onLine===false?'📶 Offline Mode — Loaded saved study data':'⚠️ Slow network — Loaded cached data, syncing...');
@@ -844,7 +862,7 @@ function start(){resetLoginBtns();var hl=document.querySelector('.hero .logo');i
  renderDrawer();
  $('tabs').classList.toggle('many',t.length>6);
  if($('notifbtn'))$('notifbtn').classList.toggle('hide',!isT);if($('ai_fab'))$('ai_fab').classList.toggle('hide',!isAiOn());go('home');applyLang();updateNet();updateNotifBadge();if(!isT)trackStart()}
-function logout(){auth.signOut()}
+function logout(){clearLastUid();auth.signOut()}
 var _inPop=false;
 function pushNav(){if(!_inPop)try{history.pushState({ss:1},'')}catch(e){}}
 function go(t,fromPop){if(t!==tab&&!fromPop)pushNav();if(t!==tab&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}payOpen=false;idCardOpen=false;subPage='';if(t==='mat')matKind=null;if(t==='stu'&&tab==='stu')selStu=null;if(t==='fee'&&tab==='fee')remOpen=false;if(t!==tab)window.scrollTo(0,0);tab=t;$('view').classList.add('anim');setTimeout(function(){$('view').classList.remove('anim')},125);Array.prototype.forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.t===t);if(b.dataset.t===t&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'})});render()}
