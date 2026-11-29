@@ -647,7 +647,7 @@ img,video,canvas,svg{max-width:100%}
 <button class="drw-item" onclick="toggleTheme()"><span id="themebtn">🌓</span><span>Dark / Light Mode</span></button></div><div class="drw-foot"><button class="drw-item t-danger" onclick="closeDrawer();logout()"><span>🚪</span><span>Logout</span></button></div></div></div>
 <div id="pal_sheet" onclick="if(event.target===this)closePalSheet()"><div class="c"><div class="row" style="margin-bottom:10px"><b>🎨 Choose Theme Palette</b><button class="s" style="min-height:34px;padding:4px 12px" onclick="closePalSheet()">Done</button></div><div class="t-two" style="gap:8px" id="pal_opts"></div></div></div>
 <div id="fs_sheet" onclick="if(event.target===this)closeFontSheet()"><div class="c"><div class="row" style="margin-bottom:10px"><b>Aa Text Size &amp; Font Style</b><button class="s" style="min-height:34px;padding:4px 12px" onclick="closeFontSheet()">Done</button></div><label class="t-lb" style="margin-top:4px">Text Size (5 Levels)</label><div class="t-two" style="grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px" id="fs_opts"></div><label class="t-lb" style="margin-top:14px">Font Style</label><div class="t-two" style="gap:8px;margin-top:6px" id="ff_opts"></div></div></div>
-<div id="aibox"><div class="vbar"><div class="row" style="gap:8px"><b>👽 Krish · 24/7 Helper</b><span class="t-chip ok">Online</span></div><div class="row" style="gap:6px"><button class="s" style="min-height:34px;padding:4px 10px" onclick="clearAi()">Clear</button><button class="s" style="min-height:34px;padding:4px 12px" onclick="closeAi()">Close</button></div></div><div class="t-chips" style="padding:8px 12px 0;margin:0"><button type="button" onclick="aiAsk('My fee & membership status')">💰 Fee &amp; Tier</button><button type="button" onclick="aiAsk('Next class, attendance & homework')">📅 My Study</button><button type="button" onclick="aiAsk('App help offline & device lock')">📥 App Help</button><button type="button" onclick="aiAsk('Key formulas')">📐 Formulas</button></div><div class="ai-msgs" id="ai_msgs"></div><div class="ai-in"><input id="ai_inp" placeholder="Ask Krish about fees, class, math, formulas..." onkeydown="if(event.key==='Enter')sendAi()"><button onclick="sendAi()">Send</button></div></div>
+<div id="aibox"><div class="vbar"><div class="row" style="gap:8px"><b>👽 Krish · Smart AI</b><span class="t-chip ok">24/7</span></div><div class="row" style="gap:6px"><button class="s" style="min-height:34px;padding:4px 10px" onclick="clearAi()">Clear</button><button class="s" style="min-height:34px;padding:4px 12px" onclick="closeAi()">Close</button></div></div><div class="t-chips" style="padding:8px 12px 0;margin:0"><button type="button" onclick="$('ai_img').click()">📷 Solve Photo</button><button type="button" onclick="aiAsk('Give me 3 practice MCQs for my class')">📝 Quiz Me</button><button type="button" onclick="aiAsk('My fee & membership status')">💰 Fee &amp; Tier</button><button type="button" onclick="aiAsk('Next class, attendance & homework')">📅 My Study</button></div><div id="ai_img_prev" class="hide" style="padding:6px 12px;font-size:.8rem;color:var(--ok)"></div><div class="ai-msgs" id="ai_msgs"></div><div class="ai-in"><input id="ai_img" type="file" accept="image/*" class="hide" onchange="onAiImg(this)"><button class="s" style="min-height:42px;padding:0 12px" title="Attach question photo" onclick="$('ai_img').click()">📷</button><input id="ai_inp" placeholder="Ask Krish anything (Physics, Math, Photo, App)..." onkeydown="if(event.key==='Enter')sendAi()"><button onclick="sendAi()">Send</button></div></div>
 <div id="liveboard"><div class="lb-bar"><div class="row" style="gap:8px"><span class="lb-live-pill"><i class="lb-dot"></i>LIVE <span id="lb_timer">00:00</span></span><b id="lb_title" style="font-size:.95rem">Class Live</b><span id="lb_aud_st" style="font-size:.78rem;color:#9ca3af"></span></div><div class="row" style="gap:6px" id="lb_top_acts"></div></div><div class="lb-main"><div class="lb-stage"><div id="lb_poll_box"></div><canvas id="lb_cv" width="1200" height="800"></canvas><audio id="lb_audio" autoplay playsinline></audio></div><div class="lb-chat" id="lb_chat"><div class="row" style="padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)"><b>💬 Live Chat &amp; Doubts</b><button class="s" style="min-height:30px;padding:4px 10px" onclick="toggleLbChat()">✕</button></div><div class="lb-chat-msgs" id="lb_chat_msgs"></div><div class="lb-chat-in"><input id="lb_cin" placeholder="Ask a doubt or message..." onkeydown="if(event.key==='Enter')sendLbChat()"><button style="min-height:38px;padding:6px 12px" onclick="sendLbChat()">Send</button></div></div></div><div class="lb-dock" id="lb_tools"></div></div>
 <div id="viewer" oncontextmenu="return false" ondragstart="return false"><div class="vbar"><b id="vtitle">Viewer</b><button class="s" style="min-height:36px;padding:6px 14px" onclick="closeViewer()">Close</button></div><div class="vbody" id="vbody"><div class="vstage" id="vstage"></div></div><div id="vshield"><b style="font-size:1.15rem">Protected Content</b><p style="max-width:320px;opacity:.85;margin:8px 0 16px">Screen capture and downloads are disabled for lectures and study material.</p><button onclick="unshieldViewer()">Resume viewing</button></div></div><div class="w">
 
@@ -1316,7 +1316,7 @@ function feeTeacher(){
  h+='<details class="c" style="margin-top:10px"><summary><b>🎛️ App &amp; Membership Controls</b><span class="mu">'+(isEliteOn()?'Elite ON':'Elite OFF')+' · '+(isAiOn()?'AI ON':'AI OFF')+'</span></summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:12px">'+
   '<div class="row" style="padding-top:6px;border-top:1px solid var(--line)"><div><b>2% App Discount</b><br><span class="mu">'+(isAppDiscOn()?'ON · App payers get 2% off':'OFF · Full amount')+'</span></div><button class="'+(isAppDiscOn()?'':'s')+'" onclick="toggleAppDisc()">'+(isAppDiscOn()?'Turn OFF':'Turn ON')+'</button></div>'+
   '<div style="padding-top:10px;border-top:1px solid var(--line)"><div class="row"><div><b>🎖️ Elite Membership</b><br><span class="mu">'+(isEliteOn()?'ON · Visible to students':'OFF · Hidden (saved safe)')+'</span></div><button class="'+(isEliteOn()?'':'s')+'" onclick="toggleEliteOn()">'+(isEliteOn()?'Turn OFF':'Turn ON')+'</button></div><div class="row" style="gap:8px;margin-top:8px"><input id="el_fee" type="number" placeholder="Elite fee (Rs)" value="'+eliteFeeAmt()+'" style="margin:0;flex:1"><button onclick="saveEliteFee()">Save Fee</button></div></div>'+
-  '<div class="row" style="padding-top:10px;border-top:1px solid var(--line)"><div><b>👽 Krish AI Bot</b><br><span class="mu">'+(isAiOn()?'ON · Visible to all':'OFF · Hidden from all')+'</span></div><button class="'+(isAiOn()?'':'s')+'" onclick="toggleAiOn()">'+(isAiOn()?'Turn OFF':'Turn ON')+'</button></div>'+
+  '<div style="padding-top:10px;border-top:1px solid var(--line)"><div class="row"><div><b>👽 Krish AI Bot</b><br><span class="mu">'+(isAiOn()?'ON · '+(cfg().aiKey?'Smart Gemini AI Active ✓':'Basic Mode (Add free Gemini key below)'):'OFF · Hidden from all')+'</span></div><button class="'+(isAiOn()?'':'s')+'" onclick="toggleAiOn()">'+(isAiOn()?'Turn OFF':'Turn ON')+'</button></div><div class="row" style="gap:8px;margin-top:8px"><input id="ai_key_inp" type="password" placeholder="Paste free Gemini API Key (aistudio.google.com)" value="'+qa(cfg().aiKey||'')+'" style="margin:0;flex:1"><button onclick="saveAiKey()">Save Key</button></div></div>'+
   '</div></details>';
 
  h+='<details class="c" style="margin-top:10px"><summary><b>💳 Payment Settings &amp; Export</b><span class="mu">'+(upiId()?esc(upiId()):'Set UPI ID')+'</span></summary><div style="margin-top:8px"><p class="mu">Students pay to this UPI ID.</p><input id="upi" placeholder="name@bank" value="'+qa(upiId())+'"><input id="upin" placeholder="Name shown on payment" value="'+qa(upiName())+'"><button style="width:100%" onclick="saveUpi()">Save UPI</button>'+upiQr(0)+'<button class="s" style="width:100%;margin-top:12px" onclick="exportFeesCsv()">Export Fee Report (CSV / Excel)</button></div></details>';
@@ -2867,37 +2867,27 @@ async function endLiveClass(){
 }
 
 
-/* ---- 24/7 Zero-Setup Smart Help & Study Bot ---- */
-var _aiOpen=false,_aiHist=[{r:'b',t:'Namaste! Ami **Krish** 👽, tomar SS Class 2.0-er 24/7 Study & App Helper.\nAmi tomar Fee, Membership, Next Class, Homework, Math calculation, Formula, ar App-er sob problem-er uttor dite pari!'}];
-
-(function(){
- var fab=$('ai_fab');if(!fab)return;
- try{var sp=JSON.parse(localStorage.getItem('ss_ai_pos')||'null');if(sp&&sp.x>=0&&sp.y>=0){fab.style.left=Math.min(window.innerWidth-62,Math.max(8,sp.x))+'px';fab.style.top=Math.min(window.innerHeight-62,Math.max(8,sp.y))+'px';fab.style.right='auto';fab.style.bottom='auto'}}catch(e){}
- var dr=false,mv=false,sx=0,sy=0,ox=0,oy=0;
- fab.addEventListener('pointerdown',function(e){
-  dr=true;mv=false;fab.setPointerCapture(e.pointerId);
-  var r=fab.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
- });
- fab.addEventListener('pointermove',function(e){
-  if(!dr)return;
-  var dx=e.clientX-sx,dy=e.clientY-sy;
-  if(!mv&&Math.abs(dx)+Math.abs(dy)<6)return;
-  mv=true;
-  var nx=Math.min(window.innerWidth-62,Math.max(8,ox+dx));
-  var ny=Math.min(window.innerHeight-62,Math.max(8,oy+dy));
-  fab.style.left=nx+'px';fab.style.top=ny+'px';fab.style.right='auto';fab.style.bottom='auto';
- });
- function endF(e){
-  if(!dr)return;dr=false;
-  if(mv){try{var r=fab.getBoundingClientRect();localStorage.setItem('ss_ai_pos',JSON.stringify({x:Math.round(r.left),y:Math.round(r.top)}))}catch(ex){}}
-  else{openAi()}
- }
- fab.addEventListener('pointerup',endF);fab.addEventListener('pointercancel',endF);
-})();
-
+/* ---- 24/7 Smart Krish AI (Gemini 2.5 Flash + Vision + Multi-turn + Live App Data) ---- */
+var _aiOpen=false,_aiImgB64='',_aiImgMime='',_aiHist=[{r:'b',t:'Namaste! Ami **Krish** 👽, tomar SS Class 2.0-er 24/7 Smart AI Tutor.\nPhysics, Math, Chemistry, English ba App-er jekono proshno koro — chaile **📷 Photo** tuleo pathate paro!'}];
+async function saveAiKey(){
+ var k=$('ai_key_inp')?$('ai_key_inp').value.trim():'';
+ try{await fs.collection('settings').doc('upi').set({aiKey:k},{merge:true});alert(k?'Krish Smart Gemini AI activated! 👽':'Gemini key removed')}catch(e){alert('Could not save key')}
+}
+async function setAiKeyFromChat(){var k=await uiPrompt('Paste your Gemini API Key from Google AI Studio:',cfg().aiKey||'');if(k===null)return;try{await fs.collection('settings').doc('upi').set({aiKey:k.trim()},{merge:true});toast(k.trim()?'Krish Smart AI Activated! 👽':'API Key cleared')}catch(e){alert('Could not save key')}}
 function openAi(){pushNav();_aiOpen=true;$('aibox').classList.add('on');renderAiMsgs();setTimeout(function(){if($('ai_inp'))$('ai_inp').focus()},80)}
 function closeAi(){_aiOpen=false;$('aibox').classList.remove('on')}
-function clearAi(){_aiHist=[_aiHist[0]];renderAiMsgs()}
+function clearAi(){_aiHist=[_aiHist[0]];clearAiImg();renderAiMsgs()}
+function clearAiImg(){_aiImgB64='';_aiImgMime='';if($('ai_img'))$('ai_img').value='';if($('ai_img_prev')){$('ai_img_prev').classList.add('hide');$('ai_img_prev').textContent=''}}
+function onAiImg(inp){
+ var f=inp&&inp.files&&inp.files[0];if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){
+  var res=String(rd.result||''),p=res.split(',');
+  _aiImgMime=f.type||'image/jpeg';_aiImgB64=p[1]||'';
+  if($('ai_img_prev')){$('ai_img_prev').textContent='📷 Photo attached: '+f.name+' (Type question or tap Send)';$('ai_img_prev').classList.remove('hide')}
+ };
+ rd.readAsDataURL(f);
+}
 function fmtAiText(t){
  var s=esc(t||'');
  s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
@@ -2906,12 +2896,16 @@ function fmtAiText(t){
 }
 function renderAiMsgs(){
  var box=$('ai_msgs');if(!box)return;
- box.innerHTML=_aiHist.map(function(m){
+ var setupH=(isT&&!cfg().aiKey)?'<div class="c" style="margin-bottom:8px;border-left:4px solid var(--ac)"><b>🔑 Connect Krish AI Brain</b><p class="mu" style="margin:4px 0 8px">Paste your free Google AI Studio key so Krish can solve any question.</p><button onclick="setAiKeyFromChat()">Paste API Key</button></div>':'';
+ box.innerHTML=setupH+_aiHist.map(function(m,idx){
+  var imgH=m.img?'<div style="font-size:.78rem;opacity:.8;margin-bottom:4px">📷 [Photo attached]</div>':'';
   var askB=m.askT?'<div style="margin-top:8px"><button class="s" style="min-height:30px;padding:4px 10px;font-size:.78rem" onclick="aiToDoubt(\''+qa(m.askT)+'\')">📩 Send to Teacher</button></div>':'';
-  return '<div class="ai-m '+m.r+'">'+fmtAiText(m.t)+askB+'</div>';
+  var cp=m.r==='b'&&idx>0&&!m.askT?'<div style="margin-top:6px;text-align:right"><button class="s" style="min-height:24px;padding:2px 8px;font-size:.72rem" onclick="copyAi('+idx+')">Copy</button></div>':'';
+  return '<div class="ai-m '+m.r+'">'+imgH+fmtAiText(m.t)+askB+cp+'</div>';
  }).join('');
  box.scrollTop=box.scrollHeight;
 }
+function copyAi(idx){var m=_aiHist[idx];if(m&&navigator.clipboard)navigator.clipboard.writeText(m.t).then(function(){toast('Copied ✓')}).catch(function(){})}
 async function aiToDoubt(q){
  if(isT||!me)return;
  try{await fs.collection('doubts').add({cls:me.cls,sid:me._id,name:me.name,q:q,ts:Date.now()});toast('Sent to Teacher in Doubts tab ✓')}catch(e){toast('Could not send')}
@@ -2928,7 +2922,7 @@ function aiLocalReply(q){
   var t=tierOfStu(me),d=dueOf(me),ef=eliteFeeAmt();
   return 'Tomar current membership: **'+tierBadge(t)+' '+tierName(t)+'**\n'+(me.tier==='free'?'Tumi ekhon Free account-e acho. Coaching-e join korle teacher tomake Plus 🥈 kore deben.':(d>0?'Tomar regular due ache: **₹'+inr(d)+'**. Home-er Total due card theke pay korlei automatic **Premium 🏅** hoye jabe!':'Tomar sob regular fee clear ache (**Premium 🏅**)!'))+(isEliteOn()&&ef>0&&t!=='elite'&&me.tier!=='free'?'\nElite upgrade fee: **₹'+inr(ef)+'/mo** (Fees tab ba payment-er somoy Add Elite tick diye unlock koro).':'');
  }
- if(/\b(next class|live class|homework|hw|attendance|my study|test|exam|result|score)\b/.test(l)){
+ if(/\b(next class|live class|homework|hw|attendance|my study|test|exam|result|score)\b/.test(l)&&!/quiz|mcq|practice/.test(l)){
   var nx=sorted(mine(S.live).filter(function(x){return !ended(x)}),'when',1)[0];
   var lb=S.board.find(function(b){return (isT||b.cls===me.cls)&&b.active});
   if(isT)return (lb?'🔴 In-App Live Class active ache!\n':'')+(nx?'Next scheduled class: **'+nx.title+'**':'Kono scheduled class nei.');
@@ -2937,26 +2931,49 @@ function aiLocalReply(q){
   return (lb?'🔴 Ekhon In-App Live Class cholche! Live tab theke Join koro.\n':'')+(nx?'📅 Next class: **'+nx.title+'** ('+(nx.when||'').replace('T',' ')+')\n':'📅 Kono upcoming scheduled class nei.\n')+'📝 Pending Homework: **'+pHw+'** · ✅ Attendance this month: **'+att+'**'+(resList?'\n📊 Recent Scores: '+resList:'');
  }
  if(/\b(offline|download|device lock|password|app help|block|birthday|profile)\b/.test(l)){
-  return '**App Help Guide:**\n• **Offline Study:** PDF ba uploaded video-r pase **Save Offline** tap korle app-er bhetore save hobe (net charai Offline Saved tile theke dekha jabe).\n• **Device Lock:** Prothom login-ei ID sei phone-e lock hoy; notun phone-e khulte hole teacher-ke unlock korte bolo.\n• **Profile & Birthday:** Home → Edit My Profile & Birthday theke update koro.';
+  return '**App Help Guide:**\n• **Offline Study:** PDF ba uploaded video-r pase **Save Offline** tap korle app-er bhetore save hobe (net charai Offline Saved tile theke dekha jabe).\n• **Device Lock:** Prothom login-ei ID sei phone-e lock hoy; notun phone-e khulte hole teacher-ke unlock korte bolo.\n• **Profile & Photo:** Drawer (☰) → Edit Profile & Photo theke update koro.';
  }
- if(/key formula|formulas/.test(l)){
-  var fAll=mine(S.formulas);
-  if(fAll.length)return '📐 **Class Formulas:**\n'+fAll.slice(0,5).map(function(f){return '• **'+f.title+'** ('+f.subject+'): '+f.body}).join('\n');
-  return '📐 **Quick Formulas:**\n• Quadratic: `x = (-b ± √(b² - 4ac)) / 2a`\n• Pythagoras: `a² + b² = c²`\n• Ohm\'s Law: `V = I × R`\n• Newton\'s 2nd Law: `F = m × a`\n• Kinetic Energy: `KE = ½mv²`';
- }
- var fm=mine(S.formulas).filter(function(f){return l.length>2&&(f.title+' '+f.subject+' '+f.body).toLowerCase().indexOf(l)>-1});
- if(fm.length)return '📐 **'+fm[0].title+'** ('+fm[0].subject+')\n'+fm[0].body;
- var mt=mine(S.mat).filter(function(m){return l.length>2&&(m.title+' '+m.subject).toLowerCase().indexOf(l)>-1});
- if(mt.length)return '📚 Material tab-e pabe: **'+mt[0].title+'** ('+mt[0].subject+')';
  return '';
 }
 
-function sendAi(){
- var inp=$('ai_inp');if(!inp)return;var q=inp.value.trim();if(!q)return;
- inp.value='';_aiHist.push({r:'u',t:q});
- var loc=aiLocalReply(q);
- if(loc){_aiHist.push({r:'b',t:loc});renderAiMsgs();return}
- _aiHist.push({r:'b',t:'Ei proshno-ta amar kache nei — niche tap kore sorasori Teacher-ke pathiye dao, uni reply kore deben!',askT:isT?'':q});
+function buildAiContext(){
+ if(isT)return 'User is the Teacher of SS Class 2.0 (Classes IX-XII, Physics & Science coaching).';
+ var t=tierOfStu(me),mats=mine(S.mat).slice(0,8).map(function(m){return m.subject+': '+m.title}).join('; ');
+ return 'Student: '+me.name+', Class '+me.cls+', Membership: '+tierName(t)+'. Study materials: '+(mats||'none')+'.';
+}
+
+async function sendAi(){
+ var inp=$('ai_inp');if(!inp)return;var q=inp.value.trim();
+ if(!q&&!_aiImgB64)return;
+ if(!q&&_aiImgB64)q='Please read this photo and solve the question step-by-step.';
+ inp.value='';
+ var imgB64=_aiImgB64,imgMime=_aiImgMime;clearAiImg();
+ _aiHist.push({r:'u',t:q,img:!!imgB64});
+ if(!imgB64){
+  var loc=aiLocalReply(q);
+  if(loc){_aiHist.push({r:'b',t:loc});renderAiMsgs();return}
+ }
+ var ak=cfg().aiKey||'';
+ if(!ak){
+  _aiHist.push({r:'b',t:'Full AI brain chalu korte Teacher Panel → **Fees → Controls → 👽 Krish AI Bot**-e ekta free Gemini API key (`aistudio.google.com`) paste korle Krish sob subject-er proshno o photo solve korte parbe! Ekhon chaile proshno-ta Teacher-ke pathate paro:',askT:isT?'':q});
+  renderAiMsgs();return;
+ }
+ _aiHist.push({r:'b',t:'Thinking...'});renderAiMsgs();
+ try{
+  var sys='You are Krish, an extraordinarily knowledgeable, warm, all-knowing 24/7 AI assistant and tutor for SS Class 2.0. You know everything across Physics, Chemistry, Mathematics, Biology, Computer Science, History, Geography, Literature, Bengali, English, GK, and Current Affairs. '+buildAiContext()+' Give clear, accurate, step-by-step explanations using bold headings and bullet points. Reply in the exact language/style the user used (English, Bengali, or Banglish). Keep answers crisp and easy to read on mobile.';
+  var hist=_aiHist.slice(-11,-1).filter(function(m){return m.t&&m.t!=='Thinking...'}).map(function(m){
+   return {role:m.r==='u'?'user':'model',parts:[{text:m.t}]};
+  });
+  if(imgB64&&hist.length){hist[hist.length-1].parts.push({inlineData:{mimeType:imgMime,data:imgB64}})}
+  var url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(ak);
+  var res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist,tools:[{googleSearch:{}}]})});
+  var data=await res.json();
+  if(data&&data.error&&!imgB64){res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});data=await res.json();}
+  var ans=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
+  _aiHist[_aiHist.length-1]={r:'b',t:ans||(data&&data.error&&data.error.message?'AI Error: '+data.error.message:'Sorry, could not solve that. Try again.')};
+ }catch(e){
+  _aiHist[_aiHist.length-1]={r:'b',t:'Network error. Please check your internet and try again.'};
+ }
  renderAiMsgs();
 }
 
