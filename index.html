@@ -3062,21 +3062,30 @@ async function sendAi(){
    if(!/high demand|overloaded|unavailable|not found|quota|rate|429|503/i.test(em)&&!(data&&data.error&&(data.error.code===429||data.error.code===503||data.error.code===404)))break;
    if(mi<_models.length-1)await new Promise(function(r){setTimeout(r,1200)});
   }
-  if((!data||!data.candidates||!data.candidates[0])&&data&&data.error&&/not found|no longer available|high demand|overloaded/i.test(data.error.message||'')){
+  if((!data||!data.candidates||!data.candidates[0])&&data&&data.error&&/not found|no longer available|high demand|overloaded|quota|rate/i.test(data.error.message||'')){
    try{
     var mr=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(ak));
     var mj=await mr.json();
-    var alt=(mj&&mj.models||[]).filter(function(m){return m.supportedGenerationMethods&&m.supportedGenerationMethods.indexOf('generateContent')>-1&&/flash/i.test(m.name)&&!/2\.5|2\.0|1\.5/i.test(m.name)}).map(function(m){return m.name.replace(/^models\//,'')});
-    for(var ai=0;ai<Math.min(alt.length,2);ai++){
+    var tried={'gemini-3.8-flash':1,'gemini-3.5-flash':1};
+    var alt=(mj&&mj.models||[]).filter(function(m){
+     var nm=(m.name||'').replace(/^models\//,'');
+     return !tried[nm]&&m.supportedGenerationMethods&&m.supportedGenerationMethods.indexOf('generateContent')>-1&&/gemini|gemma/i.test(nm)&&!/embed|imagen|veo|tts|audio|live|2\.5-flash$|2\.0|1\.5|1\.0/i.test(nm);
+    }).map(function(m){return m.name.replace(/^models\//,'')});
+    alt.sort(function(a,b){return (/lite|flash/i.test(b)?1:0)-(/lite|flash/i.test(a)?1:0)});
+    for(var ai=0;ai<Math.min(alt.length,4);ai++){
      var aurl='https://generativelanguage.googleapis.com/v1beta/models/'+alt[ai]+':generateContent?key='+encodeURIComponent(ak);
-     var ares=await fetch(aurl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});
+     var bodyObj=/gemma/i.test(alt[ai])?{contents:[{role:'user',parts:[{text:sys+'\n\nQuestion: '+q}]}]}:{systemInstruction:{parts:[{text:sys}]},contents:hist};
+     var ares=await fetch(aurl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(bodyObj)});
      var ad=await ares.json();
      if(ad&&ad.candidates&&ad.candidates[0]){data=ad;break}
     }
    }catch(le){}
   }
   var ans=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
-  _aiHist[_aiHist.length-1]={r:'b',t:ans||(data&&data.error&&data.error.message?'AI Error: '+data.error.message:'Sorry, could not solve that. Try again.')};
+  var errM=(data&&data.error&&data.error.message)||'';
+  if(!ans&&/high demand|overloaded|503/i.test(errM))errM='⏳ Google AI server-e ekhon temporary high demand cholche. 10-15 second por abar Send koro!';
+  else if(!ans&&errM)errM='AI Error: '+errM;
+  _aiHist[_aiHist.length-1]={r:'b',t:ans||(errM||'Sorry, could not solve that. Try again.')};
  }catch(e){
   _aiHist[_aiHist.length-1]={r:'b',t:'Network error. Please check your internet and try again.'};
  }
