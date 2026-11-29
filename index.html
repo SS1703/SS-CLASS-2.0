@@ -1377,10 +1377,22 @@ function remindNow(sid,how){var s=S.students.find(function(x){return x._id===sid
  markSent(sid,how);sendTo(sid,'due',how)}
 function remindNext(){var r=toRemind().filter(function(x){return x.has&&!sentRec(x.s._id)}).sort(function(a,b){return b.amt-a.amt})[0];
  if(!r){alert('Everyone who owes has been reminded this month.');return}remindNow(r.s._id,'wa')}
+async function remindAllInApp(){
+ var l=toRemind();if(!l.length){alert('Nobody owes anything');return}
+ if(!(await uiConfirm('Send an instant in-app fee reminder to all '+l.length+' owing student(s)?')))return;
+ try{
+  var b=fs.batch(),now=Date.now(),mk=curM(),clss={};
+  l.forEach(function(r){clss[r.s.cls]=true;b.set(fs.collection('reminders').doc(r.s._id+'_'+mk),{sid:r.s._id,m:mk,ts:now},{merge:true})});
+  Object.keys(clss).forEach(function(c){b.set(fs.collection('classes').doc(c).collection('notices').doc('feerem_'+mk),{cls:c,feeRem:true,title:'Fee Reminder · '+mName(mk),body:'Please clear your pending tuition fees from the Total Due card on Home.',ts:now})});
+  await b.commit();
+  toast('Reminder sent to all '+l.length+' students inside the app! 🔔');
+ }catch(e){alert('Could not send reminders')}
+}
 function remindView(){var l=toRemind().sort(function(a,b){var x=sentRec(a.s._id)?1:0,y=sentRec(b.s._id)?1:0;return x-y||b.amt-a.amt}),n=l.filter(function(r){return sentRec(r.s._id)}).length;
  var h='<button class="t-back" onclick="closeRem()">‹ Fees</button><div class="c due-card"><div class="mu">Remind all · '+esc(mName(curM()))+'</div><h2>'+n+' of '+l.length+' sent</h2><div class="mu">Students who still owe money</div></div>';
  if(!l.length)return h+'<div class="c" style="text-align:center;padding:24px;margin-top:12px"><b>Nobody owes anything</b><p class="mu">All dues are cleared or waiting for your confirmation.</p></div>';
- h+='<button class="t-wa" style="width:100%;margin-top:12px" onclick="remindNext()">Send to next student on WhatsApp</button><p class="mu" style="margin:6px 2px 0">Each tap opens WhatsApp with the message ready. Press Send there, then come back and tap again.</p>';
+ h+='<button style="width:100%;margin-top:12px" onclick="remindAllInApp()">🔔 Send In-App Reminder to All ('+l.length+')</button>';
+ h+='<button class="t-wa" style="width:100%;margin-top:8px" onclick="remindNext()">Send one-by-one on WhatsApp</button><p class="mu" style="margin:6px 2px 0">In-App reminder alerts all owing students immediately inside the app. WhatsApp opens one chat at a time.</p>';
  return h+l.map(function(r){var q=sentRec(r.s._id),id=r.s._id;
   return '<div class="c" style="margin-top:8px"><div class="row" style="flex-wrap:nowrap"><div class="av">'+initial(r.s.name)+'</div><div class="si"><b>'+esc(r.s.name)+'</b><span class="mu">Class '+esc(r.s.cls)+' · owes ₹'+inr(r.amt)+'</span></div>'+(q?'<span class="t-chip ok">Sent</span>':!r.has?'<span class="t-chip due">No phone</span>':'')+'</div>'+
   (q?'<div class="mu" style="margin-top:6px">Reminded '+esc(ago(q.ts))+' by '+(q.how==='sms'?'SMS':'WhatsApp')+'</div>':'')+
@@ -1840,7 +1852,7 @@ function perfCard(){
 
 /* ---- notice board ---- */
 function pinnedNotices(){
- var a=sorted(mine(S.notices),'ts',-1).slice(0,2);
+ var a=sorted(mine(S.notices).filter(function(n){return isT||!n.feeRem||dueOf(me)>0}),'ts',-1).slice(0,2);
  if(!a.length)return '';
  return a.map(function(n){return '<div class="c notice-pin" style="margin-bottom:8px"><div class="row"><b>📢 '+esc(n.title)+'</b><span class="mu">'+esc(fdate(n.ts))+'</span></div><p style="margin:4px 0 0;font-size:.92rem">'+esc(n.body)+'</p></div>'}).join('');
 }
