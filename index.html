@@ -86,7 +86,7 @@ a{color:var(--ac);text-decoration:none}
 [data-t=typed]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E")}
 .tile[data-t=hand]{--pb:var(--p6);--pi:var(--p6i)}.tile[data-t=typed]{--pb:var(--p5);--pi:var(--p5i)}
 /* ----- cards ----- */
-html,body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeSpeed}
+html,body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeSpeed}
 #view{will-change:transform,opacity}
 .tile,.srow{contain:layout style}
 .c{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:10px;box-shadow:var(--sh);content-visibility:auto;contain-intrinsic-size:84px}
@@ -506,7 +506,7 @@ html{scroll-behavior:auto!important}
 @keyframes fastIn{from{opacity:.3;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
 #view.anim{animation:fastIn .16s cubic-bezier(.2,.8,.2,1) both}
 
-#tabs,.bar,#topbtn{transform:translateZ(0);will-change:transform}
+
 #view{will-change:transform,opacity;transform:translateZ(0)}
 #view .c,#view .srow{contain:layout style}
 .tile{contain:layout style;transform:translateZ(0)}
@@ -670,7 +670,7 @@ function loadStudentAccount(u,id){
   if(!auth.currentUser||auth.currentUser.uid!==u.uid)return;
   if(e&&e.code==='permission-denied'){auth.signOut();msg('This account has no access.');return}
   bootFail('Could not load your account. Check your internet and try again.')})}
-function start(){resetLoginBtns();fade($('app'));var hl=document.querySelector('.hero .logo');if(hl)$('barlogo').src=hl.src;$('home').classList.add('hide');$('app').classList.remove('hide');
+function start(){resetLoginBtns();var hl=document.querySelector('.hero .logo');if(hl)$('barlogo').src=hl.src;$('home').classList.add('hide');$('app').classList.remove('hide');
  $('who').textContent=isT?'Teacher Panel':'Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';
  var t=isT?[['home','Home','🏠'],['live','Live','🔴'],['rec','Recorded','🎬'],['mat','Notes','📚'],['tests','Tests','📝'],['fee','Fees','💰'],['stu','Students','👥'],['status','Report','📊']]:[['home','Home','🏠'],['live','Live','🔴'],['rec','Recorded','🎬'],['mat','Material','📚'],['tests','Tests','📝'],['fee','Fees','💰']];
  $('tabs').innerHTML=t.map(function(x){return '<button data-t="'+x[0]+'" onclick="go(\''+x[0]+'\')"><span class="tni">'+x[2]+'</span><span>'+x[1]+'</span></button>'}).join('');
