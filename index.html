@@ -701,11 +701,11 @@ function busy(){var a=document.activeElement;return !!(a&&$('view').contains(a)&
 var _srRaf=0;
 function softRender(){if(qz){var a=attOf(qz.t._id);if(a&&a.submitted){qz=null;clearInterval(qtm)}else return}if(busy()){pend=true;return}if(_srRaf)clearTimeout(_srRaf);_srRaf=setTimeout(function(){_srRaf=0;if(!busy())requestAnimationFrame(render)},55)}
 document.addEventListener('focusout',function(){setTimeout(function(){if(pend&&!busy()){pend=false;render()}},60)});
-function listen(k,q){unsubs.push((q||fs.collection(k)).onSnapshot(function(sn){S[k]=sn.docs.map(function(d){var o=d.data();o._id=d.id;return o});if(k==='students'||k==='secrets')mergeSec();if(k==='pay'&&isT)checkNewPay();if(me)softRender()},function(e){console.log(k,e.code)}))}
+function listen(k,q){unsubs.push((q||fs.collection(k)).onSnapshot(function(sn){S[k]=sn.docs.map(function(d){var o=d.data();o._id=d.id;return o});if(k==='students'||k==='secrets')mergeSec();if(k==='pay'&&isT)checkNewPay();if(me){saveStateCache();softRender()}},function(e){console.log(k,e.code)}))}
 function listenC(k,c){unsubs.push(fs.collection('classes').doc(c).collection(k).onSnapshot(function(sn){
  S._c[k+'|'+c]=sn.docs.map(function(d){var o=d.data();o._id=d.id;return o});
  S[k]=Object.keys(S._c).filter(function(x){return x.indexOf(k+'|')===0}).reduce(function(a,x){return a.concat(S._c[x])},[]);
- if(me)softRender()},function(e){console.log(k,c,e.code)}))}
+ if(me){saveStateCache();softRender()}},function(e){console.log(k,c,e.code)}))}
 function stopAll(){clearInterval(hb);clearInterval(qtm);qz=null;rv=null;selStu=null;_seenPay=null;unsubs.forEach(function(u){u()});unsubs=[];S={attempts:[],secrets:[],students:[],live:[],board:[],rec:[],mat:[],special:[],pay:[],ok:[],dues:[],settings:[],usage:[],activity:[],results:[],tests:[],reminders:[],notices:[],hw:[],formulas:[],leaderboards:[],attendance:[],submissions:[],progress:[],doubts:[],_c:{}}}
 function msg(t){$('lm').textContent=t}
 function authMsg(e,who){var c=(e&&e.code)||'';
@@ -772,8 +772,34 @@ auth.onAuthStateChanged(function(u){
  loadStudentAccount(u,id)});
 function getDeviceId(){var k='ss_dev_id',v='';try{v=localStorage.getItem(k)||''}catch(e){}if(!v){var arr=new Uint8Array(8);try{crypto.getRandomValues(arr)}catch(e){for(var i=0;i<8;i++)arr[i]=Math.floor(Math.random()*256)}v='DEV-'+Array.prototype.map.call(arr,function(b){return ('0'+b.toString(16)).slice(-2)}).join('').toUpperCase();try{localStorage.setItem(k,v)}catch(e){}}return v}
 function deviceLabel(){var ua=navigator.userAgent||'';var os=/Android/i.test(ua)?'Android':(/iPhone|iPad|iPod/i.test(ua)?'iOS':(/Windows/i.test(ua)?'Windows':'Device'));var app=/wv|SSClass/i.test(ua)?'App':(/Chrome/i.test(ua)?'Chrome':(/Safari/i.test(ua)?'Safari':'Browser'));return os+' · '+app}
+var _cacheTm=null,_CACHE_KEYS=['mat','special','notices','hw','formulas','live','rec','tests','settings','dues','pay','ok','attendance','results','leaderboards','progress','reminders'];
+function saveStateCache(){
+ if(isT||!me||!me._id)return;
+ clearTimeout(_cacheTm);
+ _cacheTm=setTimeout(function(){
+  try{
+   var snap={ts:Date.now(),me:me,S:{}};
+   _CACHE_KEYS.forEach(function(k){if(S[k]&&S[k].length)snap.S[k]=S[k].slice(0,120)});
+   localStorage.setItem('ss_cache_'+me._id,JSON.stringify(snap));
+  }catch(e){}
+ },800);
+}
+function loadStateCache(id){
+ try{
+  var raw=localStorage.getItem('ss_cache_'+id);
+  if(!raw)return null;
+  return JSON.parse(raw);
+ }catch(e){return null}
+}
+function attachStuListeners(id){
+ ['live','board','rec','mat','special','tests','notices','hw','formulas','leaderboards'].forEach(function(k){listenC(k,me.cls)});
+ ['pay','ok','dues','results','attempts','attendance','submissions','progress','usage'].forEach(function(k){listen(k,fs.collection(k).where('sid','==',id))});
+ listen('doubts',fs.collection('doubts').where('cls','==',me.cls));
+}
 function loadStudentAccount(u,id){
- fs.collection('students').doc(id).get().then(async function(d){
+ var _stuGet=fs.collection('students').doc(id).get();
+ var _stuTm=new Promise(function(_,rej){setTimeout(function(){rej(new Error('net-timeout'))},4500)});
+ (navigator.onLine===false?Promise.reject(new Error('offline')):Promise.race([_stuGet,_stuTm])).then(async function(d){
   if(!auth.currentUser||auth.currentUser.uid!==u.uid)return;
   if(!d.exists){auth.signOut();msg('Account not found.');return}
   var data=d.data(),myDev=getDeviceId();
@@ -793,6 +819,23 @@ function loadStudentAccount(u,id){
   start();unsubs.push(fs.collection('students').doc(id).onSnapshot(function(sd){if(!sd.exists)return;var nd=sd.data();if(nd.deviceId&&nd.deviceId!==getDeviceId()){auth.signOut();msg('🔒 Logged out: This ID was unlocked and opened on another device.');return}me=nd;me._id=id;$('who').textContent='Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';softRender()},function(){}));syncPush();bootDone()}).catch(function(e){
   if(!auth.currentUser||auth.currentUser.uid!==u.uid)return;
   if(e&&e.code==='permission-denied'){auth.signOut();msg('This account has no access.');return}
+  var cached=loadStateCache(id);
+  if(cached&&cached.me){
+   var myDev=getDeviceId();
+   if(cached.me.deviceId&&cached.me.deviceId!==myDev){
+    auth.signOut();
+    var m='🔒 Device Locked: This ID is already active on another device.';
+    msg(m);alert(m);bootDone();return;
+   }
+   me=cached.me;me._id=id;
+   if(cached.S){_CACHE_KEYS.forEach(function(k){if(cached.S[k])S[k]=cached.S[k]})}
+   attachStuListeners(id);
+   start();
+   unsubs.push(fs.collection('students').doc(id).onSnapshot(function(sd){if(!sd.exists)return;var nd=sd.data();if(nd.deviceId&&nd.deviceId!==getDeviceId()){auth.signOut();msg('🔒 Logged out: This ID was unlocked and opened on another device.');return}me=nd;me._id=id;$('who').textContent='Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';saveStateCache();softRender()},function(){}));
+   bootDone();
+   toast(navigator.onLine===false?'📶 Offline Mode — Loaded saved study data':'⚠️ Slow network — Loaded cached data, syncing...');
+   return;
+  }
   bootFail('Could not load your account. Check your internet and try again.')})}
 function start(){resetLoginBtns();var hl=document.querySelector('.hero .logo');if(hl)$('barlogo').src=hl.src;$('home').classList.add('hide');$('app').classList.remove('hide');
  $('who').textContent=isT?'Teacher Panel':'Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';
@@ -1815,7 +1858,7 @@ async function saveOffline(col,id){
   var item={id:x._id,kind:col,title:x.title,sub:x.subject||'',mime:blob.type||'',cls:x.cls||'',file:x.file||'',size:blob.size||0,ts:Date.now(),blob:blob};
   await new Promise(function(res,rej){var tx=db.transaction('files','readwrite');tx.objectStore('files').put(item);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}});
   offMap[x._id]={id:item.id,kind:item.kind,title:item.title,sub:item.sub,mime:item.mime,cls:item.cls,size:item.size,ts:item.ts};
-  if(/pdf/i.test(item.mime)||/\.pdf(\?|$)/i.test(u)){if(!window.pdfjsLib)loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js').catch(function(){})}
+  if(/pdf/i.test(item.mime)||/\.pdf(\?|$)/i.test(u)){if(!window.pdfjsLib)loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js').catch(function(){});fetch('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js').catch(function(){})}
   render();toast('Saved inside app for offline study 📥');
  }catch(e){if(btn){btn.disabled=false;btn.textContent='📥 Save Offline'}alert('Could not save offline: '+(e.message||'Check internet'))}
 }
@@ -2362,7 +2405,18 @@ function exportFeesCsv(){
 }
 
 function emptyBox(ic,t,s){return '<div class="empty"><span class="ei">'+ic+'</span><b>'+esc(t)+'</b>'+(s?'<span class="mu">'+esc(s)+'</span>':'')+'</div>'}
-function updateNet(){var d=$('netdot');if(!d)return;var on=navigator.onLine!==false;d.classList.toggle('off',!on);d.title=on?'Online':'Offline (cached mode)'}
+var _wasOff=navigator.onLine===false;
+function offlineBanner(){
+ if(navigator.onLine!==false)return '';
+ var cnt=Object.keys(offMap||{}).length;
+ return '<div class="c" style="margin-bottom:10px;border-left:4px solid var(--warn,#f59e0b);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px"><div style="font-size:.86rem"><b>📶 Offline Mode</b><br><span class="mu">Read saved files, formulas &amp; cached notes without internet.</span></div><button class="s" style="white-space:nowrap;flex-shrink:0" onclick="subPage=\'offline\';tab=\'home\';render()">📥 Saved ('+cnt+')</button></div>';
+}
+function updateNet(){
+ var d=$('netdot'),on=navigator.onLine!==false;
+ if(d){d.classList.toggle('off',!on);d.title=on?'Online':'Offline (cached mode)'}
+ if(_wasOff&&on){_wasOff=false;if(me){toast('🟢 Back Online — Syncing latest updates');softRender()}}
+ else if(!on){_wasOff=true;if(me)softRender()}
+}
 window.addEventListener('online',updateNet);window.addEventListener('offline',updateNet);
 
 
@@ -2992,7 +3046,10 @@ async function sendAi(){
   });
   if(imgB64&&hist.length){hist[hist.length-1].parts.push({inlineData:{mimeType:imgMime,data:imgB64}})}
   var url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(ak);
-  var res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist,tools:[{googleSearch:{}}]})});
+  if(navigator.onLine===false){_aiHist[_aiHist.length-1]={r:'b',t:'📶 Internet nei — offline-e Krish AI kaj korbe na. Tobe tumi tomar **📥 Offline Saved** files, formulas ar cached notes porte paro!'};renderAiMsgs();return}
+  var _ac=window.AbortController?new AbortController():null,_atm=_ac?setTimeout(function(){_ac.abort()},25000):null;
+  var res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},signal:_ac?_ac.signal:undefined,body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist,tools:[{googleSearch:{}}]})});
+  if(_atm)clearTimeout(_atm);
   var data=await res.json();
   if(data&&data.error&&!imgB64){res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist})});data=await res.json();}
   var ans=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
@@ -3032,7 +3089,7 @@ function render(){
  if($('tabs'))$('tabs').classList.remove('hide');
  if($('ai_fab'))$('ai_fab').classList.toggle('hide',!isAiOn());
  if(!isAiOn()&&_aiOpen)closeAi();
- var h=pushCard(tab==='home');
+ var h=offlineBanner()+pushCard(tab==='home');
  if(tab==='live'){
   if(isT){
    var actB=S.board.filter(function(b){return b.active});
