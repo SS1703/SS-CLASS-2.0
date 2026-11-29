@@ -2401,18 +2401,17 @@ function startLbChatListen(){
 
 async function toggleLiveAudio(){
  if(!isT)return;
- if(_lbAudOn){
-  _lbAudOn=false;
-  if(_lbStream){_lbStream.getTracks().forEach(function(t){t.stop()});_lbStream=null}
-  Object.keys(_lbPeers).forEach(function(k){try{_lbPeers[k].close()}catch(e){}});_lbPeers={};
-  lbRenderTools();lbSyncNow();return;
+ if(_lbStream&&_lbStream.getAudioTracks().length){
+  _lbAudOn=!_lbAudOn;
+  _lbStream.getAudioTracks().forEach(function(t){t.enabled=_lbAudOn});
+  lbRenderTools();lbSyncNow();
+  return;
  }
  try{
   _lbStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
-  if(_lbAc&&_lbDest){try{_lbAc.createMediaStreamSource(_lbStream).connect(_lbDest)}catch(e){}}
   _lbAudOn=true;lbRenderTools();lbSyncNow();
   if(!_lbRecOnly)startTeacherRtc();
- }catch(e){alert('Microphone permission is needed for live audio: '+(e.message||''))}
+ }catch(e){alert('Microphone permission is needed for voice: '+(e.message||''))}
 }
 function startTeacherRtc(){
  if(_lbRtcUnsub)_lbRtcUnsub();
@@ -2467,7 +2466,7 @@ async function startStudentRtc(){
 function toggleStuMute(){_lbMuted=!_lbMuted;var a=$('lb_audio');if(a)a.muted=_lbMuted;lbRenderTools()}
 async function toggleStuHand(){_lbHand=!_lbHand;lbRenderTools();if(me)try{await fs.collection('rtc').doc(_lbCls+'_'+me._id).set({sid:me._id,name:me.name,cls:_lbCls,hand:_lbHand},{merge:true})}catch(e){}}
 
-function openLiveBoard(cls,recOnly){
+async function openLiveBoard(cls,recOnly){
  pushNav();_lbOpen=true;_lbRecOnly=!!recOnly;_lbCls=cls;_lbHand=false;_lbMuted=false;_lbChatOpen=false;_lbPoll=null;_lbMyVote='';
  $('liveboard').classList.add('on');
  if($('lb_chat'))$('lb_chat').classList.remove('on');
@@ -2480,7 +2479,9 @@ function openLiveBoard(cls,recOnly){
   _lbStartTs=(existing&&existing.active&&existing.startTs)?existing.startTs:Date.now();
   if(existing&&existing.pages){try{_lbPages=JSON.parse(existing.pages);_lbPg=existing.pg||0}catch(e){_lbPages=[{bg:'blank',st:[]}];_lbPg=0}}
   else{_lbPages=[{bg:'blank',st:[]}];_lbPg=0}
-  lbTick();lbPaint();startAutoRec();lbRenderTools();lbSyncNow();
+  lbTick();lbPaint();
+  if(!_lbStream){try{_lbStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});_lbAudOn=true;if(!_lbRecOnly)startTeacherRtc()}catch(e){_lbAudOn=false;toast('Mic not granted — recording board only')}}
+  startAutoRec();lbRenderTools();lbSyncNow();
  }else{
   if(me){fs.collection('attendance').doc('liveboard_'+_lbCls+'_'+me._id).set({lid:'liveboard_'+_lbCls,sid:me._id,name:me.name,cls:me.cls,month:curM(),ts:Date.now()},{merge:true}).catch(function(){})}
   _lbPages=[{bg:'blank',st:[]}];_lbPg=0;_lbStartTs=Date.now();lbTick();lbPaint();lbRenderTools();
@@ -2507,31 +2508,28 @@ function closeLiveBoard(){
  Object.keys(_lbPeers).forEach(function(k){try{_lbPeers[k].close()}catch(e){}});_lbPeers={};
  var a=$('lb_audio');if(a)a.srcObject=null;
 }
-var _lbRecMime='video/webm',_lbKeepT=0,_lbRecBytes=0,_lbVTrack=null;
+var _lbRecMime='video/webm',_lbKeepT=0,_lbRecBytes=0,_lbRecCv=null;
 function startAutoRec(){
  try{
   if(_lbRec&&_lbRec.state==='recording')return;
-  var cv=$('lb_cv');if(!cv||!cv.captureStream||!window.MediaRecorder){alert('Video recording is not supported in this browser/WebView.');return}
+  var srcCv=$('lb_cv');if(!srcCv||!window.MediaRecorder){alert('Video recording is not supported on this device.');return}
   lbPaint();
-  var vs=cv.captureStream(15),vts=vs.getVideoTracks();_lbVTrack=vts[0]||null;
-  var tracks=vts.slice();
-  try{
-   _lbAc=new (window.AudioContext||window.webkitAudioContext)();
-   if(_lbAc.state==='suspended')_lbAc.resume().catch(function(){});
-   _lbDest=_lbAc.createMediaStreamDestination();
-   var osc=_lbAc.createOscillator(),gn=_lbAc.createGain();gn.gain.value=0.00001;osc.connect(gn);gn.connect(_lbDest);osc.start();
-   if(_lbStream)_lbAc.createMediaStreamSource(_lbStream).connect(_lbDest);
-   tracks=tracks.concat(_lbDest.stream.getAudioTracks());
-  }catch(e){}
+  _lbRecCv=document.createElement('canvas');_lbRecCv.width=900;_lbRecCv.height=600;
+  var rCtx=_lbRecCv.getContext('2d');
+  rCtx.drawImage(srcCv,0,0,900,600);
+  if(!_lbRecCv.captureStream){alert('Canvas capture is not supported on this device.');return}
+  var vs=_lbRecCv.captureStream(10),tracks=vs.getVideoTracks().slice();
+  if(_lbStream&&_lbStream.getAudioTracks().length){tracks=tracks.concat(_lbStream.getAudioTracks().slice())}
   var ms=new MediaStream(tracks);
-  var cands=['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm','video/mp4'];
+  var cands=_lbStream?['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm','video/mp4']:['video/webm;codecs=vp8','video/webm','video/mp4'];
   var picked='';for(var i=0;i<cands.length;i++){try{if(MediaRecorder.isTypeSupported(cands[i])){picked=cands[i];break}}catch(e){}}
   _lbRecMime=picked||'video/webm';_lbRecChunks=[];_lbRecBytes=0;
-  try{_lbRec=picked?new MediaRecorder(ms,{mimeType:picked,videoBitsPerSecond:600000}):new MediaRecorder(ms)}
-  catch(e2){_lbRec=new MediaRecorder(new MediaStream(vts.slice()));_lbRecMime=_lbRec.mimeType||'video/webm'}
-  _lbRec.ondataavailable=function(e){if(e.data&&e.data.size>0){_lbRecChunks.push(e.data);_lbRecBytes+=e.data.size;var el=$('lb_rec_st');if(el)el.textContent='⏺ REC '+fmtBytes(_lbRecBytes)}};
+  try{_lbRec=picked?new MediaRecorder(ms,{mimeType:picked,videoBitsPerSecond:650000}):new MediaRecorder(ms)}
+  catch(e2){_lbRec=new MediaRecorder(ms);_lbRecMime=_lbRec.mimeType||'video/webm'}
+  _lbRec.ondataavailable=function(e){if(e.data&&e.data.size>0){_lbRecChunks.push(e.data);_lbRecBytes+=e.data.size;var el=$('lb_rec_st');if(el)el.textContent='⏺ '+fmtBytes(_lbRecBytes)}};
   _lbRec.start(1000);
-  clearInterval(_lbKeepT);_lbKeepT=setInterval(function(){if(!_lbOpen)return;if(_lbVTrack&&_lbVTrack.requestFrame){try{_lbVTrack.requestFrame()}catch(e){}}else if(!_lbDraw){var ctx=cv.getContext('2d');ctx.fillStyle='rgba(0,0,0,0.01)';ctx.fillRect(0,0,1,1)}},500);
+  clearInterval(_lbKeepT);
+  _lbKeepT=setInterval(function(){if(_lbOpen&&_lbRecCv){try{rCtx.drawImage(srcCv,0,0,900,600)}catch(e){}}},100);
  }catch(e){alert('Could not start recording: '+(e.message||e))}
 }
 function stopAutoRec(){
@@ -2539,7 +2537,7 @@ function stopAutoRec(){
  return new Promise(function(res){
   if(!_lbRec||_lbRec.state==='inactive'){res(_lbRecChunks.length?new Blob(_lbRecChunks,{type:_lbRecMime||'video/webm'}):null);return}
   var done=false,tm=setTimeout(function(){if(!done){done=true;var b=_lbRecChunks.length?new Blob(_lbRecChunks,{type:_lbRecMime||'video/webm'}):null;_lbRec=null;res(b)}},3000);
-  _lbRec.onstop=function(){if(done)return;done=true;clearTimeout(tm);var b=new Blob(_lbRecChunks,{type:_lbRecMime||'video/webm'});_lbLastBlob=b;_lbRec=null;_lbRecChunks=[];if(_lbAc){try{_lbAc.close()}catch(e){}_lbAc=null;_lbDest=null}res(b)};
+  _lbRec.onstop=function(){if(done)return;done=true;clearTimeout(tm);var b=new Blob(_lbRecChunks,{type:_lbRecMime||'video/webm'});_lbLastBlob=b;_lbRec=null;_lbRecChunks=[];res(b)};
   try{if(_lbRec.requestData)_lbRec.requestData()}catch(e){}
   try{_lbRec.stop()}catch(e){if(!done){done=true;clearTimeout(tm);res(null)}}
  });
