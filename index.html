@@ -2873,6 +2873,32 @@ async function saveAiKey(){
  var k=$('ai_key_inp')?$('ai_key_inp').value.trim():'';
  try{await fs.collection('settings').doc('upi').set({aiKey:k},{merge:true});alert(k?'Krish Smart Gemini AI activated! 👽':'Gemini key removed')}catch(e){alert('Could not save key')}
 }
+
+(function(){
+ var fab=$('ai_fab');if(!fab)return;
+ try{var sp=JSON.parse(localStorage.getItem('ss_ai_pos')||'null');if(sp&&sp.x>=0&&sp.y>=0){fab.style.left=Math.min(window.innerWidth-62,Math.max(8,sp.x))+'px';fab.style.top=Math.min(window.innerHeight-62,Math.max(8,sp.y))+'px';fab.style.right='auto';fab.style.bottom='auto'}}catch(e){}
+ var dr=false,mv=false,sx=0,sy=0,ox=0,oy=0;
+ fab.addEventListener('pointerdown',function(e){
+  dr=true;mv=false;try{fab.setPointerCapture(e.pointerId)}catch(ex){}
+  var r=fab.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
+ });
+ fab.addEventListener('pointermove',function(e){
+  if(!dr)return;
+  var dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!mv&&Math.abs(dx)+Math.abs(dy)<8)return;
+  mv=true;
+  var nx=Math.min(window.innerWidth-62,Math.max(8,ox+dx));
+  var ny=Math.min(window.innerHeight-62,Math.max(8,oy+dy));
+  fab.style.left=nx+'px';fab.style.top=ny+'px';fab.style.right='auto';fab.style.bottom='auto';
+ });
+ function endF(){
+  if(!dr)return;dr=false;
+  if(mv){try{var r=fab.getBoundingClientRect();localStorage.setItem('ss_ai_pos',JSON.stringify({x:Math.round(r.left),y:Math.round(r.top)}))}catch(ex){}}
+  else{openAi()}
+ }
+ fab.addEventListener('pointerup',endF);fab.addEventListener('pointercancel',endF);
+})();
+
 async function setAiKeyFromChat(){var k=await uiPrompt('Paste your Gemini API Key from Google AI Studio:',cfg().aiKey||'');if(k===null)return;try{await fs.collection('settings').doc('upi').set({aiKey:k.trim()},{merge:true});toast(k.trim()?'Krish Smart AI Activated! 👽':'API Key cleared')}catch(e){alert('Could not save key')}}
 function openAi(){pushNav();_aiOpen=true;$('aibox').classList.add('on');renderAiMsgs();setTimeout(function(){if($('ai_inp'))$('ai_inp').focus()},80)}
 function closeAi(){_aiOpen=false;$('aibox').classList.remove('on')}
