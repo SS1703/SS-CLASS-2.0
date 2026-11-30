@@ -1,6 +1,6 @@
-/* SS Class 2.0 Service Worker — Network-First HTML + Cache-First Assets + Push */
-var SHELL_CACHE = 'ss-class-shell-v19';
-var CDN_CACHE = 'ss-class-cdn-v19';
+/* SS Class 2.0 Service Worker — Instant Cache (Stale-While-Revalidate) + Push */
+var SHELL_CACHE = 'ss-class-shell-v20';
+var CDN_CACHE = 'ss-class-cdn-v20';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -50,15 +50,12 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate' || /\/(index\.html)?(\?.*)?$/.test(url)) {
     e.respondWith(
       caches.open(SHELL_CACHE).then(function (c) {
-        return fetch(req).then(function (res) {
-          if (res && res.ok) c.put(req, res.clone());
-          return res;
-        }).catch(function () {
-          return c.match(req).then(function (cached) {
-            return cached || caches.match('./index.html').then(function (m) {
-              return m || offlineFallback();
-            });
-          });
+        return c.match(req).then(function (cached) {
+          var net = fetch(req).then(function (res) {
+            if (res && res.ok) c.put(req, res.clone());
+            return res;
+          }).catch(function () { return cached || offlineFallback(); });
+          return cached || caches.match('./index.html').then(function (m) { return m || net; });
         });
       })
     );
