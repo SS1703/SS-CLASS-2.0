@@ -757,8 +757,8 @@ function verifyBanner(u){
 function bootDone(){document.body.classList.remove('booting')}
 function bootFail(m){$('bootspin').style.display='none';$('bootmsg').textContent=m;$('bootact').classList.remove('hide');
  $('bootretry').onclick=function(){location.reload()};
- $('bootout').onclick=function(){auth.signOut().then(bootDone,bootDone)}}
-setTimeout(function(){if(document.body.classList.contains('booting')){if(!tryOfflineRestore())bootFail('This is taking longer than usual. Check your internet connection.')}},8000);
+ $('bootout').onclick=function(){clearLastUid();auth.signOut().then(bootDone,bootDone)}}
+setTimeout(function(){if(document.body.classList.contains('booting')){if(!tryOfflineRestore()){bootDone();}}},3500);
 function fade(el){el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');setTimeout(function(){el.classList.remove('fadein')},600)}
 function setBusy(b,on){if(!b)return;if(!b.dataset.l)b.dataset.l=b.textContent;b.disabled=on;b.textContent=on?'Signing in...':b.dataset.l}
 function loginBtns(){return [$('fS').querySelector('button'),$('fT').querySelector('button')]}
@@ -816,6 +816,16 @@ function attachStuListeners(id){
  listen('doubts',fs.collection('doubts').where('cls','==',me.cls));
 }
 function loadStudentAccount(u,id){
+ var _fast=loadStateCache(id);
+ if(_fast&&_fast.me&&(!_fast.me.deviceId||_fast.me.deviceId===getDeviceId())){
+  me=_fast.me;me._id=id;
+  if(_fast.S){_CACHE_KEYS.forEach(function(k){if(_fast.S[k])S[k]=_fast.S[k]})}
+  setLastUid({r:'s',id:id});
+  attachStuListeners(id);
+  start();
+  unsubs.push(fs.collection('students').doc(id).onSnapshot(function(sd){if(!sd.exists){clearLastUid();auth.signOut();return}var nd=sd.data();if(nd.deviceId&&nd.deviceId!==getDeviceId()){clearLastUid();auth.signOut();msg('🔒 Logged out: This ID was unlocked and opened on another device.');return}me=nd;me._id=id;$('who').textContent='Hi, '+me.name+' '+tierBadge(tierOfStu(me))+' (Class '+me.cls+')';saveStateCache();softRender()},function(){}));
+  syncPush();bootDone();return;
+ }
  var _stuGet=fs.collection('students').doc(id).get();
  var _stuTm=new Promise(function(_,rej){setTimeout(function(){rej(new Error('net-timeout'))},4500)});
  (navigator.onLine===false?Promise.reject(new Error('offline')):Promise.race([_stuGet,_stuTm])).then(async function(d){
