@@ -1,6 +1,6 @@
-/* SS Class 2.0 Service Worker — 0ms Instant Cache + Pre-cached Firebase + Push */
-var SHELL_CACHE = 'ss-class-shell-v21';
-var CDN_CACHE = 'ss-class-cdn-v21';
+/* SS Class 2.0 Service Worker — Instant Cache + Auto-Refresh on New Index + Push */
+var SHELL_CACHE = 'ss-class-shell-v24';
+var CDN_CACHE = 'ss-class-cdn-v24';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -58,11 +58,28 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(
       caches.open(SHELL_CACHE).then(function (c) {
         return c.match(req).then(function (cached) {
-          var net = fetch(req).then(function (res) {
-            if (res && res.ok) c.put(req, res.clone());
+          var fallback = cached || caches.match('./index.html');
+          var timedOut = false;
+          var oldSig = cached ? (cached.headers.get('etag') || cached.headers.get('last-modified') || '') : '';
+          var net = fetch(req, { cache: 'no-cache' }).then(function (res) {
+            if (res && res.ok) {
+              var newSig = res.headers.get('etag') || res.headers.get('last-modified') || '';
+              c.put(req, res.clone());
+              if (timedOut && oldSig && newSig && oldSig !== newSig) {
+                self.clients.matchAll({ type: 'window' }).then(function (cls) {
+                  cls.forEach(function (cl) { cl.postMessage({ type: 'SS_UPDATE' }); });
+                });
+              }
+            }
             return res;
-          }).catch(function () { return cached || offlineFallback(); });
-          return cached || caches.match('./index.html').then(function (m) { return m || net; });
+          });
+          var timer = new Promise(function (resolve) {
+            if (!cached) return;
+            setTimeout(function () { timedOut = true; resolve(cached); }, 800);
+          });
+          return Promise.race([net, timer]).catch(function () {
+            return Promise.resolve(fallback).then(function (m) { return m || offlineFallback(); });
+          });
         });
       })
     );
