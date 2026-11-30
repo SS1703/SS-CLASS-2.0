@@ -1,6 +1,6 @@
 /* SS Class 2.0 Service Worker — Instant Cache + Auto-Refresh on New Index + Push */
-var SHELL_CACHE = 'ss-class-shell-v25';
-var CDN_CACHE = 'ss-class-cdn-v25';
+var SHELL_CACHE = 'ss-class-shell-v26';
+var CDN_CACHE = 'ss-class-cdn-v26';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
