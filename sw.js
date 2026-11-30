@@ -1,14 +1,115 @@
-var C='ssclass-v12';
-var SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
-self.addEventListener('fetch',function(e){
- var r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||u.origin!==location.origin)return;
- e.respondWith(fetch(r).then(function(res){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)});return res}).catch(function(){return caches.match(r).then(function(m){return m||caches.match('index.html')})}))});
-self.addEventListener('push',function(e){
- var d={};try{d=e.data.json()}catch(x){}
- var p=d.data||d.notification||d;
- e.waitUntil(self.registration.showNotification(p.title||'SS Class 2.0',{body:p.body||'',icon:'icon-192.png',badge:'icon-192.png',data:{url:'./'}}))});
-self.addEventListener('notificationclick',function(e){e.notification.close();
- e.waitUntil(clients.matchAll({type:'window',includeUninstalled:false}).then(function(l){for(var i=0;i<l.length;i++){if('focus' in l[i])return l[i].focus()}return clients.openWindow('./')}))});
+/* SS Class 2.0 Service Worker — Cache-First + Background Sync + Push */
+var SHELL_CACHE = 'ss-class-shell-v18';
+var CDN_CACHE = 'ss-class-cdn-v18';
+
+self.addEventListener('install', function (e) {
+  self.skipWaiting();
+  e.waitUntil(
+    caches.open(SHELL_CACHE).then(function (c) {
+      return Promise.allSettled([
+        c.add('./'),
+        c.add('./index.html'),
+        c.add('./manifest.webmanifest'),
+        c.add('./icon-192.png'),
+        c.add('./icon-512.png')
+      ]);
+    })
+  );
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys.filter(function (k) {
+          return k !== SHELL_CACHE && k !== CDN_CACHE;
+        }).map(function (k) { return caches.delete(k); })
+      );
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+function isApiHost(url) {
+  return /firestore\.googleapis\.com|identitytoolkit\.googleapis\.com|securetoken\.googleapis\.com|firebaseinstallations\.googleapis\.com|generativelanguage\.googleapis\.com|api\.groq\.com|api\.cloudinary\.com/i.test(url);
+}
+
+function isCdnAsset(url) {
+  return /gstatic\.com\/firebasejs|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(url);
+}
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = req.url || '';
+  if (isApiHost(url)) return;
+
+  if (req.mode === 'navigate' || /\/(index\.html)?(\?.*)?$/.test(url)) {
+    e.respondWith(
+      caches.open(SHELL_CACHE).then(function (c) {
+        return c.match(req).then(function (cached) {
+          var net = fetch(req).then(function (res) {
+            if (res && res.ok) c.put(req, res.clone());
+            return res;
+          }).catch(function () { return cached; });
+          return cached || caches.match('./index.html').then(function (m) { return m || net; });
+        });
+      })
+    );
+    return;
+  }
+
+  if (isCdnAsset(url)) {
+    e.respondWith(
+      caches.open(CDN_CACHE).then(function (c) {
+        return c.match(req).then(function (cached) {
+          if (cached) return cached;
+          return fetch(req).then(function (res) {
+            if (res && res.ok) c.put(req, res.clone());
+            return res;
+          });
+        });
+      })
+    );
+    return;
+  }
+
+  if (url.indexOf(self.location.origin) === 0) {
+    e.respondWith(
+      caches.open(SHELL_CACHE).then(function (c) {
+        return c.match(req).then(function (cached) {
+          var net = fetch(req).then(function (res) {
+            if (res && res.ok) c.put(req, res.clone());
+            return res;
+          }).catch(function () { return cached; });
+          return cached || net;
+        });
+      })
+    );
+  }
+});
+
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data.json(); } catch (x) {}
+  var p = d.data || d.notification || d;
+  e.waitUntil(
+    self.registration.showNotification(p.title || 'SS Class 2.0', {
+      body: p.body || '',
+      icon: 'icon-192.png',
+      badge: 'icon-192.png',
+      data: { url: './' }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUninstalled: false }).then(function (l) {
+      for (var i = 0; i < l.length; i++) {
+        if ('focus' in l[i]) return l[i].focus();
+      }
+      return clients.openWindow('./');
+    })
+  );
+});
