@@ -68,7 +68,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac,#1e3a
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 /* ===== 1. PASTE YOUR FIREBASE CONFIG HERE (see SETUP.md) ===== */
@@ -182,7 +182,13 @@ function tryOfflineRestore(silent){
  try{
   var raw=localStorage.getItem('ss_last_uid');if(!raw)return false;
   var lu=JSON.parse(raw);if(!lu)return false;
-  if(lu.r==='t'){_fastBootId='__T__';isT=true;me={name:'Teacher'};start();bootDone();if(!silent)toast('📶 Offline Mode — Teacher session');return true}
+  if(lu.r==='t'){
+   var tc=loadStateCache('__T__');
+   if(tc&&tc.S){_CACHE_KEYS.concat(['students']).forEach(function(k){if(tc.S[k])S[k]=tc.S[k]})}
+   _fastBootId='__T__';isT=true;me={name:'Teacher'};start();bootDone();
+   if(!silent)toast('📶 Offline Mode — Teacher session');
+   return true;
+  }
   if(lu.r==='s'&&lu.id){
    var cached=loadStateCache(lu.id);if(!cached||!cached.me)return false;
    if(cached.me.deviceId&&cached.me.deviceId!==getDeviceId())return false;
@@ -193,7 +199,7 @@ function tryOfflineRestore(silent){
  }catch(e){}
  return false;
 }
-if(document.body.classList.contains('booting')){try{var _lu=JSON.parse(localStorage.getItem('ss_last_uid')||'null');if(_lu&&_lu.r==='s')tryOfflineRestore(true)}catch(e){}}
+if(document.body.classList.contains('booting'))tryOfflineRestore(true);
 auth.onAuthStateChanged(function(u){
  if(!u){if(navigator.onLine===false&&tryOfflineRestore())return;stopAll();me=null;isT=false;['sid','spw','temail','tpw'].forEach(function(i){$(i).value=''});resetLoginBtns();
   if($('ai_fab'))$('ai_fab').classList.add('hide');$('app').classList.add('hide');$('home').classList.remove('hide');fade($('home'));applyLang();bootDone();return}
@@ -207,15 +213,16 @@ function getDeviceId(){var k='ss_dev_id',v='';try{v=localStorage.getItem(k)||''}
 function deviceLabel(){var ua=navigator.userAgent||'';var os=/Android/i.test(ua)?'Android':(/iPhone|iPad|iPod/i.test(ua)?'iOS':(/Windows/i.test(ua)?'Windows':'Device'));var app=/wv|SSClass/i.test(ua)?'App':(/Chrome/i.test(ua)?'Chrome':(/Safari/i.test(ua)?'Safari':'Browser'));return os+' · '+app}
 var _cacheTm=null,_CACHE_KEYS=['mat','special','notices','hw','formulas','live','rec','tests','settings','dues','pay','ok','attendance','results','leaderboards','progress','reminders'];
 function saveStateCache(){
- if(isT||!me||!me._id)return;
+ var cid=isT?'__T__':(me&&me._id);if(!cid)return;
  clearTimeout(_cacheTm);
  _cacheTm=setTimeout(function(){
   try{
    var snap={ts:Date.now(),me:me,S:{}};
-   _CACHE_KEYS.forEach(function(k){if(S[k]&&S[k].length)snap.S[k]=S[k].slice(0,60)});
-   localStorage.setItem('ss_cache_'+me._id,JSON.stringify(snap));
+   var keys=isT?_CACHE_KEYS.concat(['students']):_CACHE_KEYS;
+   keys.forEach(function(k){if(S[k]&&S[k].length)snap.S[k]=S[k].slice(0,60)});
+   localStorage.setItem('ss_cache_'+cid,JSON.stringify(snap));
   }catch(e){}
- },localStorage.getItem('ss_cache_'+me._id)?2000:400);
+ },localStorage.getItem('ss_cache_'+cid)?2000:400);
 }
 function loadStateCache(id){
  try{
