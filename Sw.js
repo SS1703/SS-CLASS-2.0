@@ -1,6 +1,6 @@
 /* SS Class 2.0 Service Worker — Offline Shell & Fast Mobile Network Cache */
-var SHELL_CACHE = 'ss-class-shell-v7';
-var CDN_CACHE = 'ss-class-cdn-v7';
+var SHELL_CACHE = 'ss-class-shell-v10';
+var CDN_CACHE = 'ss-class-cdn-v10';
 var SHELL_URLS = [
   './',
   './index.html'
@@ -10,6 +10,8 @@ var CDN_URLS = [
   'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
   'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
 ];
 
