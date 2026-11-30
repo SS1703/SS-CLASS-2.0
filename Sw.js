@@ -1,6 +1,6 @@
 /* SS Class 2.0 Service Worker — Instant Cache-First + Background Sync */
-var SHELL_CACHE = 'ss-class-shell-v12';
-var CDN_CACHE = 'ss-class-cdn-v12';
+var SHELL_CACHE = 'ss-class-shell-v14';
+var CDN_CACHE = 'ss-class-cdn-v14';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
