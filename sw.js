@@ -1,6 +1,6 @@
-/* SS Class 2.0 Service Worker — Cache-First + Background Sync + Push */
-var SHELL_CACHE = 'ss-class-shell-v18';
-var CDN_CACHE = 'ss-class-cdn-v18';
+/* SS Class 2.0 Service Worker — Network-First HTML + Cache-First Assets + Push */
+var SHELL_CACHE = 'ss-class-shell-v19';
+var CDN_CACHE = 'ss-class-cdn-v19';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -37,6 +37,10 @@ function isCdnAsset(url) {
   return /gstatic\.com\/firebasejs|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(url);
 }
 
+function offlineFallback() {
+  return new Response('Offline', { status: 503, statusText: 'Offline' });
+}
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -46,12 +50,15 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate' || /\/(index\.html)?(\?.*)?$/.test(url)) {
     e.respondWith(
       caches.open(SHELL_CACHE).then(function (c) {
-        return c.match(req).then(function (cached) {
-          var net = fetch(req).then(function (res) {
-            if (res && res.ok) c.put(req, res.clone());
-            return res;
-          }).catch(function () { return cached; });
-          return cached || caches.match('./index.html').then(function (m) { return m || net; });
+        return fetch(req).then(function (res) {
+          if (res && res.ok) c.put(req, res.clone());
+          return res;
+        }).catch(function () {
+          return c.match(req).then(function (cached) {
+            return cached || caches.match('./index.html').then(function (m) {
+              return m || offlineFallback();
+            });
+          });
         });
       })
     );
@@ -66,7 +73,7 @@ self.addEventListener('fetch', function (e) {
           return fetch(req).then(function (res) {
             if (res && res.ok) c.put(req, res.clone());
             return res;
-          });
+          }).catch(function () { return offlineFallback(); });
         });
       })
     );
@@ -80,7 +87,7 @@ self.addEventListener('fetch', function (e) {
           var net = fetch(req).then(function (res) {
             if (res && res.ok) c.put(req, res.clone());
             return res;
-          }).catch(function () { return cached; });
+          }).catch(function () { return cached || offlineFallback(); });
           return cached || net;
         });
       })
