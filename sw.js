@@ -1,10 +1,10 @@
-/* SS Class 2.0 Service Worker — Instant Cache (Stale-While-Revalidate) + Push */
-var SHELL_CACHE = 'ss-class-shell-v20';
-var CDN_CACHE = 'ss-class-cdn-v20';
+/* SS Class 2.0 Service Worker — 0ms Instant Cache + Pre-cached Firebase + Push */
+var SHELL_CACHE = 'ss-class-shell-v21';
+var CDN_CACHE = 'ss-class-cdn-v21';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
-  e.waitUntil(
+  e.waitUntil(Promise.all([
     caches.open(SHELL_CACHE).then(function (c) {
       return Promise.allSettled([
         c.add('./'),
@@ -13,8 +13,15 @@ self.addEventListener('install', function (e) {
         c.add('./icon-192.png'),
         c.add('./icon-512.png')
       ]);
+    }),
+    caches.open(CDN_CACHE).then(function (c) {
+      return Promise.allSettled([
+        c.add('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'),
+        c.add('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js'),
+        c.add('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js')
+      ]);
     })
-  );
+  ]));
 });
 
 self.addEventListener('activate', function (e) {
