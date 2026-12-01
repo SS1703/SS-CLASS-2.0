@@ -1,4 +1,4 @@
-const CACHE = 'ss-class-v3';
+const CACHE = 'ss-class-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.png'];
 
 self.addEventListener('install', (e) => {
