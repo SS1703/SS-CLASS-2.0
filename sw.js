@@ -1,4 +1,4 @@
-const CACHE = "ss-class-v6";
+const CACHE = "ss-class-v7";
 const SHELL = [
   "./",
   "./index.html",
