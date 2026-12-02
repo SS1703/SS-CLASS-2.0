@@ -1,7 +1,9 @@
-const CACHE = "ss-class-v5-login-fix";
+const CACHE = "ss-class-v6";
 const SHELL = [
   "./",
   "./index.html",
+  "./styles.css",
+  "./app.js",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
