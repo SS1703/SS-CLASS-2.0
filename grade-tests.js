@@ -17,7 +17,7 @@ async function getKey(cls, tid) {
 
 async function updateLeaderboard(cls, tid) {
   const snap = await db.collection('results').where('tid', '==', tid).get();
-  const top = snap.docs.map(d => d.data()).filter(r => r.cls === cls)
+  const top = snap.docs.map(d => d.data())
     .sort((x, y) => y.score / (y.total || 1) - x.score / (x.total || 1)).slice(0, 3)
     .map(r => ({ name: String(r.name || '').trim().split(/\s+/)[0] || 'Student', score: r.score, total: r.total }));
   await db.collection('classes').doc(cls).collection('leaderboards').doc(tid).set({ tid, top, ts: Date.now() });
@@ -43,7 +43,7 @@ async function updateLeaderboard(cls, tid) {
     const late = !!(t.createdAt && t.submittedAt) &&
       t.submittedAt.toMillis() > t.createdAt.toMillis() + 60000 * key.dur + 60000;
     if (late) score = 0;
-    const res = db.collection('results').doc(t.cls + '_' + t.tid + '_' + t.sid);
+    const res = db.collection('results').doc(t.tid + '_' + t.sid);
     await db.runTransaction(async tx => {
       const cur = await tx.get(doc.ref);
       if (!cur.exists || cur.data().graded) return;

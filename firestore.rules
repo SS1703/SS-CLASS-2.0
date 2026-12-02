@@ -62,10 +62,7 @@ service cloud.firestore {
       allow delete: if isT();
     }
 
-    match /settings/{id} {
-      allow read: if isT() || (isS() && id == 'upi');
-      allow write: if isT();
-    }
+    match /settings/{id} { allow read: if isT() || isS(); allow write: if isT(); }
     match /reminders/{id} { allow read, write: if isT(); }
     match /{col}/{id} {
       allow read: if col in ['results','dues','ok'] && (isT() || ownRead());
@@ -75,19 +72,9 @@ service cloud.firestore {
     match /pay/{id} {
       allow read: if isT() || ownRead();
       allow create: if isT() || (ownReq() && ownsPay(id)
-        && request.resource.data.keys().hasOnly(['sid','name','ss','appDiscount','ts'])
-        && request.resource.data.name is string
-        && request.resource.data.ss is string
-        && request.resource.data.appDiscount is bool
-        && (!request.resource.data.appDiscount || get(/databases/$(db)/documents/settings/upi).data.get('appDisc', false) == true)
-        && request.resource.data.ts is number);
+        && request.resource.data.keys().hasOnly(['sid','name','ss','appDiscount','ts']));
       allow update: if isT() || (ownRes() && ownReq() && ownsPay(id)
-        && chg().hasOnly(['sid','name','ss','appDiscount','ts'])
-        && request.resource.data.name is string
-        && request.resource.data.ss is string
-        && request.resource.data.appDiscount is bool
-        && (!request.resource.data.appDiscount || get(/databases/$(db)/documents/settings/upi).data.get('appDisc', false) == true)
-        && request.resource.data.ts is number);
+        && chg().hasOnly(['sid','name','ss','appDiscount','ts']));
       allow delete: if isT();
     }
     match /usage/{id} {
@@ -101,12 +88,7 @@ service cloud.firestore {
     }
     match /attendance/{id} {
       allow read: if isT() || ownRead();
-      allow create, update: if isT() || (ownReq() && id == request.resource.data.lid + '_' + myId()
-        && request.resource.data.keys().hasOnly(['sid','name','cls','lid','title','month','ts'])
-        && request.resource.data.cls == myCls()
-        && request.resource.data.lid is string
-        && request.resource.data.month is string
-        && request.resource.data.ts is number);
+      allow create, update: if isT() || (ownReq() && id == request.resource.data.lid + '_' + myId());
       allow delete: if isT();
     }
 
@@ -124,12 +106,7 @@ service cloud.firestore {
     }
     match /progress/{id} {
       allow read: if isT() || ownRead();
-      allow create, update: if isT() || (ownReq() && id == myId() + '_' + request.resource.data.itemId
-        && request.resource.data.keys().hasOnly(['sid','itemId','kind','bm','ts'])
-        && request.resource.data.itemId is string
-        && request.resource.data.kind is string
-        && request.resource.data.ts is number
-        && (!('bm' in request.resource.data) || request.resource.data.bm is bool));
+      allow create, update: if isT() || (ownReq() && id == myId() + '_' + request.resource.data.itemId);
       allow delete: if isT();
     }
 
