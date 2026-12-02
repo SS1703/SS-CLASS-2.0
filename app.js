@@ -173,6 +173,20 @@ var CFG = {
           ),
         );
       }
+      function listenDoc(e, t) {
+        unsubs.push(
+          t.onSnapshot(
+            function (n) {
+              var i = n.exists ? Object.assign({ _id: n.id }, n.data()) : null;
+              S[e] = i ? [i] : [];
+              me && (saveStateCache(), softRender());
+            },
+            function (n) {
+              console.log(e, n.code);
+            },
+          ),
+        );
+      }
       function listenC(e, t) {
         unsubs.push(
           fs
@@ -522,6 +536,12 @@ var CFG = {
             localStorage.removeItem("ss_sauth"));
         } catch (e) {}
       }
+      function clearSessionCache() {
+        try {
+          localStorage.removeItem("ss_cache___T__");
+          me && localStorage.removeItem("ss_cache_" + me._id);
+        } catch (e) {}
+      }
       // Older versions kept a reusable password here. Remove it on every
       // launch; Firebase Auth's LOCAL persistence is the only login session.
       try {
@@ -749,6 +769,7 @@ var CFG = {
             }),
             watchGrading(),
             verifyBanner(e),
+            migrateLegacyAiKey(),
             n || start(),
             void bootDone()
           );
@@ -818,7 +839,7 @@ var CFG = {
         }
       }
       function attachStuListeners(e) {
-        (listen("settings"),
+        (listenDoc("settings", fs.collection("settings").doc("upi")),
           [
             "live",
             "board",
@@ -855,6 +876,16 @@ var CFG = {
         // Keep the Firebase session. A device mismatch must block study data,
         // not destroy a valid login during a storage or network problem.
         _fastBootId = "";
+        stopAll();
+        me = null;
+        isT = !1;
+        resetLoginBtns();
+        $("app").classList.add("hide");
+        $("home").classList.remove("hide");
+        msg(message);
+        bootDone();
+      }
+      function showStudentSessionError(message) {
         stopAll();
         me = null;
         isT = !1;
@@ -903,7 +934,10 @@ var CFG = {
                 .doc(t)
                 .onSnapshot(
                   function (e) {
-                    if (!e.exists) return (clearLastUid(), void auth.signOut());
+                    if (!e.exists)
+                      return void showStudentSessionError(
+                        "Your student record is temporarily unavailable. Your login is kept; reload the app to retry."
+                      );
                     var n = e.data();
                     if (
                       isDevLockOn() &&
@@ -959,11 +993,8 @@ var CFG = {
                 _sd = res[1];
               if (auth.currentUser && auth.currentUser.uid === e.uid) {
                 if (!n.exists)
-                  return (
-                    clearLastUid(),
-                    auth.signOut(),
-                    bootDone(),
-                    void msg("Account not found.")
+                  return void showStudentSessionError(
+                    "Your student record is temporarily unavailable. Your login is kept; reload the app to retry."
                   );
                 _sd &&
                   _sd.exists &&
@@ -1041,11 +1072,8 @@ var CFG = {
           .catch(function (n) {
             if (auth.currentUser && auth.currentUser.uid === e.uid) {
               if (n && "permission-denied" === n.code)
-                return (
-                  clearLastUid(),
-                  auth.signOut(),
-                  bootDone(),
-                  void msg("This account has no access.")
+                return void showStudentSessionError(
+                  "Your account access could not be checked. Your login is kept; reload the app to retry."
                 );
               var i = loadStateCache(t);
               if (i && i.me) {
@@ -1165,7 +1193,7 @@ var CFG = {
           isT || trackStart());
       }
       function logout() {
-        (clearLastUid(), auth.signOut());
+        (clearSessionCache(), clearLastUid(), auth.signOut());
       }
       var _inPop = !1;
       function pushNav() {
@@ -2178,12 +2206,33 @@ var CFG = {
           }
         } else alert("Please upload your payment screenshot first.");
       }
+      async function migrateLegacyAiKey() {
+        if (!isT) return;
+        try {
+          var upiRef = fs.collection("settings").doc("upi"),
+            privateRef = fs.collection("settings").doc("private"),
+            pair = await Promise.all([upiRef.get(), privateRef.get()]),
+            upi = pair[0].exists ? pair[0].data() : {},
+            privateCfg = pair[1].exists ? pair[1].data() : {};
+          if (upi.aiKey && !privateCfg.aiKey)
+            await privateRef.set({ aiKey: upi.aiKey }, { merge: true });
+          if (upi.aiKey) await upiRef.update({ aiKey: firebase.firestore.FieldValue.delete() });
+        } catch (e) {
+          console.warn("Legacy AI key migration failed:", (e && e.code) || e);
+        }
+      }
       function cfg() {
-        return (
+        var e =
           S.settings.find(function (e) {
             return "upi" === e._id;
-          }) || {}
-        );
+          }) || {};
+        if (isT) {
+          var t = S.settings.find(function (e) {
+            return "private" === e._id;
+          });
+          t && (e = Object.assign({}, e, t));
+        }
+        return e;
       }
       function upiId() {
         return cfg().id || "";
@@ -4264,7 +4313,11 @@ var CFG = {
         if (await uiConfirm("Delete this test and all its results?"))
           try {
             var n = [],
-              i = await fs.collection("results").where("tid", "==", t).get(),
+              i = await fs
+                .collection("results")
+                .where("tid", "==", t)
+                .where("cls", "==", e)
+                .get(),
               a = await fs.collection("attempts").where("tid", "==", t).get();
             (i.docs.forEach(function (e) {
               n.push(e.ref);
@@ -4577,7 +4630,9 @@ var CFG = {
                 t.createdAt.toMillis() + 6e4 * i.dur + 6e4;
             r && (o = 0);
             var l = fs.collection("attempts").doc(n),
-              c = fs.collection("results").doc(t.tid + "_" + t.sid);
+              c = fs
+                .collection("results")
+                .doc(t.cls + "_" + t.tid + "_" + t.sid);
             await fs
               .runTransaction(function (e) {
                 return e.get(l).then(function (n) {
@@ -7194,6 +7249,9 @@ var CFG = {
               .map(function (e) {
                 return e.data();
               })
+              .filter(function (e) {
+                return e.cls === this;
+              }, e)
               .sort(function (e, t) {
                 return t.score / (t.total || 1) - e.score / (e.total || 1);
               })
@@ -10067,8 +10125,8 @@ var CFG = {
         try {
           (await fs
             .collection("settings")
-            .doc("upi")
-            .set({ aiKey: e }, { merge: !0 }),
+              .doc("private")
+              .set({ aiKey: e }, { merge: !0 }),
             alert(
               e ? "Krish Smart Gemini AI activated! 👽" : "Gemini key removed",
             ));
@@ -10085,7 +10143,7 @@ var CFG = {
           try {
             (await fs
               .collection("settings")
-              .doc("upi")
+              .doc("private")
               .set({ aiKey: e.trim() }, { merge: !0 }),
               toast(
                 e.trim() ? "Krish Smart AI Activated! 👽" : "API Key cleared",
