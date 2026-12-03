@@ -1,4 +1,4 @@
-var CACHE = "ss-class-v18";
+var CACHE = "ss-class-v21";
 var SHELL = [
   "./",
   "./index.html",
