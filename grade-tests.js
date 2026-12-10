@@ -24,8 +24,8 @@ async function updateLeaderboard(cls, tid) {
 }
 
 (async () => {
-  const snap = await db.collection('attempts').where('submitted', '==', true).get();
-  const todo = snap.docs.filter(d => !d.data().graded);
+  const snap = await db.collection('attempts').where('graded', '==', false).get();
+  const todo = snap.docs.filter(d => d.data().submitted === true);
   let done = 0;
   const boards = new Set();
   for (const doc of todo) {

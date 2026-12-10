@@ -12,7 +12,10 @@
       "grade-tests.js",
       "send-due.js",
       "package*.json",
-      "*.md"
+      "*.md",
+      "src/**",
+      "scripts/**",
+      "functions/**"
     ],
     "headers": [
       {
@@ -52,5 +55,8 @@
         ]
       }
     ]
+  },
+  "functions": {
+    "source": "functions"
   }
 }

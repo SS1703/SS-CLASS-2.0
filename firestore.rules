@@ -110,7 +110,7 @@ service cloud.firestore {
       allow read: if isT() || (isS() && (resource == null || resource.data.cls == myCls()));
       allow create: if isT() || (ownReq() && request.resource.data.cls == myCls()
         && !('reply' in request.resource.data) && !('repliedAt' in request.resource.data));
-      allow update: if isT() || (ownRes() && chg().hasOnly(['q']));
+      allow update: if isT() || (ownRes() && !('reply' in resource.data) && chg().hasOnly(['q']));
       allow delete: if isT() || (ownRes() && !('reply' in resource.data));
     }
 }
