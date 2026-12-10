@@ -1,10 +1,10 @@
-var CACHE = "ss-class-v27";
+var CACHE = "ss-class-v28";
 var SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=27",
-  "./app.js?v=27",
-  "./teacher.js?v=27",
+  "./styles.css?v=28",
+  "./app.js?v=28",
+  "./teacher.js?v=28",
   "./manifest.webmanifest",
   "./icon-192.png",
 ];
