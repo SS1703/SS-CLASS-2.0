@@ -2911,3 +2911,271 @@ button,a,input,select,textarea,[onclick] {
   content-visibility:auto;
   contain-intrinsic-size:80px
 }
+
+/* === SS Class 2.0 Light & Airy Home Polish === */
+.c, .tile {
+  box-shadow: 0 8px 22px -16px rgba(31, 42, 68, 0.16);
+}
+.bar-lang {
+  min-height: 36px !important;
+  padding: 5px 11px !important;
+  font-size: 0.78rem !important;
+  border-radius: 999px !important;
+}
+.bar-av {
+  width: 36px;
+  height: 36px;
+  min-height: 36px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 0.88rem;
+  background: var(--p4) !important;
+  color: var(--ac) !important;
+  border: 1.5px solid var(--ls) !important;
+}
+.bar-av img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  filter: none !important;
+}
+.hm-hero {
+  align-items: center;
+  margin: 6px 2px 14px;
+}
+.hm-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--ac);
+  margin-bottom: 2px;
+}
+.hm-greet h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 7.5vw, 2.2rem);
+  color: var(--title);
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--ls);
+}
+.due-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #fffcf5, #f7eed8) !important;
+  color: var(--tx) !important;
+  border: 1px solid rgba(176, 141, 76, 0.34) !important;
+  cursor: pointer;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .due-card {
+    background: linear-gradient(135deg, #212638, #191e2d) !important;
+    color: var(--tx) !important;
+  }
+}
+:root[data-theme="dark"] .due-card {
+  background: linear-gradient(135deg, #212638, #191e2d) !important;
+  color: var(--tx) !important;
+}
+.due-card::after {
+  display: none;
+}
+.due-card .mu {
+  color: var(--ac) !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.11em;
+}
+.due-card h2 {
+  color: var(--title) !important;
+  font-size: 2.2rem;
+  margin: 4px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.due-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.due-pill.ok {
+  background: #e6f4ec;
+  color: #1e6b43;
+}
+.due-pill.due {
+  background: rgba(155, 59, 46, 0.12);
+  color: var(--bad);
+}
+.due-cta {
+  flex: none;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(176, 141, 76, 0.18);
+  border: 1px solid rgba(176, 141, 76, 0.38);
+  color: var(--title);
+  font-weight: 700;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.upnext-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  background: #fdf6e4;
+  border-color: rgba(176, 141, 76, 0.35);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.resume-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  background: #eef5ff;
+  border-color: rgba(44, 82, 130, 0.25);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+:root[data-theme="dark"] .upnext-bar,
+:root[data-theme="dark"] .resume-bar {
+  background: var(--surface2);
+}
+.tile[data-t="rec"] .tic { background: #eaf2ff !important; border-color: rgba(44,82,130,0.16) !important; }
+.tile[data-t="mat"] .tic { background: #eaf5ef !important; border-color: rgba(47,107,79,0.16) !important; }
+.tile[data-t="tests"] .tic { background: #fdf3dc !important; border-color: rgba(176,141,76,0.22) !important; }
+.tile[data-t="fee"] .tic { background: #e8f6ee !important; border-color: rgba(30,107,67,0.16) !important; }
+.tile[data-t="hw"] .tic { background: #eef0fb !important; border-color: rgba(60,75,140,0.16) !important; }
+.tile[data-t="doubts"] .tic { background: #fbeeee !important; border-color: rgba(155,59,46,0.16) !important; }
+.tile[data-t="formula"] .tic { background: #e8f4f4 !important; border-color: rgba(31,99,104,0.16) !important; }
+.tile[data-t="special"] .tic { background: #f3ecfc !important; border-color: rgba(107,33,168,0.16) !important; }
+.tile[data-t="offline"] .tic { background: #eef2f6 !important; border-color: rgba(59,77,99,0.16) !important; }
+.tile[data-t="help"] .tic { background: #fdf0e8 !important; border-color: rgba(156,74,26,0.16) !important; }
+#prof_sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(20, 23, 31, 0.48);
+}
+#prof_sheet.on {
+  display: flex;
+}
+#prof_sheet > .c {
+  width: min(100%, 520px);
+  border-radius: 26px 26px 0 0;
+  margin: 0;
+  padding: 18px 20px calc(22px + env(safe-area-inset-bottom));
+}
+
+/* === Quick-Control Floating Menu Box & Sticky Test Timer (Zero-Animation) === */
+.drw-panel.quick-menu {
+  position: fixed;
+  top: calc(58px + env(safe-area-inset-top));
+  left: 12px;
+  width: min(300px, calc(100vw - 24px));
+  height: auto;
+  max-height: calc(100dvh - 80px);
+  border-radius: 24px;
+  border: 1px solid var(--line2);
+  padding: 14px;
+  box-shadow: 0 12px 28px -12px rgba(20, 24, 33, 0.25);
+}
+.qc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.qc-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 60px !important;
+  padding: 8px 4px !important;
+  border-radius: 16px !important;
+  background: var(--bg2) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--line) !important;
+  font-weight: 700 !important;
+}
+.qc-ico {
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+.qc-lbl {
+  font-size: 0.68rem;
+  color: var(--mu);
+  font-weight: 700;
+}
+.qc-logout {
+  justify-content: center !important;
+  background: #fbeeee !important;
+  color: var(--bad) !important;
+  font-weight: 700 !important;
+  border-radius: 16px !important;
+}
+:root[data-theme="dark"] .qc-logout {
+  background: rgba(232, 137, 122, 0.14) !important;
+}
+.t-timer {
+  position: sticky;
+  top: calc(60px + env(safe-area-inset-top));
+  z-index: 25;
+}
+
+.qc-mini {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--bg2);
+  color: var(--tx);
+  border: 1px solid var(--line);
+}
+.qc-mini.wa {
+  background: #e6f4ec;
+  color: #1e6b43;
+  border-color: rgba(30, 107, 67, 0.25);
+}
+
+/* === Visual Polish: Bottom Tab Indicator, Empty Card & Subject Pills === */
+#tabs button.on::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 30%;
+  right: 30%;
+  height: 2.5px;
+  border-radius: 99px;
+  background: var(--ac);
+  transform: none;
+}
+.empty {
+  background: var(--surface);
+  border: 1px dashed var(--line2);
+  border-radius: 22px;
+  padding: 26px 18px;
+  margin-top: 10px;
+}
+.sub-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--p2);
+  color: var(--p2i);
+  margin-right: 4px;
+}

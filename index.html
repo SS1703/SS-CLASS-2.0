@@ -18,7 +18,7 @@
    SS Class 2.0 | Learn Anytime.
   </title>
   <meta content="SS Class 2.0 - recorded lectures, study material, tests and fee tracking." name="description"/>
-  <link href="styles.css?v=45" rel="stylesheet"/>
+  <link href="styles.css?v=49" rel="stylesheet"/>
  </head>
  <body class="booting">
   <div id="boot">
@@ -52,6 +52,9 @@
    <img alt=""/>
    <div class="sn">
     SS Class 2.0
+   </div>
+   <div class="mu" style="margin-top: 4px; font-size: 0.84rem; letter-spacing: 0.06em">
+    Learn Anytime · Smart Class
    </div>
   </div>
   <button id="topbtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Top">
@@ -87,8 +90,8 @@
    </div>
   </div>
   <div id="drawer" onclick="if (event.target === this) closeDrawer();">
-   <div class="drw-panel">
-    <div class="drw-head">
+   <div class="drw-panel quick-menu">
+    <div class="drw-head hide" id="drw_t_head">
      <img alt="" id="drw_logo"/>
      <div>
       <b id="drw_name">
@@ -98,55 +101,46 @@
       </div>
      </div>
     </div>
-    <div class="drw-list" id="drw_nav">
-    </div>
-    <div class="drw-sep">
-    </div>
-    <div class="drw-list">
-     <button class="drw-item" onclick=" closeDrawer(); openFontSheet(); ">
-      <span>
-       🔤
+    <div class="qc-grid">
+     <button class="qc-btn" onclick="toggleTheme()">
+      <span class="qc-ico" id="themebtn">
+       🌓
       </span>
-      <span>
-       Text Size &amp; Font
-      </span>
-      <span class="mu" id="fsbtn" style="margin-left: auto; font-size: 0.78rem">
-       Aa
+      <span class="qc-lbl">
+       Mode
       </span>
      </button>
-     <button class="drw-item" onclick=" toggleLang(); renderDrawer(); ">
-      <span>
-       🌐
-      </span>
-      <span>
-       Language
-      </span>
-      <span class="mu" id="langbtn" style="margin-left: auto; font-size: 0.78rem">
+     <button class="qc-btn" onclick="toggleLang(); renderDrawer();">
+      <span class="qc-ico" id="langbtn">
        বাং
       </span>
+      <span class="qc-lbl">
+       Language
+      </span>
      </button>
-     <button class="drw-item" onclick=" closeDrawer(); openPalSheet(); ">
-      <span>
+     <button class="qc-btn" onclick="closeDrawer(); openPalSheet();">
+      <span class="qc-ico">
        🎨
       </span>
-      <span>
-       Theme Palette
-      </span>
-      <span class="mu" id="pal_lbl" style="margin-left: auto; font-size: 0.78rem">
+      <span class="qc-lbl" id="pal_lbl">
        Royal
       </span>
      </button>
-     <button class="drw-item" onclick="toggleTheme()">
-      <span id="themebtn">
-       🌓
+     <button class="qc-btn" onclick="closeDrawer(); openFontSheet();">
+      <span class="qc-ico" id="fsbtn">
+       Aa
       </span>
-      <span>
-       Dark / Light Mode
+      <span class="qc-lbl">
+       Font
       </span>
      </button>
     </div>
+    <div class="drw-sep">
+    </div>
+    <div class="drw-list" id="drw_nav">
+    </div>
     <div class="drw-foot">
-     <button class="drw-item t-danger" onclick=" closeDrawer(); logout(); ">
+     <button class="drw-item qc-logout" onclick="closeDrawer(); logout();">
       <span>
        🚪
       </span>
@@ -190,6 +184,20 @@
      Font Style
     </label>
     <div class="t-two" id="ff_opts" style="gap: 8px; margin-top: 6px">
+    </div>
+   </div>
+  </div>
+  <div id="prof_sheet" onclick="if (event.target === this) closeProfileMenu();">
+   <div class="c">
+    <div class="row" style="margin-bottom: 12px">
+     <b>
+      Student Profile
+     </b>
+     <button class="s" onclick="closeProfileMenu()" style="min-height: 34px; padding: 4px 12px">
+      Done
+     </button>
+    </div>
+    <div id="prof_body">
     </div>
    </div>
   </div>
@@ -250,6 +258,11 @@
       <button onclick="sLogin()">
        Login
       </button>
+      <div style="text-align: center; margin-top: 8px">
+       <a class="mu" href="https://wa.me/917047719059?text=Sir%2C%20ami%20amar%20Student%20ID%20ba%20Password%20vule%20gechi.%20Please%20help." rel="noopener" style="font-size: 0.82rem; color: var(--ac)" target="_blank">
+        Forgot Student ID or Password?
+       </a>
+      </div>
       <div style=" text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); ">
        <span class="mu" style="font-size: 0.86rem">
         New student? Join with a Free 🥉 account
@@ -318,11 +331,16 @@
       </span>
      </div>
      <div class="bar-acts">
+      <button class="s bar-lang" id="bar_langbtn" onclick="toggleLang()" title="Language">
+       বাং
+      </button>
       <button class="s icb hide" id="notifbtn" onclick="go('notif')" title="Notifications">
        🔔
        <span class="nbadge hide" id="nbadge">
         0
        </span>
+      </button>
+      <button class="s bar-av hide" id="bar_av" onclick="openProfileMenu()" title="Profile &amp; ID Card">
       </button>
      </div>
     </div>
@@ -340,7 +358,7 @@
   </script>
   <script defer="" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js">
   </script>
-  <script defer="" src="app.js?v=45">
+  <script defer="" src="app.js?v=49">
   </script>
  </body>
 </html>
