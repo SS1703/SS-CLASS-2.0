@@ -1,6 +1,6 @@
 // Instant test grader (for Firebase Blaze plan).
 // Deploy with: firebase deploy --only functions
-const { onDocumentUpdated } = require('firebase-functions/v2/firestore');
+const { onDocumentCreated, onDocumentUpdated } = require('firebase-functions/v2/firestore');
 const admin = require('firebase-admin');
 
 admin.initializeApp();
@@ -42,13 +42,17 @@ exports.gradeAttemptOnSubmit = onDocumentUpdated('attempts/{attemptId}', async (
       name: after.name || '',
       tid: after.tid,
       title: after.title || td.title || '',
+      subject: td.subject || '',
+      topic: td.topic || '',
       cls: after.cls,
       score,
       total: correct.length,
+      pass: td.pass != null ? +td.pass : Math.ceil(0.4 * correct.length),
       ans,
       perm: perm || [],
       correct,
       late,
+      notified: false,
       ts: Date.now()
     });
     tx.update(event.data.after.ref, { graded: true });
@@ -65,4 +69,31 @@ exports.gradeAttemptOnSubmit = onDocumentUpdated('attempts/{attemptId}', async (
     top,
     ts: Date.now()
   });
+});
+
+exports.notifyResultOnCreate = onDocumentCreated('results/{resultId}', async (event) => {
+  const snap = event.data;
+  const r = snap ? snap.data() : null;
+  if (!r || r.notified) return;
+
+  const tokDoc = await db.collection('tokens').doc(r.sid).get();
+  const tokens = tokDoc.exists ? (tokDoc.data().tokens || []) : [];
+  if (tokens.length) {
+    const firstName = String(r.name || '').trim().split(/\s+/)[0] || 'Student';
+    const pct = Math.round(((r.score || 0) / (r.total || 1)) * 100);
+    const payload = {
+      title: 'SS Class 2.0: Result Published',
+      body: `Hi ${firstName}, you scored ${r.score}/${r.total} (${pct}%) in ${r.title || 'your test'}.`
+    };
+    const bad = [];
+    for (let idx = 0; idx < tokens.length; idx += 500) {
+      const chunk = tokens.slice(idx, idx + 500);
+      const res = await admin.messaging().sendEachForMulticast({ tokens: chunk, data: payload });
+      chunk.forEach((t, i) => {
+        if (!res.responses[i].success && /not-registered|invalid-registration/.test(res.responses[i].error?.code || '')) bad.push(t);
+      });
+    }
+    if (bad.length) await db.collection('tokens').doc(r.sid).update({ tokens: admin.firestore.FieldValue.arrayRemove(...bad) });
+  }
+  await snap.ref.update({ notified: true });
 });
