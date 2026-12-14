@@ -8,13 +8,13 @@
   --mu:#666b75;
   --ph:#a3a6ad;
   --ac:#7a5a1f;
-  --gold1:#1f2a44;
-  --gold2:#1f2a44;
-  --gold3:#16203a;
+  --gold1:#ead39c;
+  --gold2:#ead39c;
+  --gold3:#d6b872;
   --g2:#b08d4c;
-  --gold:#1f2a44;
-  --on-gold:#fbf7ee;
-  --title:#1f2a44;
+  --gold:#ead39c;
+  --on-gold:#2b2110;
+  --title:#2c2a29;
   --ink:#1f2430;
   --on-ink:#f7f3ea;
   --inp:#fffdf9;
@@ -30,7 +30,7 @@
   --navbg:rgba(255,253,249,0.94);
   --sh:0 1px 0 rgba(255,255,255,0.9) inset,0 10px 24px -20px rgba(31,42,68,0.35);
   --p1:#f3efe4;
-  --p1i:#1f2a44;
+  --p1i:#7a5a1f;
   --p2:#eef0f4;
   --p2i:#34465f;
   --p3:#eef2ec;
@@ -1839,13 +1839,13 @@ input,textarea,select {
   --mu:#666b75;
   --ph:#a3a6ad;
   --ac:#7a5a1f;
-  --gold1:#1f2a44;
-  --gold2:#1f2a44;
-  --gold3:#16203a;
+  --gold1:#ead39c;
+  --gold2:#ead39c;
+  --gold3:#d6b872;
   --g2:#b08d4c;
-  --gold:#1f2a44;
-  --on-gold:#fbf7ee;
-  --title:#1f2a44;
+  --gold:#ead39c;
+  --on-gold:#2b2110;
+  --title:#2c2a29;
   --ink:#1f2430;
   --on-ink:#f7f3ea;
   --inp:#fffdf9;
@@ -1861,7 +1861,7 @@ input,textarea,select {
   --navbg:rgba(255,253,249,0.94);
   --sh:0 1px 0 rgba(255,255,255,0.9) inset,0 10px 24px -20px rgba(31,42,68,0.35);
   --p1:#f3efe4;
-  --p1i:#1f2a44;
+  --p1i:#7a5a1f;
   --p2:#eef0f4;
   --p2i:#34465f;
   --p3:#eef2ec;
@@ -1943,8 +1943,8 @@ input,textarea,select {
   font-size:0.78rem
 }
 .due-card {
-  background:#1f2a44;
-  color:#fbf7ee
+  background:linear-gradient(135deg,#fffcf5,#f7eed8);
+  color:#2c2a29
 }
 .due-card .mu {
   color:#cbd2df
@@ -2360,8 +2360,8 @@ input,textarea,select,code,[contenteditable] {
   --tx:#0f172a;
   --mu:#64748b;
   --ac:#9a6c1c;
-  --gold:#15203b;
-  --on-gold:#fdfbf7;
+  --gold:#ead39c;
+  --on-gold:#2b2110;
   --line:rgba(15,23,42,0.075);
   --line2:rgba(15,23,42,0.14);
   --sh:0 1px 2px rgba(15,23,42,0.04),0 10px 28px -14px rgba(15,23,42,0.12)
@@ -2407,8 +2407,8 @@ body {
   border:1px solid var(--line) !important
 }
 .due-card {
-  background:#15203b !important;
-  color:#fdfbf7 !important;
+  background:linear-gradient(135deg,#fffcf5,#f7eed8) !important;
+  color:#2c2a29 !important;
   border:1px solid rgba(229,195,122,0.32) !important
 }
 .due-card .mu {
@@ -2488,8 +2488,8 @@ body {
 .av {
   width:42px !important;
   height:42px !important;
-  background:#15203b !important;
-  color:#f8ebd0 !important;
+  background:#f4e6c3 !important;
+  color:#5a4114 !important;
   font-weight:700 !important
 }
 :root[data-theme="dark"] .av {
