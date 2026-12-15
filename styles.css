@@ -3990,3 +3990,135 @@ button.s {
   border-radius: 6px !important;
   border: 1px solid var(--line2) !important;
 }
+
+/* v63: Fresh Classic Jewel-Tone & Spacious Polish */
+
+/* 1. Rich Charcoal & Gold Hero Card for Visual Anchor */
+:root:not([data-theme="dark"]) #app #view .hm-hero {
+  background: linear-gradient(135deg, #1d222b 0%, #2a303d 100%) !important;
+  border: 1px solid #383f4f !important;
+  border-top: 3px solid #d6b36a !important;
+  box-shadow: 0 10px 24px -14px rgba(18, 22, 30, 0.55) !important;
+  padding: 18px 16px !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero h2 {
+  color: #f8f4ea !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero .hm-eyebrow {
+  color: #e2c27d !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero .t-chip {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f4e4bc !important;
+  border: 1px solid rgba(214, 179, 106, 0.35) !important;
+}
+
+/* 2. Muted Classic Jewel-Tone Tile Icons (breaks monochrome beige look) */
+#app #view .grid > .tile[data-t="hw"] .tic { background: #eef2ff !important; border-color: #c7d2fe !important; }
+#app #view .grid > .tile[data-t="hw"] .tic::before { background: #4338ca !important; }
+
+#app #view .grid > .tile[data-t="doubts"] .tic { background: #fff1f2 !important; border-color: #fecdd3 !important; }
+#app #view .grid > .tile[data-t="doubts"] .tic::before { background: #be123c !important; }
+
+#app #view .grid > .tile[data-t="formula"] .tic { background: #f0fdfa !important; border-color: #99f6e4 !important; }
+#app #view .grid > .tile[data-t="formula"] .tic::before { background: #0f766e !important; }
+
+#app #view .grid > .tile[data-t="syllabus"] .tic { background: #eff6ff !important; border-color: #bfdbfe !important; }
+#app #view .grid > .tile[data-t="syllabus"] .tic::before { background: #1d4ed8 !important; }
+
+#app #view .grid > .tile[data-t="rec"] .tic { background: #eff6ff !important; border-color: #bfdbfe !important; }
+#app #view .grid > .tile[data-t="rec"] .tic::before { background: #2563eb !important; }
+
+#app #view .grid > .tile[data-t="mat"] .tic { background: #f0fdf4 !important; border-color: #bbf7d0 !important; }
+#app #view .grid > .tile[data-t="mat"] .tic::before { background: #15803d !important; }
+
+#app #view .grid > .tile[data-t="tests"] .tic { background: #fffbeb !important; border-color: #fde68a !important; }
+#app #view .grid > .tile[data-t="tests"] .tic::before { background: #b45309 !important; }
+
+#app #view .grid > .tile[data-t="fee"] .tic { background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
+#app #view .grid > .tile[data-t="fee"] .tic::before { background: #047857 !important; }
+
+#app #view .grid > .tile[data-t="timer"] .tic { background: #fffbeb !important; border-color: #fde68a !important; }
+#app #view .grid > .tile[data-t="timer"] .tic::before { background: #b45309 !important; }
+
+#app #view .grid > .tile[data-t="special"] .tic { background: #faf5ff !important; border-color: #e9d5ff !important; }
+#app #view .grid > .tile[data-t="special"] .tic::before { background: #7e22ce !important; }
+
+#app #view .grid > .tile[data-t="stu"] .tic { background: #f0f9ff !important; border-color: #bae6fd !important; }
+#app #view .grid > .tile[data-t="stu"] .tic::before { background: #0369a1 !important; }
+
+#app #view .grid > .tile[data-t="status"] .tic { background: #f5f3ff !important; border-color: #ddd6fe !important; }
+#app #view .grid > .tile[data-t="status"] .tic::before { background: #6d28d9 !important; }
+
+#app #view .grid > .tile[data-t="notice"] .tic,
+#app #view .grid > .tile[data-t="bell"] .tic { background: #fff7ed !important; border-color: #fed7aa !important; }
+#app #view .grid > .tile[data-t="notice"] .tic::before,
+#app #view .grid > .tile[data-t="bell"] .tic::before { background: #c2410c !important; }
+
+/* Dark mode jewel-tone tile icons */
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="hw"] .tic { background: rgba(99,102,241,0.16) !important; border-color: rgba(129,140,248,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="hw"] .tic::before { background: #a5b4fc !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="doubts"] .tic { background: rgba(244,63,94,0.16) !important; border-color: rgba(251,113,133,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="doubts"] .tic::before { background: #fda4af !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="formula"] .tic { background: rgba(20,184,166,0.16) !important; border-color: rgba(45,212,191,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="formula"] .tic::before { background: #5eead4 !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="syllabus"] .tic { background: rgba(59,130,246,0.16) !important; border-color: rgba(96,165,250,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="syllabus"] .tic::before { background: #93c5fd !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="rec"] .tic { background: rgba(59,130,246,0.16) !important; border-color: rgba(96,165,250,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="rec"] .tic::before { background: #93c5fd !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="mat"] .tic { background: rgba(34,197,94,0.16) !important; border-color: rgba(74,222,128,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="mat"] .tic::before { background: #86efac !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="tests"] .tic,
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="timer"] .tic { background: rgba(245,158,11,0.16) !important; border-color: rgba(251,191,36,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="tests"] .tic::before,
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="timer"] .tic::before { background: #fcd34d !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="fee"] .tic { background: rgba(16,185,129,0.16) !important; border-color: rgba(52,211,153,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="fee"] .tic::before { background: #6ee7b7 !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="special"] .tic { background: rgba(168,85,247,0.16) !important; border-color: rgba(192,132,252,0.3) !important; }
+:root[data-theme="dark"] #app #view .grid > .tile[data-t="special"] .tic::before { background: #d8b4fe !important; }
+
+/* 3. Clean 2x2 Explore & Wide 2-Column Tools (fixes App Guide text wrap) */
+#app #view .hm-study-4 {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 11px !important;
+}
+#app #view .hm-tools {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-auto-flow: row !important;
+  gap: 11px !important;
+}
+#app #view .hm-tools:has(> .tile:nth-child(1):last-child) {
+  grid-template-columns: 1fr !important;
+}
+#app #view .hm-tools > .tile {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  gap: 12px !important;
+  min-height: 68px !important;
+  padding: 12px 14px !important;
+}
+#app #view .hm-tools > .tile .tic {
+  margin: 0 !important;
+  flex: none !important;
+}
+#app #view .hm-tools > .tile .mu {
+  display: block !important;
+}
+@media (min-width: 640px) {
+  #app #view .hm-study-4 {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+/* 4. Fix Exam Alert / Notice Strip so chevron stays inline */
+#app #view .pin-notice,
+#app #view .upnext-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+#app #view .pin-notice > span:last-child {
+  flex: none !important;
+}
