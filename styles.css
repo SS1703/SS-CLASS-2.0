@@ -43,8 +43,8 @@
   --p6i:#7a3b35;
   --tb:rgba(31,42,68,0.06);
   --chipbg:#fffdf9;
-  --serif:Georgia,serif;
-  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Fraunces","Hind Siliguri",Georgia,serif;
+  --sans:"Plus Jakarta Sans","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(0.2,0.7,0.2,1)
 }
 @media (prefers-color-scheme:dark) {
@@ -641,7 +641,7 @@ button[disabled] {
   background:rgba(176,141,76,0.14)
 }
 #tabs button.on::before {
-  scale(1.08)
+  transform:scale(1.08)
 }
 #tabs.many {
   overflow-x:auto;
@@ -3450,14 +3450,445 @@ body{font-size:17px}
 #app #view .grid>.tile[data-t="notice"] .tic{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.700%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2010v4h4l9%205V5l-9%205zM8%2014l1%206%22/%3E%3C/svg%3E")}
 #app #view .grid>.tile[data-t="bell"] .tic{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.700%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2017V11a6%206%200%200%201%2012%200v6l2%201H4zM10%2021h4%22/%3E%3C/svg%3E")}
 
-/* v57: classic and light on low-end phones */
-*,*::before,*::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;scroll-behavior:auto!important}
-.skel{animation:none!important}
-#app #view .c,#app #view .grid>.tile,#app #view .hm-hero,#app .bar,#tabs{box-shadow:none!important}
-#app #view .c,#app #view .grid>.tile{border-bottom-width:2px!important}
-:root:not([data-theme="dark"]) body{background:#faf8f2!important}
-:root:not([data-theme="dark"]) #app #view .hm-hero{background:#fffdf7!important;border:1px solid #d9c18a!important;border-radius:14px!important;outline:1px solid #eadfc4;outline-offset:-6px}
-:root:not([data-theme="dark"]) #tabs{background:#fffdf8!important}
-#app #view .c,#app #view .grid>.tile{border-radius:14px!important}
-#app #view .grid>.tile .tic{background:#f8efd8!important}
-html:root:not([data-theme="dark"]) body #app #view .c,html:root:not([data-theme="dark"]) body #app #view .grid>.tile,html:root:not([data-theme="dark"]) body #app #view .hm-hero{box-shadow:none!important}
+/* v58: modern depth, typography, SVG tabs & theme-aware polish */
+:root[data-ff="modern"] {
+  --sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --serif: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+}
+:root[data-ff="rounded"] {
+  --sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --serif: "Fraunces", "Hind Siliguri", Georgia, serif;
+}
+:root[data-ff="serif"] {
+  --sans: "Fraunces", "Hind Siliguri", Georgia, serif;
+  --serif: "Fraunces", "Hind Siliguri", Georgia, serif;
+}
+
+/* Smooth lightweight micro-interactions */
+.c, .tile, .srow, button {
+  transition: transform 0.16s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+button:active:not(:disabled), .tile:active, .srow:active {
+  transform: scale(0.97);
+}
+#view.anim {
+  animation: v58FadeIn 0.22s var(--ease);
+}
+@keyframes v58FadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Skeleton shimmer */
+@keyframes skelShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skel {
+  background: linear-gradient(90deg, var(--line) 25%, var(--surface2) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  animation: skelShimmer 1.4s infinite linear;
+}
+
+/* Login hero subtle glow */
+.hero::before {
+  display: block;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ac) 16%, transparent) 0%, transparent 70%);
+}
+.c.login {
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.22);
+}
+
+/* Floating glass top bar & bottom tabs */
+#app .bar {
+  background: var(--bar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 18px -12px rgba(15, 23, 42, 0.12);
+}
+#tabs {
+  background: var(--navbg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.22);
+}
+
+/* Unified SVG icons in bottom #tabs */
+#tabs button::before {
+  display: block !important;
+  transition: transform 0.18s var(--ease);
+}
+#tabs button .tni {
+  display: none !important;
+}
+#tabs button.on {
+  color: var(--ac);
+  background: color-mix(in srgb, var(--ac) 14%, transparent);
+}
+#tabs button.on::before {
+  transform: translateY(-1px) scale(1.08);
+}
+
+/* Theme-aware cards, tiles & hero (respects all 6 palettes + dark mode) */
+:root:not([data-theme="dark"]) body {
+  background: linear-gradient(180deg, var(--bg), var(--bg2)) !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero {
+  background: linear-gradient(135deg, var(--surface), var(--bg2)) !important;
+  border: 1px solid var(--line2) !important;
+  border-radius: 20px !important;
+  padding: 18px 16px !important;
+  box-shadow: 0 12px 26px -18px rgba(15, 23, 42, 0.18) !important;
+  align-items: center;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero h2 {
+  color: var(--tx) !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero .hm-eyebrow {
+  color: var(--ac) !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero .t-chip {
+  background: var(--surface) !important;
+  color: var(--ac) !important;
+  border: 1px solid var(--line2) !important;
+}
+:root:not([data-theme="dark"]) #app #view .c,
+:root:not([data-theme="dark"]) #app #view .grid > .tile {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 20px -16px rgba(15, 23, 42, 0.16) !important;
+}
+:root:not([data-theme="dark"]) #app #view .tile .mu {
+  color: var(--mu) !important;
+}
+:root:not([data-theme="dark"]) #view button:not([class]),
+:root:not([data-theme="dark"]) .login button:not(.s):not([id^="t"]) {
+  background: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--ac) 28%, var(--gold))) !important;
+  color: var(--on-gold) !important;
+  border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent) !important;
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--ac) 45%, transparent);
+}
+#app #view .grid > .tile .tic {
+  background: color-mix(in srgb, var(--ac) 12%, var(--surface)) !important;
+  border: 1px solid color-mix(in srgb, var(--ac) 24%, transparent) !important;
+}
+#app #view .grid > .tile .tic::before {
+  background: var(--ac) !important;
+}
+
+/* Due card & Next class dark-mode + gradient polish */
+.due-card {
+  background: linear-gradient(135deg, #3b2c1b, #24190e) !important;
+  color: #fbf5e8 !important;
+  box-shadow: 0 12px 26px -14px rgba(36, 25, 14, 0.55) !important;
+}
+:root[data-theme="dark"] .hm-next {
+  background: var(--surface2) !important;
+  border-color: var(--line2) !important;
+}
+:root[data-theme="dark"] .hm-next b {
+  color: var(--tx) !important;
+}
+:root[data-theme="dark"] .hm-next .mu {
+  color: var(--mu) !important;
+}
+
+/* Polished empty states */
+.empty {
+  padding: 32px 18px;
+  border-radius: 22px;
+}
+.empty .ei {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  margin: 0 auto 12px;
+  font-size: 1.65rem;
+}
+
+/* Respect OS reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Symmetric grid layout (no orphan tiles) */
+#app #view .grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+}
+#app #view .grid:has(> .tile:nth-child(1):last-child) {
+  grid-template-columns: 1fr !important;
+}
+#app #view .grid:has(> .tile:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+#app #view .grid > .tile:last-child:nth-child(odd):not(:nth-child(1)):not(:nth-child(3)) {
+  grid-column: 1 / -1 !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  gap: 12px !important;
+  min-height: 68px !important;
+  padding: 12px 16px !important;
+}
+#app #view .grid > .tile:last-child:nth-child(odd):not(:nth-child(1)):not(:nth-child(3)) .tic {
+  margin: 0 !important;
+}
+#app #view .hm-study {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+#app #view .hm-tools {
+  grid-template-columns: none !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: 1fr !important;
+}
+@media (min-width: 640px) {
+  #app #view .grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 12px !important;
+  }
+  #app #view .grid:has(> .tile:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  #app #view .grid:has(> .tile:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  #app #view .grid > .tile:last-child:nth-child(odd):not(:nth-child(1)):not(:nth-child(3)) {
+    grid-column: auto !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 4px !important;
+  }
+}
+
+/* v59: Custom file inputs, drawer/sheet animations, password toggle, card-acts & dark-mode contrast */
+
+/* 1. Custom File Upload Box */
+input[type="file"]:not(.hide) {
+  padding: 10px 12px !important;
+  border: 1.5px dashed var(--line2) !important;
+  background: var(--bg2) !important;
+  border-radius: 16px !important;
+  font-size: 0.86rem !important;
+  color: var(--mu);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+input[type="file"]:not(.hide):hover,
+input[type="file"]:not(.hide):focus-visible {
+  border-color: var(--ac) !important;
+}
+input[type="file"]::file-selector-button,
+input[type="file"]::-webkit-file-upload-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--tx);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 0.14s var(--ease), background-color 0.16s var(--ease);
+}
+input[type="file"]::file-selector-button:hover {
+  background: var(--surface2);
+}
+
+/* 2. Smooth Drawer & Bottom Sheet Slide Animations + Grab Handles */
+#drawer {
+  display: flex !important;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.2s var(--ease), visibility 0.2s;
+}
+#drawer.on {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.drw-panel.quick-menu {
+  transform: translateY(-10px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.22s var(--ease), opacity 0.2s var(--ease);
+}
+#drawer.on .drw-panel.quick-menu {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.drw-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--ac);
+  flex: none;
+}
+.drw-item.qc-logout .drw-ico {
+  color: inherit;
+}
+
+#pal_sheet, #fs_sheet, #prof_sheet, #modal {
+  display: flex !important;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.2s var(--ease), visibility 0.2s;
+}
+#pal_sheet.on, #fs_sheet.on, #prof_sheet.on, #modal.on {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+#pal_sheet .c, #fs_sheet .c, #prof_sheet > .c, #modal .sheet {
+  transform: translateY(28px);
+  transition: transform 0.24s var(--ease);
+}
+#pal_sheet.on .c, #fs_sheet.on .c, #prof_sheet.on > .c, #modal.on .sheet {
+  transform: translateY(0);
+}
+#prof_sheet > .c::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line2);
+  margin: -6px auto 14px;
+}
+
+/* 3. Password Eye Toggle */
+.pw-wrap {
+  position: relative;
+  width: 100%;
+  margin: 6px 0;
+}
+.pw-wrap input {
+  margin: 0 !important;
+  padding-right: 46px !important;
+}
+.pw-eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--mu) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pw-eye:hover {
+  color: var(--tx) !important;
+}
+.pw-eye:active {
+  transform: translateY(-50%) scale(0.92) !important;
+}
+
+/* 4. Login Feature Pills */
+.login-feats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.login-feats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--mu);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* 5. Card Action Bar Hierarchy */
+.card-acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+.card-acts button {
+  border-radius: 12px !important;
+}
+.card-acts button:not(.s) {
+  flex: 1 1 110px;
+}
+.card-acts button.bm-btn {
+  flex: none;
+  min-width: 40px;
+  padding: 6px 10px !important;
+}
+
+/* 6. Custom <select> Chevron & Smooth <details> Rotation */
+details > summary::after {
+  transition: transform 0.2s var(--ease);
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+/* 7. Dark Mode & Theme-Aware Performance / Elite Cards */
+.elite-card {
+  border-left: 4px solid #7c3aed !important;
+}
+:root[data-theme="dark"] .elite-card {
+  border-left-color: #a855f7 !important;
+}
+.perf-card {
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, var(--surface), var(--bg2)) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--line2) !important;
+}
+.perf-card .perf-title {
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--ac);
+}
+.perf-card .perf-bar span:first-child {
+  color: var(--tx);
+}
+.perf-card .perf-bar span:last-child {
+  color: var(--mu);
+}
