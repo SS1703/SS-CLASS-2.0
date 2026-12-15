@@ -1,12 +1,13 @@
-var CACHE = "ss-class-v67";
+var CACHE = "ss-class-v71";
 var SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=67",
-  "./app.js?v=52",
+  "./styles.css?v=71",
+  "./app.js?v=54",
   "./teacher.js?v=52",
   "./manifest.webmanifest",
   "./icon-192.png",
+  "./logo.png",
 ];
 
 self.addEventListener("install", (e) => {
