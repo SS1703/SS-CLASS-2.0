@@ -2127,18 +2127,6 @@ input,textarea,select {
 :root[data-fs="xl"] body {
   font-size:19.5px !important
 }
-:root[data-ff="modern"] {
-  --sans:system-ui,sans-serif;
-  --serif:sans-serif
-}
-:root[data-ff="rounded"] {
-  --sans:system-ui,sans-serif;
-  --serif:sans-serif
-}
-:root[data-ff="serif"] {
-  --sans:Georgia,serif;
-  --serif:Georgia,serif
-}
 #fs_sheet {
   position:fixed;
   inset:0;
@@ -3282,18 +3270,6 @@ button,a,input,select,textarea,[onclick] {
 :root[data-theme="dark"] .sub-pill.sub-bn { background: rgba(249,115,22,0.18); color: #fdba74; }
 :root[data-theme="dark"] .sub-pill.sub-cs { background: rgba(99,102,241,0.18); color: #a5b4fc; }
 
-/* Dark mode pastel tile icon boxes */
-:root[data-theme="dark"] .tile[data-t="rec"] .tic { background: rgba(59,130,246,0.16) !important; border-color: rgba(96,165,250,0.22) !important; }
-:root[data-theme="dark"] .tile[data-t="mat"] .tic { background: rgba(34,197,94,0.16) !important; border-color: rgba(74,222,128,0.22) !important; }
-:root[data-theme="dark"] .tile[data-t="tests"] .tic { background: rgba(234,179,8,0.16) !important; border-color: rgba(250,204,21,0.24) !important; }
-:root[data-theme="dark"] .tile[data-t="fee"] .tic { background: rgba(16,185,129,0.16) !important; border-color: rgba(52,211,153,0.22) !important; }
-:root[data-theme="dark"] .tile[data-t="hw"] .tic { background: rgba(99,102,241,0.16) !important; border-color: rgba(129,140,248,0.22) !important; }
-:root[data-theme="dark"] .tile[data-t="doubts"] .tic { background: rgba(239,68,68,0.16) !important; border-color: rgba(248,113,113,0.22) !important; }
-:root[data-theme="dark"] .tile[data-t="formula"] .tic { background: rgba(20,184,166,0.16) !important; border-color: rgba(45,212,191,0.22) !important; }
-:root[data-theme="dark"] .tile[data-t="special"] .tic { background: rgba(168,85,247,0.16) !important; border-color: rgba(192,132,252,0.22) !important; }
-:root[data-theme="dark"] .tile[data-t="offline"] .tic { background: rgba(148,163,184,0.16) !important; border-color: rgba(148,163,184,0.22) !important; }
-:root[data-theme="dark"] .tile[data-t="help"] .tic { background: rgba(249,115,22,0.16) !important; border-color: rgba(251,146,60,0.22) !important; }
-
 /* Crisp active bottom tab indicator & card spacing */
 #tabs button.on {
   box-shadow: inset 0 -3px 0 var(--g2, #d8b872);
@@ -3400,7 +3376,6 @@ body{font-size:17px}
 :root[data-fs="xl"],:root[data-fs="xl"] body{font-size:20px!important}
 #app .bar{box-shadow:0 1px 0 rgba(176,141,76,.35),0 6px 18px rgba(20,24,38,.06)}
 #app #view .c{box-shadow:0 1px 2px rgba(20,24,38,.06),0 8px 24px -12px rgba(20,24,38,.18)}
-#app #view .hm-hero h2::after{display:none}
 #app #view .hm-mini-top{font-size:.74rem}
 #app #view .hm-mini-val{font-size:1.35rem}
 #app #view .hm-mini-sub{font-size:.8rem}
@@ -3416,21 +3391,7 @@ body{font-size:17px}
 :root[data-theme="dark"] #app #view .grid>.tile{background:linear-gradient(180deg,#20263a,#1a1f2f)!important;border-color:rgba(214,184,114,.22)!important;box-shadow:none!important}
 :root[data-theme="dark"] #app #view .tile .tic{box-shadow:none}
 
-/* v56: light champagne premium */
-#app #view .hm-hero h2{font-size:1.55rem!important}
-#app #view .hm-hero h2::after{display:none}
-#app #view .t-sech{font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:1.08rem!important}
-:root:not([data-theme="dark"]) body{background:linear-gradient(180deg,#fdfbf6,#f8f3e8)!important}
-:root:not([data-theme="dark"]) body::before{display:none}
-:root:not([data-theme="dark"]) #app .bar{background:#fffdf8;box-shadow:none;border-bottom:1px solid #e9dcbc}
-:root:not([data-theme="dark"]) #app #view .hm-hero{background:repeating-radial-gradient(circle at 100% 0,transparent 0 17px,rgba(176,141,76,.16) 17px 18px),linear-gradient(120deg,#fffdf7,#f6ead0)!important;border:1px solid #e3cf9f!important;border-radius:18px!important;padding:20px 16px!important;box-shadow:inset 0 0 0 4px #fffdf8,0 14px 28px -20px rgba(140,108,40,.6)!important;align-items:center}
-:root:not([data-theme="dark"]) #app #view .hm-hero h2{color:#2b2a33!important;border:0!important}
-:root:not([data-theme="dark"]) #app #view .hm-hero .hm-eyebrow{color:#8a6a26!important;letter-spacing:.02em}
-:root:not([data-theme="dark"]) #app #view .hm-hero .t-chip{background:#fffdf8!important;color:#6f531b!important;border:1px solid #dcc58d!important}
-:root:not([data-theme="dark"]) #app #view .c,:root:not([data-theme="dark"]) #app #view .grid>.tile{background:#fffefb!important;border:1px solid #eadfc4!important;border-radius:16px!important;box-shadow:0 12px 24px -20px rgba(120,90,30,.55)!important}
 :root:not([data-theme="dark"]) #app #view .hm-mini.has-due{border-color:#d9a35b!important;background:#fffaf0!important}
-:root:not([data-theme="dark"]) #app #view .tile .mu{color:#7b6b4a!important}
-:root:not([data-theme="dark"]) #view button:not([class]),:root:not([data-theme="dark"]) .login button:not(.s):not([id^="t"]){background:linear-gradient(135deg,#f4e4b8,#e2c67f)!important;color:#3a2c0c!important;border:1px solid #cfae62!important;box-shadow:none}
 #app #view .grid>.tile .tic{font-size:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:50%!important;background:radial-gradient(circle at 30% 25%,#fffdf6,#f3e5c2)!important;border:1px solid #dfc88f!important;box-shadow:none;filter:none}
 #app #view .grid>.tile .tic::before{content:""!important;display:block!important;width:22px!important;height:22px!important;background:#8a6a26!important;-webkit-mask:var(--ic) center/contain no-repeat!important;mask:var(--ic) center/contain no-repeat!important}
 #app #view .grid>.tile[data-t="rec"] .tic{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.700%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%223%22/%3E%3Cpath%20d%3D%22M10%209l5%203-5%203z%22/%3E%3C/svg%3E")}
@@ -3891,4 +3852,141 @@ select {
 }
 .perf-card .perf-bar span:last-child {
   color: var(--mu);
+}
+
+/* v61: Classic Heritage & Editorial Interface */
+:root {
+  --serif: "Playfair Display", "Fraunces", "Hind Siliguri", Georgia, serif;
+}
+:root[data-ff="rounded"] {
+  --serif: "Playfair Display", "Fraunces", "Hind Siliguri", Georgia, serif;
+}
+:root[data-ff="serif"] {
+  --sans: "Playfair Display", "Fraunces", "Hind Siliguri", Georgia, serif;
+  --serif: "Playfair Display", "Fraunces", "Hind Siliguri", Georgia, serif;
+}
+
+/* Classic Serif Headings & Tracked Eyebrows */
+h1, h2, .hm-hero h2, .sn, #app .bar h3, .c.login h2 {
+  font-family: var(--serif) !important;
+  letter-spacing: -0.01em;
+}
+.hm-eyebrow, .t-sec, .sec-hd {
+  letter-spacing: 0.11em !important;
+  text-transform: uppercase;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+}
+
+/* Tailored Classic Geometry (crisp corners instead of bubbly pills) */
+#app #view .c,
+#app #view .hm-hero,
+.c.login,
+.due-card,
+.perf-card,
+.empty,
+details {
+  border-radius: 10px !important;
+}
+#app #view .grid > .tile {
+  border-radius: 10px !important;
+  border: 1px solid var(--line2) !important;
+  box-shadow: 0 2px 6px -3px rgba(20, 24, 34, 0.1) !important;
+}
+#app #view .grid > .tile:hover {
+  border-color: color-mix(in srgb, var(--ac) 45%, var(--line2)) !important;
+}
+#app #view .grid > .tile .tic {
+  border-radius: 8px !important;
+}
+
+/* Classic Editorial Framing on Hero, Login & Cards */
+:root:not([data-theme="dark"]) #app #view .hm-hero,
+:root[data-theme="dark"] #app #view .hm-hero {
+  border: 1px solid var(--line2) !important;
+  border-top: 3px solid var(--ac) !important;
+  box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px -8px rgba(20, 24, 34, 0.16) !important;
+}
+.c.login {
+  border: 1px solid var(--line2) !important;
+  border-top: 3px solid var(--ac) !important;
+  box-shadow: 0 12px 28px -18px rgba(20, 24, 34, 0.2) !important;
+}
+.due-card {
+  border: 1px solid rgba(216, 184, 114, 0.35) !important;
+  border-top: 3px solid #d8b872 !important;
+  box-shadow: 0 8px 20px -12px rgba(24, 18, 10, 0.45) !important;
+}
+.perf-card {
+  border: 1px solid var(--line2) !important;
+  border-top: 3px solid var(--ac) !important;
+}
+
+/* Classic Inputs, Selects & Segmented Tabs */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  border-radius: 8px !important;
+  border-color: var(--line2) !important;
+}
+.tabs {
+  border-radius: 8px !important;
+  border: 1px solid var(--line2) !important;
+  padding: 3px !important;
+}
+.tabs button {
+  border-radius: 6px !important;
+}
+
+/* Classic Tactile Buttons */
+button:not(.pw-eye):not(.t-chip):not(.bm-btn):not(.bar button):not(#tabs button) {
+  border-radius: 8px !important;
+}
+:root:not([data-theme="dark"]) #view button:not([class]),
+:root:not([data-theme="dark"]) .login button:not(.s):not([id^="t"]) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 92%, #fff), color-mix(in srgb, var(--ac) 22%, var(--gold))) !important;
+  border: 1px solid color-mix(in srgb, var(--ac) 42%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px -2px color-mix(in srgb, var(--ac) 35%, transparent) !important;
+}
+button.s {
+  border-radius: 8px !important;
+  border: 1px solid var(--line2) !important;
+}
+.card-acts button {
+  border-radius: 8px !important;
+}
+
+/* Classic Top Bar & Docked Bottom Navigation */
+#app .bar {
+  background: color-mix(in srgb, var(--surface) 95%, transparent) !important;
+  border-bottom: 1px solid var(--line2) !important;
+  box-shadow: 0 1px 0 var(--line), 0 4px 12px -10px rgba(20, 24, 34, 0.14) !important;
+}
+#app .bar button {
+  border-radius: 8px !important;
+}
+#app #tabs {
+  background: var(--surface) !important;
+  border-top: 1px solid var(--line2) !important;
+  box-shadow: 0 -2px 12px -8px rgba(20, 24, 34, 0.12) !important;
+}
+#app #tabs button {
+  border-radius: 8px !important;
+}
+#app #tabs button.on {
+  background: color-mix(in srgb, var(--ac) 10%, transparent) !important;
+  box-shadow: inset 0 2.5px 0 var(--ac) !important;
+}
+
+/* Classic Login Crest & Feature Chips */
+.hero .logo {
+  border-radius: 12px !important;
+  padding: 4px;
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  box-shadow: 0 6px 16px -8px rgba(20, 24, 34, 0.22);
+}
+.login-feats span {
+  border-radius: 6px !important;
+  border: 1px solid var(--line2) !important;
 }
