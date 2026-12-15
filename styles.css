@@ -4122,3 +4122,477 @@ button.s {
 #app #view .pin-notice > span:last-child {
   flex: none !important;
 }
+
+/* v64: Classic Attractive Light Look & Sleek Login */
+
+/* 1. Sleek Compact Login Logo & Airy Login Card */
+.hero {
+  padding-top: 4px !important;
+  margin-bottom: 10px !important;
+}
+.hero .logo {
+  width: 64px !important;
+  height: 64px !important;
+  margin: 0 auto 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: 0 6px 14px -6px rgba(30, 35, 43, 0.22) !important;
+}
+.hero h1, .hero .sn {
+  font-size: 1.55rem !important;
+  margin: 0 !important;
+}
+.login-feats {
+  margin-top: 10px !important;
+  gap: 6px !important;
+}
+.login-feats span {
+  padding: 4px 10px !important;
+  font-size: 0.73rem !important;
+  background: #fffdf9 !important;
+  border: 1px solid rgba(31, 36, 48, 0.12) !important;
+  box-shadow: 0 1px 3px rgba(20, 24, 34, 0.04);
+}
+.c.login {
+  padding: 18px 16px !important;
+  border-top: 2.5px solid #c59b45 !important;
+  box-shadow: 0 10px 26px -16px rgba(25, 30, 42, 0.18) !important;
+}
+
+/* 2. Fix Password Eye Toggle Button (override .login button gradient) */
+#home .login .pw-wrap button.pw-eye,
+.pw-wrap button.pw-eye {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--mu) !important;
+  min-width: 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+}
+#home .login .pw-wrap button.pw-eye:hover,
+.pw-wrap button.pw-eye:hover {
+  color: var(--tx) !important;
+  background: rgba(31, 36, 48, 0.05) !important;
+}
+
+/* 3. Luminous Classic Light Hero Banner (replaces heavy dark block) */
+:root:not([data-theme="dark"]) body {
+  background: linear-gradient(180deg, #faf7f0 0%, #f3ede0 100%) !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero {
+  background: linear-gradient(135deg, #fffdf9 0%, #f6eed9 100%) !important;
+  border: 1px solid #e5d5b0 !important;
+  border-top: 2.5px solid #b88e3d !important;
+  box-shadow: 0 8px 20px -14px rgba(120, 90, 30, 0.25) !important;
+  padding: 16px 16px !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero h2 {
+  color: #1f2430 !important;
+  font-size: 1.55rem !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero .hm-eyebrow {
+  color: #8f6a20 !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-hero .t-chip {
+  background: #fffdf9 !important;
+  color: #6f5116 !important;
+  border: 1px solid #dfc896 !important;
+}
+
+/* 4. Classic Attractive Light Cards, Tiles & Every Option */
+:root:not([data-theme="dark"]) #app #view .c,
+:root:not([data-theme="dark"]) #app #view .grid > .tile,
+:root:not([data-theme="dark"]) #app #view details.c {
+  background: #fffdf9 !important;
+  border: 1px solid rgba(31, 36, 48, 0.11) !important;
+  box-shadow: 0 3px 10px -6px rgba(25, 30, 42, 0.12) !important;
+}
+:root:not([data-theme="dark"]) #app #view .hm-mini.has-due {
+  background: #fffaf0 !important;
+  border: 1px solid #e2ba6d !important;
+}
+:root:not([data-theme="dark"]) #app #view .srow,
+:root:not([data-theme="dark"]) #app #view .t-card {
+  background: #fffdf9 !important;
+  border: 1px solid rgba(31, 36, 48, 0.1) !important;
+  border-radius: 10px !important;
+}
+:root:not([data-theme="dark"]) #app #view .t-chip,
+:root:not([data-theme="dark"]) #app #view .t-chips button {
+  background: #fffdf9 !important;
+  border: 1px solid rgba(31, 36, 48, 0.13) !important;
+  border-radius: 8px !important;
+}
+:root:not([data-theme="dark"]) #app #view .t-chips button.on {
+  background: #1f2430 !important;
+  color: #f8f4ea !important;
+  border-color: #1f2430 !important;
+}
+
+/* v67: Dynamic Multi-Theme Palette System */
+:root, :root[data-theme="light"] {
+  --bg: #fbf9f3;
+  --bg2: #f4f0e6;
+  --surface: #ffffff;
+  --surface2: #faf8f2;
+  --tx: #18181b;
+  --mu: #6b6a65;
+  --ph: #9c9a92;
+  --ac: #8c6d2f;
+  --gold: #18181b;
+  --on-gold: #ffffff;
+  --ink: #18181b;
+  --on-ink: #ffffff;
+  --inp: #ffffff;
+  --line: rgba(24, 24, 27, 0.08);
+  --line2: rgba(24, 24, 27, 0.14);
+  --bar: rgba(255, 255, 255, 0.94);
+  --navbg: rgba(255, 255, 255, 0.96);
+  --chipbg: #f7f4ec;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #faf6ec 100%);
+  --hero-bd: #e7e0d0;
+  --hero-top: #c5a059;
+  --tic-bg: #f8f5ec;
+  --tic-bd: #e9e2d2;
+  --tic-ink: #18181b;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1115;
+  --bg2: #161920;
+  --surface: #181b22;
+  --surface2: #20242d;
+  --tx: #f4f4f5;
+  --mu: #a1a1aa;
+  --ph: #71717a;
+  --ac: #e2c27d;
+  --gold: #e2c27d;
+  --on-gold: #18181b;
+  --ink: #f4f4f5;
+  --on-ink: #18181b;
+  --inp: #14171d;
+  --line: rgba(255, 255, 255, 0.09);
+  --line2: rgba(255, 255, 255, 0.16);
+  --bar: rgba(15, 17, 21, 0.92);
+  --navbg: rgba(24, 27, 34, 0.96);
+  --chipbg: #222630;
+  --hero-bg: linear-gradient(135deg, #1b1f27 0%, #15181f 100%);
+  --hero-bd: rgba(255, 255, 255, 0.12);
+  --hero-top: var(--ac);
+  --tic-bg: rgba(255, 255, 255, 0.06);
+  --tic-bd: rgba(255, 255, 255, 0.12);
+  --tic-ink: var(--ac);
+}
+
+/* Palette 2: Black & White (Monochrome) */
+:root[data-pal="mono"] {
+  --bg: #f4f5f7;
+  --bg2: #e9ebef;
+  --surface: #ffffff;
+  --surface2: #f9fafb;
+  --tx: #111827;
+  --mu: #6b7280;
+  --ac: #111827;
+  --gold: #111827;
+  --on-gold: #ffffff;
+  --ink: #111827;
+  --on-ink: #ffffff;
+  --line: rgba(17, 24, 39, 0.09);
+  --line2: rgba(17, 24, 39, 0.16);
+  --chipbg: #f3f4f6;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+  --hero-bd: #e5e7eb;
+  --hero-top: #111827;
+  --tic-bg: #f3f4f6;
+  --tic-bd: #e5e7eb;
+  --tic-ink: #111827;
+}
+:root[data-pal="mono"][data-theme="dark"] {
+  --bg: #08090a;
+  --bg2: #111214;
+  --surface: #141518;
+  --surface2: #1c1e22;
+  --tx: #f9fafb;
+  --mu: #9ca3af;
+  --ac: #ffffff;
+  --gold: #ffffff;
+  --on-gold: #090a0b;
+  --hero-bg: linear-gradient(135deg, #181a1e 0%, #111215 100%);
+  --hero-bd: rgba(255, 255, 255, 0.14);
+  --hero-top: #ffffff;
+  --tic-bg: #202227;
+  --tic-bd: #2e3138;
+  --tic-ink: #ffffff;
+}
+
+/* Palette 3: Royal Navy (Indigo) */
+:root[data-pal="indigo"] {
+  --bg: #f3f6fb;
+  --bg2: #e6ecf7;
+  --ac: #1e3a8a;
+  --gold: #1e2952;
+  --on-gold: #ffffff;
+  --chipbg: #eef2ff;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #eef3fc 100%);
+  --hero-bd: #dbe4f6;
+  --hero-top: #1e3a8a;
+  --tic-bg: #eff4ff;
+  --tic-bd: #d6e2fb;
+  --tic-ink: #1e3a8a;
+}
+:root[data-pal="indigo"][data-theme="dark"] {
+  --bg: #090d16;
+  --bg2: #111829;
+  --surface: #131b2e;
+  --surface2: #1a243d;
+  --ac: #60a5fa;
+  --gold: #60a5fa;
+  --on-gold: #091020;
+  --hero-bg: linear-gradient(135deg, #172138 0%, #111829 100%);
+  --hero-bd: rgba(96, 165, 250, 0.22);
+  --hero-top: #60a5fa;
+  --tic-bg: rgba(96, 165, 250, 0.14);
+  --tic-bd: rgba(96, 165, 250, 0.25);
+  --tic-ink: #93c5fd;
+}
+
+/* Palette 4: Emerald Sage (Mint) */
+:root[data-pal="mint"] {
+  --bg: #f2f7f4;
+  --bg2: #e4efe8;
+  --ac: #14532d;
+  --gold: #114232;
+  --on-gold: #ffffff;
+  --chipbg: #ecfdf5;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #edf7f1 100%);
+  --hero-bd: #d4e9dc;
+  --hero-top: #15803d;
+  --tic-bg: #ecfdf5;
+  --tic-bd: #ccebd9;
+  --tic-ink: #15803d;
+}
+:root[data-pal="mint"][data-theme="dark"] {
+  --bg: #08120e;
+  --bg2: #0f2019;
+  --surface: #11221b;
+  --surface2: #172d24;
+  --ac: #4ade80;
+  --gold: #4ade80;
+  --on-gold: #07170f;
+  --hero-bg: linear-gradient(135deg, #152b22 0%, #0f1f18 100%);
+  --hero-bd: rgba(74, 222, 128, 0.22);
+  --hero-top: #4ade80;
+  --tic-bg: rgba(74, 222, 128, 0.14);
+  --tic-bd: rgba(74, 222, 128, 0.25);
+  --tic-ink: #86efac;
+}
+
+/* Palette 5: Burgundy Rose */
+:root[data-pal="rose"] {
+  --bg: #fbf4f6;
+  --bg2: #f4e6ea;
+  --ac: #881337;
+  --gold: #6b1d32;
+  --on-gold: #ffffff;
+  --chipbg: #fff1f2;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #fdf0f3 100%);
+  --hero-bd: #f3d5dd;
+  --hero-top: #be123c;
+  --tic-bg: #fff1f2;
+  --tic-bd: #fbd5dc;
+  --tic-ink: #be123c;
+}
+:root[data-pal="rose"][data-theme="dark"] {
+  --bg: #140a0e;
+  --bg2: #201016;
+  --surface: #1e1015;
+  --surface2: #29161d;
+  --ac: #fb7185;
+  --gold: #fb7185;
+  --on-gold: #1b0910;
+  --hero-bg: linear-gradient(135deg, #2b151e 0%, #1d0e14 100%);
+  --hero-bd: rgba(251, 113, 133, 0.22);
+  --hero-top: #fb7185;
+  --tic-bg: rgba(251, 113, 133, 0.14);
+  --tic-bd: rgba(251, 113, 133, 0.25);
+  --tic-ink: #fda4af;
+}
+
+/* Palette 6: Royal Plum (Violet) */
+:root[data-pal="violet"] {
+  --bg: #f6f4fb;
+  --bg2: #ece7f7;
+  --ac: #5b21b6;
+  --gold: #3b1d6a;
+  --on-gold: #ffffff;
+  --chipbg: #f5f3ff;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #f3effc 100%);
+  --hero-bd: #e2d9f7;
+  --hero-top: #6d28d9;
+  --tic-bg: #f5f3ff;
+  --tic-bd: #e3dbfc;
+  --tic-ink: #6d28d9;
+}
+:root[data-pal="violet"][data-theme="dark"] {
+  --bg: #0e0a16;
+  --bg2: #181226;
+  --surface: #171124;
+  --surface2: #211833;
+  --ac: #c084fc;
+  --gold: #c084fc;
+  --on-gold: #140924;
+  --hero-bg: linear-gradient(135deg, #231938 0%, #171124 100%);
+  --hero-bd: rgba(192, 132, 252, 0.22);
+  --hero-top: #c084fc;
+  --tic-bg: rgba(192, 132, 252, 0.14);
+  --tic-bd: rgba(192, 132, 252, 0.25);
+  --tic-ink: #d8b4fe;
+}
+
+/* Palette 7: Azure Sky */
+:root[data-pal="sky"] {
+  --bg: #f2f8fc;
+  --bg2: #e4f0f8;
+  --ac: #0369a1;
+  --gold: #0c4a6e;
+  --on-gold: #ffffff;
+  --chipbg: #f0f9ff;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #eef7fd 100%);
+  --hero-bd: #d3e9f8;
+  --hero-top: #0284c7;
+  --tic-bg: #f0f9ff;
+  --tic-bd: #cfe9fa;
+  --tic-ink: #0284c7;
+}
+:root[data-pal="sky"][data-theme="dark"] {
+  --bg: #081118;
+  --bg2: #0f1e29;
+  --surface: #11202c;
+  --surface2: #182b3b;
+  --ac: #38bdf8;
+  --gold: #38bdf8;
+  --on-gold: #07131c;
+  --hero-bg: linear-gradient(135deg, #152838 0%, #0f1d29 100%);
+  --hero-bd: rgba(56, 189, 248, 0.22);
+  --hero-top: #38bdf8;
+  --tic-bg: rgba(56, 189, 248, 0.14);
+  --tic-bd: rgba(56, 189, 248, 0.25);
+  --tic-ink: #7dd3fc;
+}
+
+/* Palette 8: Warm Copper */
+:root[data-pal="copper"] {
+  --bg: #fbf6f2;
+  --bg2: #f4e9e0;
+  --ac: #9a3412;
+  --gold: #7c2d12;
+  --on-gold: #ffffff;
+  --chipbg: #fff7ed;
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #fdf3eb 100%);
+  --hero-bd: #f3dccb;
+  --hero-top: #c2410c;
+  --tic-bg: #fff7ed;
+  --tic-bd: #fde0c8;
+  --tic-ink: #c2410c;
+}
+:root[data-pal="copper"][data-theme="dark"] {
+  --bg: #140d09;
+  --bg2: #21150f;
+  --surface: #1e140f;
+  --surface2: #291c15;
+  --ac: #fb923c;
+  --gold: #fb923c;
+  --on-gold: #1c0f08;
+  --hero-bg: linear-gradient(135deg, #2b1c14 0%, #1d130e 100%);
+  --hero-bd: rgba(251, 146, 60, 0.22);
+  --hero-top: #fb923c;
+  --tic-bg: rgba(251, 146, 60, 0.14);
+  --tic-bd: rgba(251, 146, 60, 0.25);
+  --tic-ink: #fdba74;
+}
+
+/* Unified Variable-Driven Components (every palette works everywhere!) */
+body {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%) !important;
+  color: var(--tx);
+}
+#app .bar {
+  background: var(--bar) !important;
+  border-bottom: 1px solid var(--line2) !important;
+}
+#app #tabs {
+  background: var(--navbg) !important;
+  border-top: 1px solid var(--line2) !important;
+}
+#app #view .hm-hero {
+  background: var(--hero-bg) !important;
+  border: 1px solid var(--hero-bd) !important;
+  border-top: 2.5px solid var(--hero-top) !important;
+  box-shadow: 0 6px 18px -12px rgba(20, 24, 34, 0.18) !important;
+}
+#app #view .hm-hero h2 {
+  color: var(--tx) !important;
+}
+#app #view .hm-hero .hm-eyebrow {
+  color: var(--ac) !important;
+}
+#app #view .hm-hero .t-chip {
+  background: var(--chipbg) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--line2) !important;
+}
+#app #view .c,
+#app #view .grid > .tile,
+#app #view details.c,
+#app #view .srow,
+#app #view .t-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 3px 10px -6px rgba(20, 24, 34, 0.1) !important;
+}
+#app #view .tile .mu {
+  color: var(--mu) !important;
+}
+#app #view .grid > .tile .tic {
+  background: var(--tic-bg) !important;
+  border: 1px solid var(--tic-bd) !important;
+}
+#app #view .grid > .tile .tic::before {
+  background: var(--tic-ink) !important;
+}
+.c.login {
+  background: var(--surface) !important;
+  border: 1px solid var(--line2) !important;
+  border-top: 2.5px solid var(--hero-top) !important;
+}
+.login-feats span {
+  background: var(--surface) !important;
+  color: var(--mu) !important;
+  border: 1px solid var(--line2) !important;
+}
+#view button:not([class]),
+.login button:not(.s):not([id^="t"]):not(.pw-eye),
+#pal_opts button:not(.s) {
+  background: var(--gold) !important;
+  color: var(--on-gold) !important;
+  border: 1px solid var(--gold) !important;
+  box-shadow: 0 3px 8px -3px rgba(20, 24, 34, 0.25) !important;
+}
+button.s {
+  background: var(--surface) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--line2) !important;
+}
+#app #tabs button.on {
+  color: var(--ac) !important;
+  background: color-mix(in srgb, var(--ac) 10%, transparent) !important;
+  box-shadow: inset 0 2.5px 0 var(--hero-top) !important;
+}
+#pal_opts {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+}
